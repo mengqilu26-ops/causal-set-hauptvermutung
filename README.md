@@ -41,4 +41,4 @@ Not proved: closeness of distances for infinite spacetimes that both satisfy the
 
 `numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole. `numerics/simulations/` holds sprinklings in 3 and 4 dimensions: they agree with Theorems 3 and 7 over the range tested, and are too coarse to confirm the metric theorems (see `SUMMARY.md` there).
 
-`lean/` holds a Lean 4 check of Theorem 3 and Proposition 10, conditional on the geometric hypotheses (above all (G2), which Proposition 14 proves on paper only). It is not a check of the whole paper; see `lean/README.md`.
+`lean/` holds a Lean 4 check of Theorem 3 and Proposition 10, conditional on the geometric hypotheses (above all (G2)). `lean/volume/` is a separate check of the estimate behind (G2) (Proposition 14) for a metric given in normal coordinates; that such coordinates exist uniformly, and that causal curves stay in them, is assumed. Neither is a check of the whole paper; see `lean/README.md`.

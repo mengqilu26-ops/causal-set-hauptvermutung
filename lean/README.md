@@ -27,14 +27,14 @@ These are the fields of the structure `Region` in `Region.lean`:
 4. Between points with τ > 0 there is a maximizing curve inside the region, parametrized by proper time.
 
 Points 2 to 4 are standard for globally hyperbolic spacetimes and causally convex regions. (G2) is
-the paper's own claim (Proposition 14), so it carries the real risk. The embeddings are assumed
+the paper's own claim (Proposition 14). Its core is now checked separately in `volume/`, in normal coordinates, but that package is not linked to `Region`. The embeddings are assumed
 faithful, as in Definition 2.
 
 ## Not covered at all
 
-- Proposition 14, that every compact region satisfies (G2). **This is the most important unchecked step.**
+- The passage from a compact region to normal coordinates in Proposition 14 (uniform coordinates, causal curves stay in them, heights, null pairs). The estimate in those coordinates is checked in `volume/`, see `volume/README.md`.
 - Theorem 4 (sprinklings are faithful), apart from the last step above: the net argument, the shifted volumes and the Poisson tail bound. Corollary 5 depends on it.
-- Theorems 7, 8, 9, 11, 12, 22 and 23, Corollary 13, Proposition 21 and Lemmas 16 to 20.
+- All other results, in particular Theorem 9 (closeness of the metrics) and the counterexample, Theorem 33.
 
 ## Remarks for the paper
 
