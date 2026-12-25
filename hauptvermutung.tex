@@ -549,6 +549,8 @@ some elements near it in each spacetime separately. If $M_2$ is a boosted copy o
 one causal set it should give a local $C^0$ form of Theorem~\ref{thm:metric} with a weaker rate, so local sufficiency of order and number is not new here. What Theorems~\ref{thm:metric} and~\ref{thm:rate} add is uniformity over a class, a single map, $C^m$ closeness and the rate. In flat space, Hu, Meyer and Meyer \cite{HMM} show that exact timelike distances determine the spacelike ones.
 The present proofs do not use these papers. Here the corresponding facts (bounded boosts, independent coordinates in $X_2$) are Lemma~\ref{lem:boost}, Steps~6--8 of the proof of Theorem~\ref{thm:sharp} and Step~2 of the proof of Theorem~\ref{thm:metric}.
 
+\paragraph{Formal check.} The proofs of Theorem~\ref{thm:main}, with the constant $13$, and of Proposition~\ref{prop:dim} have been checked in Lean~4 with Mathlib (folder \texttt{lean/}). The check is conditional. It takes (G1), (G2), the reverse triangle inequality and the existence of maximizers as hypotheses. In particular Proposition~\ref{prop:G2}, which provides (G2), is not checked, nor are the other theorems.
+
 \paragraph{What remains open.}
 \begin{enumerate}
 \item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$.

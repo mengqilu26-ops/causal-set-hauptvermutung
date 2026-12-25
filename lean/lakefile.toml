@@ -1,0 +1,14 @@
+name = "causalset"
+defaultTargets = ["CausalSet"]
+
+[leanOptions]
+maxSynthPendingDepth = 3
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CausalSet"

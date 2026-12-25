@@ -14,3 +14,5 @@ If one finite causal set embeds faithfully (order exact, interval counts = densi
 Not proved: closeness of the metric tensors up to the boundary, or explicit constants beyond Theorem 3. At fixed density, uniqueness fails for complete spacetimes in d = 2. See the last section.
 
 `numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole.
+
+`lean/` holds a Lean 4 check of Theorem 3 and Proposition 10, conditional on the geometric hypotheses (above all (G2), which Proposition 14 proves on paper only). It is not a check of the whole paper; see `lean/README.md`.
