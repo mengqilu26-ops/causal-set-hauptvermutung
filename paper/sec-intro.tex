@@ -1,0 +1,89 @@
+\begin{abstract}
+The Hauptvermutung (``main conjecture'') of causal set theory says that a causal set determines the spacetime it approximates, up to scales near the discreteness scale. We formulate and prove a quantitative version for compact regions. Let one finite causal set embed in two regions of bounded geometry, with the order preserved exactly and the number of elements in every causal interval equal to $\rho$ times its volume up to Poisson-size errors with parameter $\Lambda$. Then the regions have the same dimension, and away from the boundary there is one diffeomorphism that matches the two embeddings up to $O(\eps)$ and the metrics up to $O(\eps^{1-\delta})$ in every $C^m$, $\eps=(\Lambda/\rho)^{1/2}$. The constants are uniform over the class. The loss $\eps^{-\delta}$ cannot be removed in general. For uniformly analytic metrics the exact order of the error in $C^m$ is $\eps(\log\frac1\eps)^{m+d/2}$. The result survives a small proportion of wrong order relations, and it applies to rough spacetimes that have a smooth approximation.
+
+For infinite spacetimes at fixed density the corresponding local statement is false. In every dimension there is one infinite causal set that passes the counting test, in all small unboosted diamonds, both in Minkowski space and in a complete spacetime whose curvature does not depend on the density. The curvature is hidden by a boost of order $(\rho/\Lambda)^{2/d}$ between the two rest frames. We prove that this is the only obstruction: if the frames are comparable, there is one global diffeomorphism with the same small error at every point.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+Causal set theory \cite{BLMS} proposes that spacetime is a locally finite partially ordered set $C$. A Lorentzian manifold $(M,g)$ approximates $C$ if $C$ embeds in $M$ such that the order of $C$ is the causal order and the number of elements in a region is its volume times a fixed density $\rho$, up to statistical fluctuations. The Hauptvermutung is the claim that $C$ then determines $(M,g)$, up to changes on scales near the discreteness scale $\rho^{-1/d}$. For exact order and exact volume this is a theorem: causal order gives the conformal structure (Hawking--King--McCarthy \cite{HKM}, Malament \cite{Malament}), and volume gives the conformal factor. For an actual causal set there is no agreed formal statement. Limit theorems for $\rho\to\infty$ are known (Section~\ref{sec:prior}). Here $\rho$ is finite, and we ask how close two spacetimes must be if they share \emph{one} causal set.
+
+M\"uller \cite{Muller} shows that some control of the geometry is needed. A conformal factor concentrated near a curve changes distances by any factor and volumes by almost nothing, and long thin cylinders of different lengths look alike. The informal conjecture has the same proviso: the geometry should not vary on the discreteness scale. We build it in by fixing a class of regions with bounded geometry and asking for constants that depend on the class only.
+
+\subsection{Definitions}
+Spacetimes are smooth, time-oriented, of dimension $d\ge2$ and signature $(-,+,\dots,+)$. $J(p,q)=J^+(p)\cap J^-(q)$, $V(p,q)$ is its volume, and $\tau$ is Lorentzian distance ($V$ and $\tau$ are $0$ if $p\not\le q$). $X\subset M$ is \emph{causally convex} if $J(p,q)\subset X$ for $p,q\in X$. $c_d$ is the volume of a flat causal diamond of unit proper time.
+
+\begin{definition}[Faithful embedding]\label{def:faith}
+Let $\rho>0$, $\Lambda\ge1$. An injective map $f:C\to X$ from a finite poset is \emph{$(\rho,\Lambda)$-faithful} if $c\preceq c'\Leftrightarrow f(c)\le f(c')$, and for all $p\le q$ in $X$
+\begin{equation}\label{eq:faith}
+\bigl|\#(f(C)\cap J(p,q))-\rho V(p,q)\bigr|\le\sqrt{\Lambda\rho V(p,q)}+\Lambda .
+\end{equation}
+\end{definition}
+Throughout, $\eps:=(\Lambda/\rho)^{1/2}$. For sprinklings $\Lambda\sim\log\rho$ (Theorem~\ref{thm:poisson}).
+
+\begin{definition}[Bounded geometry]\label{def:class}
+Let $t$ be a smooth function on $M$ with past-directed timelike gradient, $T=-\nabla t/|\nabla t|$ with flow $\varphi_u$, and $h=g+2T^\flat\otimes T^\flat$ the associated Riemannian metric. Fix $d$, $H$, $u_1,r_1>0$ and $B_0,B_1,\dots$. The class $\G$ consists of all compact causally convex $X\subset(M,g,t)$, $M$ globally hyperbolic, such that $\varphi_u$ is defined on $X$ for $|u|\le u_1$, and for $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$ the height of $t$ on $X'$ is at most $H$, and each $p\in X'$ is the centre of a chart $\{|x|<r_1\}\to M$ in which $g(0)=\eta$, $T(0)=\dd_0$, $|g-\eta|\le\frac1{10}$, $|\dd^jg|,|\dd^jt|\le B_j$ for $j\ge1$, and $|\nabla t|\in[B_0^{-1},B_0]$.
+\end{definition}
+Every compact causally convex region lies in some such class. The duration of the region is bounded by $H$. Its spatial size is not bounded. The bounds are relative to a chosen time function, so they limit more than curvature invariants. We write $X^\kappa=\{x\in X:B_h(x,\kappa)\subset X\}$ for the deep interior.
+
+\subsection{Results for compact regions}
+\begin{theorem}[Finite-density Hauptvermutung]\label{thm:main}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,1)$, and let $\G$ contain regions of finitely many dimensions. There are $C_*,\eps_*>0$, depending only on $\G,\kappa,m,\delta$, with the following property. Let $X_1,X_2\in\G$, $X_1^\kappa\ne\emptyset$, share a causal set $C$ through $(\rho,\Lambda)$-faithful embeddings $f_i:C\to X_i$, and let $\eps\le\eps_*$. Then
+\begin{itemize}
+\item[(i)] $\dim X_1=\dim X_2$;
+\item[(ii)] there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\,\eps^{1-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\,\eps\quad\text{if }f_1c\in X_1^\kappa ;\]
+\item[(iii)] $|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le C_*\,\eps^{1-\delta}$ if $\tau_1(f_1c,f_1c')\ge\kappa$ and there are $c_-\prec c$, $c'\prec c_+$ in $C$ with $V_1(f_1c_-,f_1c),V_1(f_1c',f_1c_+)\ge\kappa$.
+\end{itemize}
+\end{theorem}
+For $d\ge3$ the two embeddings match much better than the discreteness length $\rho^{-1/d}$. An element is located by the large volumes to its past and future, not by its nearest neighbours. The proof compares volumes directly. Counts give the volume of every interval between elements up to $C\eps$. Volumes from a few fixed elements serve as coordinates in both regions, and the metric is read off from $V(x,x+Rw)/R^d$ by extrapolation to $R=0$. Curvature causes no loss, and strongly boosted diamonds are never used.
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+\begin{itemize}
+\item[(a)] If $\G$ contains, for each $k$, the metrics $(1+a\cos kx^1)^{2/d}\eta$ on a flat diamond for all small $a$, then Theorem~\ref{thm:main}(ii) is false with $\delta=0$, already for $m=0$. For a fixed $k$ this gives the lower bound $c\,\eps$ in every class with room for one wave.
+\item[(b)] If only the bounds $B_0,\dots,B_J$ are kept, no bound better than $c\,\eps^{2J/(2J+d)}$ holds in $C^0$.
+\item[(c)] Let $\G_K$ be a class with $|\dd^jg|\le K^{j+1}j!$ in the charts, large enough to contain the metrics near a flat diamond in these norms. In $\G_K$, Theorem~\ref{thm:main}(ii) holds with $C_*\,\eps\,(\log\frac1\eps)^{m+d/2}$ in place of $C_*\eps^{1-\delta}$, and for no $m\ge0$ is a better function of $\eps$ possible.
+\end{itemize}
+\end{theorem}
+All lower bounds are for the infimum over \emph{all} smooth embeddings $\Phi$, and along $\Lambda=C\log\rho$. The source of the loss is a wave of short length $1/k$ in the conformal factor. It changes the volume of a diamond only by a factor $k^{-d/2}$ of its amplitude.
+
+\begin{theorem}[Imperfect order, rough geometry]\label{thm:stab}
+\begin{itemize}
+\item[(a)] Let $X_1,X_2\in\G$, let $C_1,C_2$ be finite sets with common part $C$, and $f_i:C_i\to X_i$ any maps, with largest counting error $\nu_0$, a number $\beta\rho$ of elements not in common, and $\alpha\rho^2$ ordered pairs in $C$ that are related in only one of the two regions (precisely as in Lemma~\ref{lem:trans}). If $\nu_0+\beta+\alpha$ is small, there is $\Phi$ as in Theorem~\ref{thm:main}(ii) with metric error $C_*(\nu_0+\beta+\alpha)^{1-2\delta}$, that matches $f_1$ and $f_2$ up to $C_*(\nu_0+\beta+\alpha^{1-\delta})$ except at $2\rho\alpha^\delta$ elements.
+\item[(b)] Let $Y_1,Y_2$ be ordered measure spaces, $v_Y$ the measure of their intervals ($0$ for unrelated pairs), and $\pi_i:Y_i\to X_i\in\G$ maps such that (C1) $|v_{Y_i}(y,y')-V_i(\pi_iy,\pi_iy')|\le w$ for all $y,y'$, and (C2) $\pi_i(Y_i)$ meets every ball $B_h(x,w^{1/d_i})\subset X_i$. If one causal set has $(\rho,\Lambda)$-faithful embeddings in $Y_1$ and $Y_2$ and $\eps+w$ is small, then $X_1,X_2$ are as in Theorem~\ref{thm:main}, with $\eps+w$ in place of $\eps$ and $\pi_if_i$ in place of $f_i$.
+\end{itemize}
+\end{theorem}
+In (b) nothing is assumed about the curvature or even the dimension of $Y_i$. The theorem says that a causal set has at most one smooth approximation at a given accuracy. It does not determine the rough spaces $Y_i$, and it does not say when an approximation exists. If a fixed proportion $p<\frac12$ of all relations is flipped at random, the best-fitting region of the same dimension is still close to the true one, with error $\rho^{-2/(d+2)+\delta}$ (\cite{EV}, note S4). A loss linear in $\alpha$ is unavoidable (same note).
+
+\begin{theorem}[Sprinklings are faithful]\label{thm:poisson}
+Let $X\in\G$ with $\vol(X')\le\mathcal V$, and $m>0$. There are $\rho_0,C$ depending only on $\G,\mathcal V,m$ such that for $\rho\ge\rho_0$ a Poisson sprinkling of $X$ at density $\rho$ is $(\rho,C\log\rho)$-faithful with probability at least $1-\rho^{-m}$.
+\end{theorem}
+\begin{corollary}[Statistics]\label{cor:stat}
+(a) Let $X_1,X_2\in\G$ with $\vol(X_i')\le\mathcal V$ and $\rho$ large. If the laws of the random orders sprinkled from $X_1$ and $X_2$ at density $\rho$ have total variation distance less than $1-2/\rho$, then there is $\Phi$ as in Theorem~\ref{thm:main}(ii) with metric error $\rho^{-1/2+\delta}$. (b) If $X_1,X_2$ are any compact causally convex regions with nonempty interiors in globally hyperbolic spacetimes, and for one density all finite orders have the same probability of being the sprinkling of $X_1$ and of $X_2$ up to isomorphism, then their interiors are isometric.
+\end{corollary}
+So about $\theta^{-2-\delta}$ points suffice to tell apart regions whose metrics differ by $\theta$. Part (b) is Bombelli's conjecture \cite{Bombelli} for compact regions. For equal dimensions $d\ge3$ it seems to follow already from Braun's theorem (Section~\ref{sec:prior}).
+
+There is also a version for proper times with explicit constants. Call $X$ \emph{controlled} by $H\ge r_0>0$, $K\ge0$, $Kr_0^2\le\frac12$, if $t$ has height at most $H$ on $X$ and
+\begin{equation}\label{eq:G2}|V(p,q)-c_d\tau(p,q)^d|\le Kr^2\,c_d\tau(p,q)^d\qquad\text{for }p\le q\text{ in }X\text{ with }r=t(q)-t(p)\le r_0 .\end{equation}
+\begin{theorem}[Explicit bound {\cite[Thm.~3, Prop.~14]{EV}}]\label{thm:explicit}
+Every $X\in\G$ is controlled, with uniform constants. If two controlled regions of dimension $d$, with common $H,r_0,K$ and proper times at most $D$, share $C$ through $(\rho,\Lambda)$-faithful embeddings, then for \emph{all} $c,c'\in C$, near the boundary or nearly null as they may be,
+\[|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le13\sqrt{\tfrac H{r_0}\,D\,s},\qquad s=\Bigl(\frac{6\Lambda}{c_d\rho}\Bigr)^{1/d}.\]
+\end{theorem}
+The second statement has been checked in Lean, given \eqref{eq:G2} and standard facts (Section~\ref{sec:verif}).
+
+\subsection{Results for infinite spacetimes}
+In an infinite spacetime a sprinkling contains arbitrarily bad fluctuations somewhere, so one can ask for \eqref{eq:faith} only in a restricted family of diamonds. The natural choice is \emph{local} faithfulness: all diamonds that fit in a chart of fixed small size, for spacetimes in a class $\B$ of uniformly bounded geometry with a reference field $T$ (Section~\ref{sec:infinite}). The order is still exact and global.
+
+\begin{theorem}[Counterexample]\label{thm:counter}
+Let $d\ge2$. There is a complete, globally hyperbolic, non-flat spacetime $M_1\in\B$ of dimension $d$, namely $(1+a_0\cos x^1)^{2/d}\eta$ on $\R^d$ with $a_0$ fixed and small, and a constant $A$, such that for all large $\rho$ one infinite causal set has locally $(\rho,A\log\rho)$-faithful embeddings both in $M_1$ and in Minkowski space $M_2$. No local diffeomorphism $\Phi$ from $M_1$ to $M_2$ has $\|\Phi^*g_2-g_1\|_{C^2}\le c$, with $c>0$ independent of $\rho$, on any ball of a certain fixed radius. The rest frames of the two spacetimes differ by a boost with factor $\gamma$, which can be any number between $C(\rho/\Lambda)^{2/d}$ and $\rho^2$.
+\end{theorem}
+(For $d=2$ take $\gamma\sim\rho$.) So the local form of the conjecture is false for infinite spacetimes without a further condition. The condition is that the frames are comparable:
+\begin{theorem}[Global approximate isometry]\label{thm:global}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$ that are matched at a fixed scale $r$ (Definition~\ref{def:match}). Let $m\in\mathbb N$, $\delta>0$. If $\eps$ is small, there is a diffeomorphism $\Phi$ of $M_1$ \emph{onto} $M_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m}\le C_*\,\eps^{1-\delta}\ \text{ on all of }M_1,\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\,\eps\quad(c\in C).\]
+$C_*$ depends only on $\B,r,m,\delta$, not on the duration or size of the spacetimes.
+\end{theorem}
+So proper times agree up to a fixed small \emph{relative} error over any distance, along curves of bounded boost. Matching is automatic in several cases, for example for spatially compact spacetimes of infinite duration (Theorem~\ref{thm:auto}). Exact isometry fails in general (Proposition~\ref{prop:exact}).
+
+\subsection{Organization}
+Sections~\ref{sec:prelim} and \ref{sec:core} contain the complete proof of Theorems~\ref{thm:main} and \ref{thm:stab}. Section~\ref{sec:sharp} treats sharpness, Section~\ref{sec:limits} sprinklings and limits, and Section~\ref{sec:infinite} infinite spacetimes. Section~\ref{sec:discussion} compares with prior work, says what has been checked and how, and lists open problems. Statements marked \cite{EV} are proved in the supplement: an extended version of this paper with companion notes S1 to S8, scripts, and Lean files.

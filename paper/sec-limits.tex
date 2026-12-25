@@ -1,0 +1,26 @@
+\section{Sprinklings and limits}\label{sec:limits}
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}]
+Order is preserved by definition. Sprinkle in $X'$ and restrict to $X$. This does not change counts in $J(p,q)\subset X$. Take a $\rho^{-1}$-net of $X$ for $d_h$, with at most $C\mathcal V\rho^d$ points. For $p\le q$ in $X$ and net points $\bar p,\bar q$ within $\rho^{-1}$, put $p^\pm=\varphi_{\pm C/\rho}\bar p$, $q^\pm=\varphi_{\pm C/\rho}\bar q$, so that $J(p^+,q^-)\subset J(p,q)\subset J(p^-,q^+)\subset X'$. The outer and inner volumes differ by at most $C/\rho$: if $z\in J^+(p^-)$, then $\varphi_{C'/\rho}z\in J^+(p^+)$ by Lemma~\ref{lem:shift}(a), so each flow line spends parameter time at most $C'/\rho$ in $J^+(p^-)\setminus J^+(p^+)$. The other end is the time-reverse.
+
+For a Poisson variable $N$ of mean $\mu$, $|N-\mu|\le\sqrt{2\mu x}+x$ with probability at least $1-2e^{-x}$. Apply this to the at most $C\rho^{2d}$ outer and inner diamonds with $x=(2d+m)\log\rho+C$. With probability at least $1-\rho^{-m}$ all bounds hold. Then with $\mu=\rho V(p,q)$
+\[\#(C\cap J(p,q))\le(\mu+C)+\sqrt{2(\mu+C)x}+x\le\mu+\sqrt{2\mu x}+2x+2C,\]
+and likewise from below. This is \eqref{eq:faith} with $\Lambda=2x+2C$.
+\end{proof}
+
+\begin{theorem}[Uniqueness in the limit]\label{thm:rigid}
+Let $X_i\subset M_i$, $i=1,2$, be compact and causally convex with nonempty interiors, of dimensions at least $2$, in globally hyperbolic spacetimes. Suppose that for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_i^n,\Lambda_n)$-faithful embeddings in $X_i$, each at its own density, and $\Lambda_n/\rho_i^n\to0$. Then the dimensions are equal, $\rho_1^n/\rho_2^n$ has a limit $\lambda\in(0,\infty)$, and there is a diffeomorphism $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$ with $\phi^*g_2=\lambda^{2/d}g_1$.
+\end{theorem}
+\begin{proof}
+In a globally hyperbolic spacetime $\ll$ is open, $\le$ is closed, $V$ is continuous, and $V(p,q)>0$ if and only if $p\ll q$. Pass to a subsequence along which $\{(f_1^nc,f_2^nc)\}\subset X_1\times X_2$ converges to a closed set $\mathcal R$ in the Hausdorff sense and $\rho_1^n/\rho_2^n\to\lambda\in[0,\infty]$.
+
+\emph{$\mathcal R$ preserves $\ll$ and volume.} Every interior point has a partner, because each neighbourhood contains a diamond of positive volume, hence elements for large $n$. Let $(x,y),(x',y')\in\mathcal R$ be limits along $c_n,c_n'$, and $x\ll x'$. For large $n$, $c_n\prec c_n'$, and both intervals contain the same number $N_n$ of elements. As $N_n/\rho_1^n\to V_1(x,x')$ and $N_n/\rho_2^n\to V_2(y,y')$, $V_2(y,y')=\lambda V_1(x,x')$. So $\lambda<\infty$, by symmetry $\lambda>0$, and
+\begin{equation}\label{eq:pres}x\ll x'\iff y\ll y',\qquad V_2(y,y')=\lambda V_1(x,x').\end{equation}
+
+\emph{Bijection.} Let $x\in\operatorname{int}X_1$, $(x,y)\in\mathcal R$. Choose interior $x_-\ll x\ll x_+$ with partners $y_\pm$. Then $y\in I^+(y_-)\cap I^-(y_+)\subset X_2$, so $y$ is interior. If also $(x,\tilde y)\in\mathcal R$, take interior $y_k\ll y$, $y_k\to y$, with partners $x_k$. By \eqref{eq:pres} $x_k\ll x$, so $y_k\ll\tilde y$, and in the limit $y\le\tilde y$. By symmetry $y=\tilde y$. With the roles exchanged, $\mathcal R$ restricts to the graph of a bijection $\phi$ of the interiors.
+
+\emph{Smooth homothety.} The interiors are causally convex and strongly causal, so the sets $I^+(a)\cap I^-(b)$ form a base of the topology and $\phi$ is a homeomorphism. By invariance of domain $d_1=d_2=:d$. Let $y=\phi(x)$ and choose $z'_1,\dots,z'_d\ll y$ close to $y$, joined to $y$ by geodesics with independent timelike tangents, such that $G=(V_2(z'_j,\cdot))_j$ is a smooth chart near $y$ (Lemma~\ref{lem:vol}(4)). Let $z_j=\phi^{-1}(z_j')\ll x$. They are close to $x$, and $V_1(z_j,\cdot)$ is smooth near $x$ however boosted the pair is: in the rest frame of a small timelike pair, scaled to unit proper time, the metric is close to $\eta$ in every $C^k$ \cite[Prop.~14]{EV}. By \eqref{eq:pres} $G\circ\phi=\lambda(V_1(z_j,\cdot))_j$, so $\phi$ is smooth, and likewise $\phi^{-1}$. For future timelike $v$ at $x$, $V_1(x,\exp_x\sigma v)=c_d\sigma^d(-g_1(v,v))^{d/2}(1+o(1))$ and the same for $V_2(y,\phi(\exp_x\sigma v))$ with $g_2(d\phi v,d\phi v)$. So \eqref{eq:pres} gives $\phi^*g_2=\lambda^{2/d}g_1$ on timelike vectors, hence everywhere. Finally $\lambda=\vol(\operatorname{int}X_2)/\vol(\operatorname{int}X_1)$ does not depend on the subsequence.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:stat}]
+(a) Let $A_i$ be the set of finite orders with a $(\rho,\Lambda)$-faithful embedding in $X_i$, $\Lambda=C\log\rho$. By Theorem~\ref{thm:poisson}, with $m=1$, each law gives $A_i$ probability at least $1-1/\rho$. If $A_1\cap A_2=\emptyset$, the laws have distance at least $1-2/\rho$. Otherwise apply Theorem~\ref{thm:main}. (b) The numbers of elements have equal Poisson laws, so the volumes agree. Conditioning on $n$ elements, the orders of $n$ independent uniform points have equal laws for every $n$, so the hypothesis holds at every density. By (a) the regions share faithful sets with $\Lambda/\rho\to0$. Apply Theorem~\ref{thm:rigid} with $\rho_1^n=\rho_2^n$.
+\end{proof}

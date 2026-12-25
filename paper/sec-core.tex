@@ -1,0 +1,67 @@
+\section{The core theorem and its consequences}\label{sec:core}
+The main theorem, and its versions with imperfect order or rough geometry, follow from one statement about maps for which interval volumes agree approximately. Neither order nor counting occurs in it. In this section $\G$ may contain regions of finitely many dimensions, $V_i$ is the interval volume of $X_i$, and $V_i(p,q)=0$ if $p\not\le q$.
+
+\begin{theorem}[Core]\label{thm:core} Let $\kappa,\delta>0$ and $m,N\in\mathbb N$. There are $C_*,e_*>0$ depending only on $\G,\kappa,\delta,m,N$ such that the following holds. Let $X_1,X_2\in\G$, $X_1^\kappa\ne\emptyset$, let $A$ be a set, $f_i:A\to X_i$ maps, and $\nu,\sigma\in(0,e_*]$ with
+\begin{itemize}
+\item[(V)] $|V_1(f_1a,f_1a')-V_2(f_2a,f_2a')|\le\nu$ for all $a,a'\in A$;
+\item[(D)] every ball $B_h(x,\sigma)\subset X_i$ contains a point of $f_i(A)$, $i=1,2$.
+\end{itemize}
+Then $\dim X_1=\dim X_2$, and with $e:=\nu+\sigma^N$ there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*e^{1-\delta},\qquad d_{h_2}(\Phi(f_1a),f_2a)\le C_*e\quad\text{if }f_1a\in X_1^\kappa .\]
+\end{theorem}
+The density scale $\sigma$ enters only through $\sigma^N$, with $N$ arbitrary. So an element is located much more precisely than the distance to its neighbours.
+
+\begin{proof}
+Let $d_i=\dim X_i$, $D=\max d_i$, $\sigma_*=\sigma+\nu^{1/D}$. By (V),
+\begin{equation}\label{eq:rel}V_1(f_1a,f_1a')>\nu\ \Rightarrow\ f_2a\ll f_2a',\end{equation}
+and conversely. All steps are symmetric in the two regions.
+
+\emph{Step 0. Depth transfers.} Let $f_1a\in X_1^\kappa$. By (D) and \eqref{eq:small} there are $b,b'\in A$ with $V_1(f_1b,f_1a),V_1(f_1a,f_1b')\ge c$. By (V) the same holds in $X_2$ with $c/2$, and by Lemma~\ref{lem:vol}(1) a ball $B_{h_2}(f_2a,\kappa')$, $\kappa'\ge c$, lies in $J(f_2b,f_2b')\subset X_2$.
+
+\emph{Step 1. Lipschitz bound.} If $f_1a,f_1\tilde a\in X_1^{\kappa/4}$ and $r=d_{h_1}(f_1a,f_1\tilde a)\le c$, then
+\begin{equation}\label{eq:lip}d_{h_2}(f_2a,f_2\tilde a)\le C(r+\sigma_*),\end{equation}
+and conversely. For a large constant $K$ take $z\in A$ with $f_1z$ within $\sigma$ of $\varphi_{K(r+\sigma_*)}f_1a$. By \eqref{eq:small}, $V_1(f_1a,f_1z)$ and $V_1(f_1\tilde a,f_1z)$ are at least $c(K\sigma_*)^{d_1}\ge cK^2\nu>\nu$, so $f_2a,f_2\tilde a\le f_2z$. Take $x\in A$ with $V_1(f_1x,f_1a),V_1(f_1x,f_1\tilde a)\ge c$. By (V) and Lemma~\ref{lem:vol}(2), $V_2(f_2x,f_2z)-V_2(f_2x,f_2a)\le C(r+\sigma_*)$, and Lemma~\ref{lem:vol}(3) in $X_2$ gives $d_{h_2}(f_2a,f_2z)\le C(r+\sigma_*)$. The same holds for $\tilde a$.
+
+\emph{Step 2. Dimension.} Fix a small $r$ and a large $K$. A ball of radius $r$ in $X_1^{\kappa/2}$ contains at least $c(r/K\sigma_*)^{d_1}$ points of $f_1(A)$ that are $K\sigma_*$-separated. By the converse of \eqref{eq:lip} their partners are $cK\sigma_*$-separated, and by \eqref{eq:lip} they lie in a ball of radius $Cr$. So $c(r/K\sigma_*)^{d_1}\le C(r/K\sigma_*)^{d_2}$, which for small $\sigma_*$ forces $d_1\le d_2$. By symmetry $d_1=d_2=:d$.
+
+\emph{Step 3. Volume charts.} Let $f_1a_*\in X_1^{\kappa/2}$. Fix independent future unit timelike vectors $\omega_1,\dots,\omega_d$ of $\R^{1,d-1}$ and a small $r_2$. Take $a_b\in A$ with $f_1a_b$ within $\sigma$ of $\exp_{f_1a_*}(-r_2\omega_b)$, and put
+\[F=(V_1(f_1a_b,\cdot))_{b\le d},\qquad G=(V_2(f_2a_b,\cdot))_{b\le d}.\]
+By Lemma~\ref{lem:vol}(4), $F$ is smooth near $f_1a_*$ with uniform bounds, and $dF_b$ is there a multiple of $\omega_b^\flat+O(r_2)$, bounded above and below for fixed $r_2$. So for $r_2$ small $F$ is a chart on a ball of uniform radius. By \eqref{eq:lip} and (V), $d_{h_2}(f_2a_b,f_2a_*)\le Cr_2$ and $V_2(f_2a_b,f_2a_*)\ge cr_2^d$. By Lemma~\ref{lem:vol}(5) these pairs have bounded boost, so $G$ is smooth with uniform bounds on a ball of uniform radius.
+
+$G$ is a chart: let $v$ be an $h_2$-unit vector at $f_2a_*$ and $\mu$ small. Take $a\in A$ with $f_2a$ within $\sigma$ of $\exp(\mu v)$. By the converse of \eqref{eq:lip}, $|F(f_1a)-F(f_1a_*)|\ge c\mu-C\sigma_*$, so by (V) $|G(f_2a)-G(f_2a_*)|\ge c\mu-C\sigma_*$. The left side is at most $\mu|dG(v)|+C\mu^2+C\sigma$. Fix $\mu$ small, then let $\sigma_*$ be small: $|dG(v)|\ge c$. So $F$ and $G$ cover a common ball $\mathcal D\subset\R^d$ of uniform radius around $F(f_1a_*)$, and by (V)
+\begin{equation}\label{eq:match}|F(f_1a)-G(f_2a)|\le C\nu,\qquad d_{h_2}(G^{-1}F(f_1a),f_2a)\le C\nu\qquad(f_1a\text{ near }f_1a_*).\end{equation}
+
+\emph{Step 4. Reading off the metric.} Let $\hat g_1=F_*g_1$, $\hat g_2=G_*g_2$ on $\mathcal D$, with volume functions $\hat V_i$. There are a smaller ball, again called $\mathcal D$, and a ball $W$ of vectors, both of uniform size, with $-\hat g_i(w,w)\ge c$ on $\mathcal D\times W$ for $i=1,2$. For $i=1$ this is clear, with $W$ centred at $F_*T$. For $i=2$ let $R$ be small and fixed, and take $a,a'\in A$ with $F(f_1a),F(f_1a')$ within $C\sigma$ of $x,x+Rw$. Then $V_1\ge c_3R^d$ for this pair, with $c_3$ independent of $R$, so $V_2\ge\frac{c_3}2R^d$ for small $\nu$. By \eqref{eq:match} and Lemma~\ref{lem:vol}(5), $w$ lies within $O(R+(\sigma+\nu)/R)$ of a compact set of $\hat g_2$-timelike vectors that does not depend on $R$. Take $R$ small and then $\sigma,\nu$ small.
+
+By Lemma~\ref{lem:vol}(4), $\hat V_i(x,x+Rw)=R^dv_i(x,w,R)$ on $\mathcal D\times W\times[0,R_0]$, with uniform $C^k$ bounds. Put $u=v_1-v_2$. If $x=F(f_1a)$ and $x+Rw=F(f_1a')$, then (V), \eqref{eq:match} and Lemma~\ref{lem:vol}(2) give $|u(x,w,R)|\le C\nu R^{-d}$. For fixed $R$ such $(x,w)$ are $C\sigma/R$-dense in $\mathcal D\times W$. So by Lemma~\ref{lem:interp} $|u(\cdot,\cdot,R)|\le C_k(\nu R^{-d}+(\sigma/R)^k)$. For fixed $(x,w)$ interpolate $u(x,w,\cdot)$ by a polynomial of degree $<k$ at $k$ equally spaced nodes in $[R,2R]$ and evaluate at $0$:
+\begin{equation}\label{eq:extrap}
+\sup_{\mathcal D\times W}|u(\cdot,\cdot,0)|\le C_k\bigl(\nu R^{-d}+(\sigma/R)^k+R^k\bigr).
+\end{equation}
+Take $R=e^{\delta'}$, $\delta'\le1/2N$. As $\sigma\le e^{1/N}$, $\sigma/R\le e^{1/2N}$, and for $k$ large the right side is at most $Ce^{1-d\delta'}$. By Lemma~\ref{lem:vol}(4), $u(x,w,0)=c_d[(-\hat g_1(w,w))^{d/2}-(-\hat g_2(w,w))^{d/2}]$. So $|(\hat g_1-\hat g_2)(w,w)|\le Ce^{1-d\delta'}$ for $w$ in the open set $W$, hence $|\hat g_1-\hat g_2|\le Ce^{1-d\delta'}$ on $\mathcal D$. By Lemma~\ref{lem:interp}, $\|\hat g_1-\hat g_2\|_{C^m}\le Ce^{1-\delta}$ if $\delta'$ is small and $k$ large.
+
+\emph{Step 5. Gluing.} The local maps $G^{-1}F$ are defined on balls of a uniform radius $r_4$. Cover $X_1^\kappa$ by balls of radius $r_4/2$ around a maximal $r_4/4$-separated set of points $f_1a_\alpha$, with local maps $\Phi_\alpha$. If a point lies in two of these balls, both maps are defined on the ball of radius $r_4/4$ around it. There they differ by $C\nu$ on the $\sigma$-dense set $f_1(A)$, hence by $C(\nu+\sigma^k)\le Ce$ everywhere, and by $Ce^{1-\delta}$ in $C^{m+1}$. Let $\Phi$ be the $h_2$-centre of mass of the $\Phi_\alpha$, weighted by a partition of unity with uniform bounds. It satisfies both estimates, and is injective on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, points of $f_1(A)$ within $\sigma$ of $x,\tilde x$ have partners within $C(\sigma+e)$ of each other, which contradicts the converse of \eqref{eq:lip}. By Step 0 the image lies in $X_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $A=C$. For $c\preceq c'$ the maps $f_i$ carry the interval $[c,c']$ onto the elements in $J(f_ic,f_ic')$. So the counts agree, and as $V_i\le C$, \eqref{eq:faith} for both embeddings gives (V) with $\nu=C\eps$. If $\rho V\ge3\Lambda$ then $\rho V-\sqrt{\Lambda\rho V}-\Lambda>0$, so a diamond of this volume contains an element, and by \eqref{eq:small} (D) holds with $\sigma=C\max_i(\Lambda/\rho)^{1/d_i}$. Take $N\ge\max d_i$, so $\sigma^N\le C\eps$. This gives (i) and (ii).
+
+(iii) By Lemma~\ref{lem:vol}(1) and Lemma~\ref{lem:shift}(a), $B_h(z,\kappa')\subset X_1$ for $z\in J(f_1c,f_1c')$. So $\Phi$, built for $\kappa'$, is defined along the maximizer $\gamma$ from $f_1c$ to $f_1c'$. As $\tau_1\ge\kappa$, $\gamma$ has bounded boost, so $\Phi\circ\gamma$ is $g_2$-timelike of length at least $\tau_1-C\eps^{1-\delta}$. Its ends are within $C\eps$ of $f_2c,f_2c'$, and Lemma~\ref{lem:shift}(b) gives $\tau_2\ge\tau_1-C\eps^{1-\delta}$. Exchange the roles.
+\end{proof}
+
+\subsection{Imperfect order}\label{sec:stab}
+\begin{lemma}\label{lem:trans} Let $C_i$ be finite sets with common part $C$, $f_i:C_i\to X_i$ any maps, $c\le_ic'$ short for $f_ic\le f_ic'$, and
+\begin{gather*}
+\nu_0=\max_i\sup_{p\le q}\bigl|\tfrac1\rho\#f_i^{-1}(J(p,q))-V_i(p,q)\bigr|,\qquad\beta=\max_i\tfrac1\rho\#(C_i\setminus C),\\
+\Delta(c)=\tfrac1\rho\#\{z\in C:z,c\text{ related differently by }\le_1,\le_2\}.
+\end{gather*}
+Then $|V_1(f_1c,f_1c')-V_2(f_2c,f_2c')|\le2\nu_0+\beta+\Delta(c)+\Delta(c')$ for all $c,c'\in C$, related or not.
+\end{lemma}
+\begin{proof}
+Let $I_i=\{z\in C:c\le_iz\le_ic'\}$. If $c\le_ic'$, then $\#I_i/\rho-\nu_0\le V_i\le\#I_i/\rho+\nu_0+\beta$. Elements of $I_1\triangle I_2$ are related differently to $c$ or to $c'$. This gives the claim if $c\le_ic'$ for both $i$. If $c\le_1c'$ only, then $I_2=\emptyset$ because $\le_2$ is transitive, so $\#I_1\le\rho(\Delta(c)+\Delta(c'))$, and $V_2=0$. If neither holds, both volumes vanish.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:stab}(a)]
+We may assume $\alpha>0$. As $\sum_c\Delta(c)\le2\alpha\rho$, the set $B=\{c:\Delta(c)>\alpha^{1-\delta}\}$ has at most $2\rho\alpha^\delta$ elements. Take $A=C\setminus B$ in Theorem~\ref{thm:core}. The elements of $B$ are dropped as end points only. They still count in the intervals of Lemma~\ref{lem:trans}. So (V) holds with $\nu=2(\nu_0+\beta+\alpha^{1-\delta})$. If $V_i(p,q)>\nu_0+\beta+2\alpha^\delta$, then $J(p,q)$ contains an element of $A$, so (D) holds with $\sigma^d=C(\nu_0+\beta+\alpha^\delta)$. For an integer $N\ge d/\delta$, $\sigma^N\le C(\nu_0+\beta+\alpha)$. So $e\le C(\nu_0+\beta+\alpha^{1-\delta})$, and $e^{1-\delta}\le C(\nu_0+\beta+\alpha)^{1-2\delta}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:stab}(b)]
+Take $A=C$ in Theorem~\ref{thm:core} and the maps $\pi_i\circ f_i$. Counting gives $|v_{Y_1}-v_{Y_2}|\le C\eps$ on pairs of elements, hence (V) with $\nu=C\eps+2w$. For (D) let $\sigma_0=w^{1/d}+(\Lambda/\rho)^{1/d}$ and let $K$ be a large constant. Given $x$ with $B_h(x,C\sigma_0)\subset X_i$, (C2) provides $y_-,y,y',y'_+\in Y_i$ with images within $\sigma_0$ of $\varphi_ux$ for $u=-2K\sigma_0,-K\sigma_0,K\sigma_0,2K\sigma_0$. By (C1) and \eqref{eq:small}, $v(y,y')\ge3\Lambda/\rho$ and $v(y_-,y),v(y',y'_+)>w$. So some element $z$ has $y\le f_iz\le y'$. As $v(y_-,f_iz)\ge v(y_-,y)>w$, (C1) gives $\pi_iy_-\le\pi_if_iz$, and likewise $\pi_if_iz\le\pi_iy'_+$. So $\pi_if_iz\in B_h(x,C\sigma_0)$, and (D) holds with $\sigma=C\sigma_0$. Take $N\geq\max d_i$.
+\end{proof}

@@ -13,3 +13,7 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 - `check_statistics.py` (argument `stress`, `noise`, `chi2` or `wave`): single steps of the statistical theorems (Theorems 28 and 29).
 - `check_quasicrystal.py` (arguments: duration, rapidity, samples): counts for the cut-and-project set in d = 3 at growing boosts.
 - `check_analytic.py`: linear programming test of the extrapolation lemma behind Theorem 32.
+
+`frames/`: the hidden wave of Theorem 33. `check_hidden_wave.py` (12 s), `check_waves_sprinkling.py` (28 s), and `check_review.py`, written separately by a reviewer. Outputs beside them.
+
+`theorem-9/check_theorem9.py` (36 s): two conformal metrics sharing one causal set, d = 2, 3, 4. The C^0 metric error stays below 4.5 (Lambda/rho)^(1/2). The light cones of the two metrics agree, so it tests only the volume part.

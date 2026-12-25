@@ -1,6 +1,8 @@
 # A finite-density version of the causal set Hauptvermutung
 
-`hauptvermutung.pdf` (source: `hauptvermutung.tex`) proves one precise version of the conjecture. **Working draft, version 3, not peer reviewed.**
+**Start with `paper/paper.pdf`**: the single manuscript meant for a specialist, with complete proofs of the main theorem and the counterexample. Everything else is its supplement.
+
+`hauptvermutung.pdf` (source: `hauptvermutung.tex`) is the extended version, with stable theorem numbers. All theorem numbers below refer to it. **Working draft, version 3, not peer reviewed.**
 
 If one finite causal set embeds faithfully (order exact, interval counts = density x volume up to Poisson-size errors, Lambda ~ log rho) in two compact regions of bounded geometry at the same density rho, then, with s ~ (Lambda/rho)^(1/d) the discreteness length up to a logarithm:
 
@@ -19,13 +21,15 @@ Imperfect order: the metrics still agree if a small share of the relations is wr
 
 Statistics: if the random orders sprinkled from two regions are not almost perfectly distinguishable, the metrics agree up to rho^(-1/2+delta) (Theorem 28). The delta in Theorem 9 cannot be dropped (Theorem 29, if the class allows short waves). Proofs in `notes/statistics.tex`.
 
-For uniformly analytic metrics the exact loss is a power of a logarithm: the C^0 error is (Lambda/rho)^(1/2) times (log)^(d/2), and no better function works (Theorem 32, `notes/analytic.tex`).
+For uniformly analytic metrics the exact loss is a power of a logarithm: the C^m error is (Lambda/rho)^(1/2) times (log)^(m+d/2), and no better function works (Theorem 32, `notes/analytic.tex`).
 
 Infinite spacetimes at fixed density: one global map with the same error at every point, if the local rest frames are comparable (Theorem 30). They are comparable in three cases, for example for spatially compact spacetimes of infinite duration (Theorem 31). Proofs in `notes/fixed-density.tex`.
 
-Not proved: that the frames are always comparable; the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
+That condition cannot be dropped: in every dimension one infinite causal set passes the local counting tests both in flat space and in a fixed curved spacetime, whose curvature is hidden by a huge boost between the frames (Theorem 33, `notes/frames-counterexample.tex`). Theorem 34 lists what suffices instead (`notes/frames-proof.tex`).
 
-`notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling), `statistics.tex` (Theorems 28 and 29), `fixed-density.tex` (Theorems 30 and 31).
+Not proved: uniqueness for infinite spacetimes that both satisfy the null energy condition (for example vacuum); the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
+
+`notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling), `statistics.tex` (Theorems 28 and 29), `fixed-density.tex` (Theorems 30 and 31), `frames-counterexample.tex` and `frames-proof.tex` (Theorems 33 and 34, reviewed in `frames-review.md`), and `independent-proof.md` (a third proof of Theorem 9, from Theorem 3 only; `independent-proof-findings.md` reports the check).
 
 `numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole. `numerics/simulations/` holds sprinklings in 3 and 4 dimensions: they agree with Theorems 3 and 7 over the range tested, and are too coarse to confirm the metric theorems (see `SUMMARY.md` there).
 

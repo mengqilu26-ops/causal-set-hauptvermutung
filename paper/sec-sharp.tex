@@ -1,0 +1,64 @@
+\section{How good is the rate?}\label{sec:sharp}
+\subsection{Waves}
+\begin{lemma}\label{lem:wave}
+There is $A_d$ such that for every causal diamond $J$ of proper time $\tau$ in Minkowski space, every spacelike covector $K$, every phase $\phi$, and $\kappa\ge(K^2)^{1/2}$ the length of the spatial part of $K$ in the rest frame of $J$,
+\[\Bigl|\int_J\cos(K\cdot x+\phi)\,dx\Bigr|\le A_d(\tau/\kappa)^{d/2}\le A'_d\,(K^2)^{-d/4}\,V(J)^{1/2}.\]
+\end{lemma}
+\begin{proof}
+In the rest frame the slice of $J$ at time $t$ is a ball of radius $r=\frac\tau2-|t|$ in dimension $n=d-1$, whose Fourier transform is $(2\pi r/\kappa)^{n/2}J_{n/2}(\kappa r)$. As $|J_{n/2}(z)|\le Cz^{-1/2}$, this is at most $Cr^{(n-1)/2}\kappa^{-d/2}$. Integrate over $t$, and use $V(J)=c_d\tau^d$.
+\end{proof}
+\begin{lemma}[Transfer]\label{lem:transfer} Suppose two metrics have the same causal order and $\rho|V_1-V_2|\le\mu\sqrt{\rho V_1}$ on all diamonds of a family. If \eqref{eq:faith} holds for the first on this family, it holds for the second with $(\sqrt\Lambda+\mu)^2$ in place of $\Lambda$.
+\end{lemma}
+\begin{proof} $\sqrt{\rho V_1}\le\sqrt{\rho V_2}+\mu$, so $|\#-\rho V_2|\le(\sqrt\Lambda+\mu)\sqrt{\rho V_1}+\Lambda\le(\sqrt\Lambda+\mu)\sqrt{\rho V_2}+(\sqrt\Lambda+\mu)^2$.\end{proof}
+Let $\mathcal J\subset\R^d$ be a flat diamond of unit duration with vertical axis, and
+\begin{equation}\label{eq:wave}g_{a,k}=(1+a\cos kx^1)^{2/d}\eta .\end{equation}
+It has the causal order of $\eta$ and volume density $1+a\cos kx^1$. If $a\le c\,\eps k^{d/2}$ and $a\le\frac12$, then by Lemmas~\ref{lem:wave} and \ref{lem:transfer} every $(\rho,\Lambda)$-faithful set for $\eta$ is $(\rho,\frac94\Lambda)$-faithful for $g_{a,k}$, \emph{with the same points}.
+
+\begin{lemma}\label{lem:sep}
+For $\kappa$ small there are $k_0,c>0$ such that for $k\ge k_0$, $0<a\le\frac12$ and every smooth open embedding $\Phi$ of a neighbourhood of $\mathcal J^\kappa$ into $\mathcal J$, $\|\Phi^*g_{a,k}-\eta\|_{C^0(\mathcal J^\kappa)}\ge c\,a$. Here $c$ does not depend on $k$.
+\end{lemma}
+\begin{proof}
+Let $g_2=g_{a,k}$ and let $\theta$ be the norm in question, which we may assume to be small. Fix vertical diamonds $J_0\subset\operatorname{int}J_0^+\subset\mathcal J^\kappa$.
+
+\emph{Diamonds lift.} Let $q'$ run along a timelike segment of bounded boost in $J_0$ from $p$ to $q$. As long as $J_2(\Phi p,\Phi q')\subset\Phi(\operatorname{int}J_0^+)$, causal curves from $\Phi p$ to $\Phi q'$ lift to curves that are causal for a metric within $\theta$ of $\eta$. So they lie in a slightly widened $J_\eta(p,q')$, inside a fixed compact part of $\operatorname{int}J_0^+$. By upper semicontinuity of $J_2$ the inclusion persists for slightly larger $q'$, and it is closed by the uniform bound, so it holds for $q'=q$. Comparing cones and lengths with those of $\eta$, we get for $\tau_\eta(p,q)\ge c$
+\begin{equation}\label{eq:liftd}|V_2(\Phi p,\Phi q)-V_\eta(p,q)|\le C\theta,\qquad|\tau_2(\Phi p,\Phi q)-\tau_\eta(p,q)|\le C\theta ,\end{equation}
+and since $V_\eta=c_d\tau_\eta^d$, $|V_2-c_d\tau_2^d|\le C\theta$ for the pair $(\Phi p,\Phi q)$.
+
+\emph{A bad pair.} $\Phi(\operatorname{int}J_0^+)$ contains a set $J_2(\Phi p_0,\Phi q_0)$. As a set it is a flat diamond, of duration at least $c$ inside $\mathcal J$, so its boost is bounded and it contains a ball of fixed radius. For $k\ge k_0$ this ball contains $y,y'$ on a vertical line with $kx^1\in2\pi\Z$, at flat distance $\ell\ge c$. The first part applies to their preimages $p,q$: the segment from $y$ to $y'$ lifts to a curve that is causal for a metric within $\theta$ of $\eta$ and has length at least $c$ in it. Its Euclidean length is at most $C$, so $\tau_\eta(p,q+C\theta\dd_t)\ge c-C\sqrt\theta$, and Lemma~\ref{lem:shift}(b) gives $\tau_\eta(p,q)\ge c/2$. Now $\tau_2(y,y')\ge(1+a)^{1/d}\ell$, because proper time along the crest sees the maximum of the factor, while $|V_2(y,y')-c_d\ell^d|\le Cak^{-d/2}$ by Lemma~\ref{lem:wave}, because volume sees its mean. So $c_d\tau_2^d-V_2\ge a(c_d\ell^d-Ck^{-d/2})\ge ca$ for $k\ge k_0$, and $\theta\ge ca$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(a), (b)]
+(a) Take $\Lambda=C\log\rho$ with $C$ as in Theorem~\ref{thm:poisson}, so that a set faithful for $\eta$ exists, $k$ fixed and $a=c\,\eps k^{d/2}$. If such classes contain $(\mathcal J,g_{a,k})$ for each $k$ and small $a$, no bound $C_*\eps$ can hold: let $k\to\infty$ and $\rho$ large depending on $k$. (b) Take $a\sim k^{-J}$, which keeps $J$ derivatives bounded. Then $a\sim\eps k^{d/2}$ gives $a\sim\eps^{2J/(2J+d)}$.
+\end{proof}
+
+\subsection{The exact rate for analytic bounds}
+\begin{lemma}\label{lem:anvol} Let $X\in\G_K$. The function $v$ of Lemma~\ref{lem:vol}(4) extends to a holomorphic function, bounded by $C$, for $x,w$ in complex neighbourhoods of uniform size and $R$ in a complex disc $|R|<R_0$ about $0$. For real $R\in(-R_0,0)$
+\begin{equation}\label{eq:neg}|R|^d\,v(x,w,R)=V(x-|R|w,\,x).\end{equation}
+\end{lemma}
+\begin{proof} $g$ extends holomorphically to a uniform complex neighbourhood of the chart. Solutions of ordinary differential equations with holomorphic data, inverse functions and implicit functions are holomorphic, on neighbourhoods controlled by the bounds. The proof of Lemma~\ref{lem:vol}(4) consists of such steps. In \eqref{eq:volint} use affine substitutions, first in $\theta$ and then in $x$, that make all limits of integration constant. The integrand is then holomorphic in the parameters. All steps make sense for real $R$ of either sign. For $R<0$ the map $\xi\mapsto\exp_x(R|\tilde w|\xi)$ reverses time, so it maps $D_R$ onto $J(x+Rw,x)$, which gives \eqref{eq:neg}.
+\end{proof}
+\begin{lemma}[Values at a gap]\label{lem:gap} Let $a\ge0$, $A\ge1$. There is $C=C(a,A)$ such that for $0<\mu\le e^{-4}$ and $r=1/\log\frac1\mu$: if $f$ is holomorphic near the closed unit disc, $|f|\le A$ there, and $|f(R)|\le\mu|R|^{-a}$ for real $R$ with $r\le|R|\le1$, then $|f(0)|\le C\mu\,(\log\frac1\mu)^{a}$.
+\end{lemma}
+\begin{proof} Let $E=[-1,-r]\cup[r,1]$, $\Omega=\{|z|<1\}\setminus E$, and let $u$ be the harmonic measure of the unit circle in $\Omega$: $0$ on $E$, $1$ on the open arcs. We claim $u(0)\le Cr$. Let $S=\sqrt{r^2-z^2}$ on $\mathbb C$ minus the real points with $|z|\ge r$, $S(0)=r$. Then $P=\mathrm{Re}\,S$ is positive and harmonic there and tends to $0$ at the slits. Moreover $P\ge|\mathrm{Im}\,z|$: let $S=P+iq$, $z=x+iy$, so $P^2-q^2=r^2-x^2+y^2$ and $Pq=-xy$. If $P<|y|$ then $|q|\ge|x|$ and $P^2-q^2<y^2-x^2$, a contradiction. On $|z|=\frac12$ we have $u\le C|\mathrm{Im}\,z|$: near $\pm\frac12$ reflect $u$ oddly in the real axis, which gives a harmonic function bounded by $1$ in a disc of radius $\frac14$. So $u\le CP$ on $|z|=\frac12$ and on $E$, and by the maximum principle $u(0)\le CP(0)=Cr$.
+
+$\log|f|$ is subharmonic. With $\omega$ the harmonic measure of $\Omega$ at $0$,
+\[\log|f(0)|\le\int_E\bigl(\log\mu+a\log\tfrac1{|R|}\bigr)d\omega+u(0)\log A\le\log\mu+Cr\log\tfrac1\mu+a\log\tfrac1r+\log A .\qedhere\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(c), upper bound]
+Let $n=\log\frac1\eps$. We follow the proof of Theorem~\ref{thm:core} with $A=C$, $\nu=C\eps$, $\sigma=C\eps^{2/d}$ and change Step~4. The charts $F,G$ and their inverses are now holomorphic with uniform bounds, by Lemma~\ref{lem:anvol} at a fixed scale. After a fixed rescaling of $R$, $u=v_1-v_2$ is holomorphic for $|R|\le1$.
+
+\emph{Small diamonds have small Poisson errors.} Let $1/n\le R\le1$, $F(f_1c)=x$, $F(f_1c')=x+Rw$. Both volumes are at most $CR^d$, since the counts agree and $R^d\ge\eps^2$. So \eqref{eq:faith} gives $|V_1-V_2|\le C(\eps R^{d/2}+\eps^2)\le C\eps R^{d/2}$. The points $G(f_2c),G(f_2c')$ are within $C\eps$ of $x,x+Rw$, and $\hat V_2(x,y)=R^dv_2(x,(y-x)/R,R)$ has derivatives at most $CR^{d-1}$ there. So
+\[|u(x,w,R)|\le CR^{-d}(\eps R^{d/2}+\eps R^{d-1})\le C\eps R^{-d/2}\qquad(d\ge2).\]
+Such $(x,w)$ are $C\sigma/R$-dense, so the bound holds on $\mathcal D\times W$ by Lemma~\ref{lem:interp} with a fixed $k>d/2$. By \eqref{eq:neg}, pairs $c'\prec c$ with $F(f_1c)=x$, $F(f_1c')=x-|R|w$ give the same bound for $-1\le R\le-1/n$.
+
+So $R=0$ is an \emph{interior} point, and Lemma~\ref{lem:gap} with $a=d/2$, $\mu=C\eps$ gives $|u(x,w,0)|\le C\eps n^{d/2}$. As before $|\hat g_1-\hat g_2|\le C\eps n^{d/2}$. If a holomorphic $f$ is bounded in a complex neighbourhood of a segment and $|f|\le\mu$ on it, the two-constants theorem gives $|f|\le C\mu$ at distance $1/\log\frac1\mu$, over a smaller segment, and Cauchy's estimate gives $|f^{(j)}|\le C_j\mu(\log\frac1\mu)^j$. So $\|\hat g_1-\hat g_2\|_{C^m}\le C\eps n^{m+d/2}$. In Step~5 the local maps differ by $C\eps$ in $C^0$ and so by $C\eps n^{m+1}\le C\eps n^{m+d/2}$ in $C^{m+1}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(c), lower bound]
+Take \eqref{eq:wave} with $k=c_1n$, $a=c_2\eps k^{d/2}$. For $|\mathrm{Im}\,x|\le b$, $|a\cos kx^1|\le ae^{kb}\le C\eps^{1-c_1b}n^{d/2}$, which tends to $0$ if $b\ge1/K$ is fixed and $c_1b<1$. So $g_{a,k}-\eta$ is small in the norms of $\G_K$ by Cauchy's estimates. The two regions share a faithful set, and Lemma~\ref{lem:sep} gives the claim for $m=0$.
+
+Let $m\ge1$ and $\theta=\|\Phi^*g_{a,k}-\eta\|_{C^m}$, which we may assume to be small. The image of $\Phi$ contains a fixed ball, as in Lemma~\ref{lem:sep}. For $m\ge2$ let $j=\lfloor m/2\rfloor-1$ and $S=\Box^j\mathrm{Scal}(g_{a,k})=c'a\,k^{2+2j}\cos kx^1(1+O(a))$ up to terms of the same relative size, $c'\ne0$, also after one more derivative. If $m=2+2j$, $S\circ\Phi=\Box^j\mathrm{Scal}(\Phi^*g_{a,k})=O(\theta)$. If $m=3+2j$, $g_{a,k}(dS,dS)\circ\Phi$ is the square of $d(S\circ\Phi)=O(\theta)$ in the metric $\Phi^*g_{a,k}$, so it is $O(\theta^2)$, while it reaches $c(ak^{m})^2$ in every fixed ball. So $\theta\ge c\,ak^m$.
+
+For $m=1$, $\Phi$ maps a vertical segment of fixed length to a causal curve in $\mathcal J$, of Euclidean length at most $C$. So $|D\Phi|\le C$ at some point, as $D\Phi$ is close to a Lorentz transformation. The rule $D^2\Phi=D\Phi\cdot\Gamma(\Phi^*g_2)-\Gamma(g_2)(D\Phi,D\Phi)$, $g_2=g_{a,k}$, gives $|D^2\Phi|\le C(\theta+ak)(|D\Phi|+|D\Phi|^2)$, so $|D\Phi|\le C$ on a ball of fixed size. Let $\chi\ge0$ be a bump of width $c/k$ around a maximum of $|\mathrm{Scal}(g_2)|$ in its image. As $\sqrt{|g|}\,\mathrm{Scal}(g)$ is a divergence of terms linear in $\dd g$ plus terms quadratic in $\dd g$,
+\[c\,ak^2k^{-d}\le\Bigl|\int(\chi\circ\Phi)\,\mathrm{Scal}(\Phi^*g_2)\,d\vol_{\Phi^*g_2}\Bigr|\le C(k\theta+\theta^2)k^{-d},\]
+so $\theta\ge c\,ak$.
+\end{proof}

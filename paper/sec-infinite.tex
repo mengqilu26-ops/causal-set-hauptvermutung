@@ -1,0 +1,83 @@
+\section{Infinite spacetimes at fixed density}\label{sec:infinite}
+\subsection{Setting}
+\begin{definition}\label{def:B}
+Fix $d\ge2$ and constants $B_1,B_2,\dots$. $\B$ is the class of connected $(M,g,T)$ of dimension $d$, $T$ a smooth future unit timelike field, such that each $x\in M$ is the centre of a chart $\psi_x:\{|z|<1\}\to M$ with $g(0)=\eta$, $T(0)=\dd_0$, $|g-\eta|\le\frac1{10}$, $|\dd^jg|,|\dd^jT|\le B_j$, and $J(p,q)\subset\psi_x(|z|<1)$ whenever $p,q\in\psi_x(|z|\le\frac18)$. Let $h=g+2T^\flat\otimes T^\flat$.
+\end{definition}
+Lengths are measured in units of the scale on which the geometry varies, so $\rho$ is large. Fix a small $r_0=r_0(\B)$. A pair $p\le q$ is \emph{good} if both points lie in one set $\psi_x(|z|<r_0)$. An injective map $f:C\to M$ from a poset, with locally finite image, is \emph{locally $(\rho,\Lambda)$-faithful} if it preserves and reflects the order and \eqref{eq:faith} holds for all $p\le q$ lying in one set $\psi_x(|z|<4r_0)$. A diamond that is small in the frame of $T$ is tested. A strongly boosted one is not, unless it is very small. For large $\rho$ every $M\in\B$ contains infinite locally $(\rho,A\log\rho)$-faithful sets \cite[S6, Thm.~F8]{EV}. If all diamonds of a fixed volume in Minkowski space are tested, at every boost, sprinklings fail, since some such diamond is always empty.
+
+\begin{definition}\label{def:match} Let $f_i:C\to M_i\in\B$ be locally faithful. $M_1$ is \emph{matched to $M_2$ at scale $r\le r_0/4$} if for each $x\in M_1$ there are $a\prec b$ in $C$ with $f_1a,f_1b$ within $C(\Lambda/\rho)^{1/d}$ of $\psi_x(-re_0),\psi_x(re_0)$, such that $(f_2a,f_2b)$ is good.
+\end{definition}
+So around each point there is one diamond that is at rest in $M_1$ and not extremely boosted in $M_2$.
+
+\subsection{Matched frames suffice}
+\begin{proposition}\label{prop:local}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$, and let $a\prec b$ in $C$ be such that $J_i=J(f_ia,f_ib)$ is spanned by a good pair for $i=1,2$. Let $V=V_1(f_1a,f_1b)$ and $\mathcal N=\rho V/\Lambda$, and measure lengths in units of $V^{1/d}$ in the rest frame of each diamond. For $\kappa,m,\delta$ there are $C_*,\mathcal N_*$, depending only on these and $\B$, such that if $\mathcal N\ge\mathcal N_*$ there is a smooth embedding $\Phi$ of a neighbourhood of $J_1^\kappa$ into $J_2$ with $\|\Phi^*g_2-g_1\|_{C^m}\le C_*\mathcal N^{-1/2+\delta}$ and $|\Phi(f_1c)-f_2c|\le C_*\mathcal N^{-1/2}$ for $f_1c\in J_1^\kappa$.
+\end{proposition}
+\begin{proof}
+Let $\tau_i>0$ be the proper time of $J_i$. The pair has height at most $2r_0$ in its chart, so its rest frame has boost $\Gamma_i\le Cr_0/\tau_i$ there. In normal coordinates of the rest frame the components of $\nabla^jR$ are at most $C\Gamma_i^{2+j}$: Riemann gives $\Gamma_i^2$ and not $\Gamma_i^4$ because it is antisymmetric in each index pair, and each derivative gives one more factor. In units of $\tau_i$ they are at most $C(\Gamma_i\tau_i)^{2+j}\le Cr_0^{2+j}$. By the Jacobi equation the metric is $\eta+O(r_0^2)$ in every $C^k$ on a ball of radius $4$, and it can be extended by $\eta$ outside without changing $J_i$. So the rescaled $J_1,J_2$ are in \emph{one} class $\G$, whose constants depend only on $\B$. Equality of counts gives $V_2/V_1=1+O(\mathcal N^{-1/2})$. In these units the density is $\rho V$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+The constants do not depend on where the diamonds are, nor on how strongly they are boosted against each other. This is why local comparison never fails. Only the frames can disagree.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+$C$ now denotes constants depending on $\B,r,m,\delta$. For $x\in M_1$ take $a_x,b_x$ from Definition~\ref{def:match}. By Proposition~\ref{prop:local} there is $\Phi_x$ on $B_x=\psi_x(|z|<c_1r)$ with
+\[\|\Phi_x^*g_2-g_1\|_{C^{m+1}(B_x)}\le C\eps^{1-\delta},\qquad d_{h_2}(\Phi_x(f_1c),f_2c)\le C\eps .\]
+The good pair $(f_2a_x,f_2b_x)$ has volume at least $cr^d$, so its rest frame has bounded boost relative to $T_2$. This is why the bounds hold with $h_2$, and $C^{-1}h_1\le\Phi_x^*h_2\le Ch_1$ on $B_x$.
+
+If $d_{h_1}(x,x')\le c_1r/4$, the maps $\Phi_x,\Phi_{x'}$ differ by $C\eps$ at elements, so by Lemma~\ref{lem:interp} they are $C\eps$-close in $C^0$ and $C\eps^{1-\delta}$-close in $C^{m+1}$. Glue them by the $h_2$-centre of mass, with a partition of unity subordinate to a uniformly locally finite cover by balls of radius $c_1r/8$. The result $\Phi$ satisfies the same estimates and is an embedding on balls of uniform radius.
+
+\emph{Injective.} Let $\Phi(z)=\Phi(z')$. Take $f_1c,f_1c'$ within $C(\Lambda/\rho)^{1/d}$ of $z,z'$. Then $f_2c'$ is close to $f_2c$, so deep inside $J_2(f_2a_z,f_2b_z)$. Hence $a_z\prec c'\prec b_z$, and $f_1c'\in J_1(f_1a_z,f_1b_z)$: \emph{an interval of $C$ is the same set in both spacetimes}. Proposition~\ref{prop:local} with the roles exchanged shows that $f_1c'$ is close to $f_1c$, so $z'$ is close to $z$, and $z=z'$ by local injectivity.
+
+\emph{Onto.} $\Phi(M_1)$ is open. It contains an $h_2$-ball of uniform radius around each of its points, so it is closed, and $M_2$ is connected.
+\end{proof}
+
+\subsection{Matching cannot be dropped}
+\begin{lemma}\label{lem:hidden}
+Let $T'=\gamma(\dd_t+\beta\dd_1)$, $\gamma=(1-\beta^2)^{-1/2}$, $0\leq\beta<1$, and let $J=J(p,q)\subset\R^d$ have $T'$-height at most $1$. Then $\bigl|\int_J\cos(kx^1)\,dx\bigr|\le C_k\,\gamma^{-d/4}\,V(J)^{1/2}$.
+\end{lemma}
+\begin{proof}
+Let $q-p=\tau w$, $w$ a unit vector, and $\chi=(1+(w^1)^2)^{1/2}\le w^0$. The height is $\tau\gamma(w^0-\beta w^1)\ge\tau\gamma(\chi-|w^1|)\ge\tau\gamma/2\chi$, so $\tau/\chi\le2/\gamma$. In the rest frame of $J$ the covector $k\,dx^1$ has frequency $kw^1$ and spatial length $k\chi$. By Lemma~\ref{lem:wave} the integral is at most $C(k\chi)^{-d/2}V^{1/2}$, and trivially at most $V=c_d^{1/2}\tau^{d/2}V^{1/2}$. The geometric mean of the two bounds is $C(\tau/k\chi)^{d/4}V^{1/2}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+Let $f=1+a_0\cos x^1$, $g_1=f^{2/d}\eta$, $T_1\parallel\dd_t$, and let $M_2=(\R^d,\eta,T')$ with $T'$ as in Lemma~\ref{lem:hidden}. A boost is an isometry of $M_2$ that takes $T'$ to $\dd_t$, so $M_2$ is Minkowski space in its standard frame. For fixed small $a_0$ both are in one class $\B$ for all $\gamma$. $M_1$ is geodesically complete because $f$ is bounded and depends on $x^1$ only, and globally hyperbolic because it is conformal to $\eta$. Both embeddings are the identity on a set $C\subset\R^d$, so \emph{the order is exactly the same}.
+
+\emph{Cells.} Cover $\R^d$ by balls $Q_i$ of radius $6r_0$ with bounded overlap such that every tested pair of $M_1$ lies in some $Q_i$, and let $Q_i^*$ be the concentric unit balls. They contain the diamonds of pairs in $Q_i$ (for $r_0$ small). Let $P_i\subset P_i^*$ be their images under the boost, which play the same part for $M_2$. The boost has norm at most $2\gamma$, determinant $1$, and acts in the $(t,x^1)$-plane only, so each $Q_i^*$ meets at most $C\gamma$ of the $P_j^*$, and conversely.
+
+\emph{Events.} Take a Poisson process with intensity $\mu=\rho f\,dx$, that is, a sprinkling of $M_1$. For a cell $Q$ of either family let $E_Q$ be the event that
+\begin{equation}\label{eq:dev}|N(J)-\mu(J)|\le\tfrac12\sqrt{\Lambda\mu(J)}+\tfrac12\Lambda,\qquad J=J(p,q),\end{equation}
+fails for some $p\le q$ in $Q$, or that two points in $Q^*$ are closer than $\rho^{-4}$ in the coordinates of the cell. In these coordinates $Q^*$ is a unit ball, the order is that of $\eta$, and $\mu$ has density at most $2\rho$, for both families. So $\gamma$ does not enter, and with a grid of step $\rho^{-2}$ and Bernstein's inequality, as in the proof of Theorem~\ref{thm:poisson}, $P(E_Q)\le\rho^{-4}$ if $\Lambda=A\log\rho$ with $A$ large. $E_Q$ depends only on the points in $Q^*$, so it is independent of all but $C\gamma\le C\rho^2$ of the other events. By the Lov\'asz local lemma any finite number of the $E_Q$ can be avoided together. Take configurations avoiding more and more of them, and a locally convergent subsequence. Points do not merge in the limit, and counts are semicontinuous under small enlargements of $J$. So there is an infinite set $C$ that satisfies \eqref{eq:dev}, up to a slightly larger $\Lambda$, in all cells of both families.
+
+\emph{Faithfulness.} In $M_1$ the volume is $\mu/\rho$, so \eqref{eq:dev} gives \eqref{eq:faith}. In $M_2$, by Lemma~\ref{lem:hidden},
+\[|N(J)-\rho V(J)|\le\tfrac1{\sqrt2}\sqrt{\Lambda\rho V}+\tfrac12\Lambda+C\rho a_0\gamma^{-d/4}V^{1/2}\le\sqrt{\Lambda\rho V}+\Lambda ,\]
+if $\gamma\ge C(\rho/\Lambda)^{2/d}$. So the \emph{same points} pass every test in both spacetimes.
+
+\emph{Not close.} The scalar curvature of $g_1$ is $c\,a_0\cos x^1+O(a_0^2)$ with $c\neq0$, and it is an invariant that is controlled by the $C^2$ norm of the metric in one chart. So $\|\Phi^*\eta-g_1\|_{C^2}\ge c'$ near points in every ball of a fixed radius, for every local diffeomorphism $\Phi$, whatever fields $T_i$ define the norm. For elements $c\prec c'$ close to the line $x^1=0$, $x^\perp=0$, proper times satisfy $\tau_1\ge(1+\frac{a_0}2)^{1/d}\tau_2$. Near the line $x^1=\pi$ the inequality goes the other way.
+\end{proof}
+In the frame of $M_2$ the curvature of $M_1$ is a wave of length $1/\gamma$, far below the discreteness length. Diamonds of $M_2$ at rest in the frame of $M_1$ would reveal it, but in $M_2$ these are extremely boosted and are not tested. So the theorem shows that testing each spacetime in its own unboosted cells is too weak. It does \emph{not} show that the same order and counts at all boosts allow different geometries.
+
+An ordinary sprinkling of a unit diamond of $M_1$ has the same property with probability at least $1-C\rho^{-2}$, by the union bound over its $C\gamma$ cells. So local tests are too weak for finite regions too. This does not contradict Theorem~\ref{thm:main}, because there \eqref{eq:faith} is required for \emph{all} diamonds in the region. In $M_2$ the diamonds of fixed size at rest for $\dd_t$ violate it.
+
+\subsection{When matching is not needed}
+The proofs of the following statements are in the supplement (\cite{EV}, notes S6 and S7).
+\begin{theorem}\label{thm:auto}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$, and let $\eps$ be small. The conclusion of Theorem~\ref{thm:global} on the metrics holds in each of the following cases.
+\begin{itemize}
+\item[(a)] $M_2$ is Minkowski space and \eqref{eq:faith} holds there for all diamonds up to a fixed volume, \emph{at every boost}.
+\item[(b)] $M_2$ has no long achronal causal curves: there are $H_0,\tau_0>0$ such that if $p\le w$ are joined by a causal curve of $h$-length at least $H_0$, then $J(p,w)$ contains a good pair at proper time at least $\tau_0$. An example is $\R\times\Sigma$, $\Sigma$ compact of bounded diameter, with lapse bounded above and below, of infinite duration.
+\item[(c)] $M_1$ satisfies $\Ric(k,k)\ge\theta g(k,T)^2$ for null $k$, $\theta>0$ fixed, and one pair in $C$ spans good pairs in both spacetimes, of volume at least $\eps^{\alpha}$ for a certain $\alpha(d)>0$.
+\item[(d)] The pairs in Definition~\ref{def:match} exist at the shrinking scale $r=\eps^\alpha$, with a certain $\alpha(d,m,\delta)>0$. That is, boosts up to a small power of $\rho/\Lambda$ are harmless. (The second bound is then $d_{h_1}(f_1c,\Phi^{-1}f_2c)\le C\eps^{1-\delta}$.)
+\item[(e)] $d\geq3$, $M_2$ satisfies the null energy condition $\Ric(k,k)\ge0$, every null geodesic of $M_2$ meets $\Ric(k,k)\ge\theta g(k,T)^2$ within a bounded $h$-length, and $M_2$ is uniformly null complete.
+\end{itemize}
+\end{theorem}
+If globally hyperbolic, the spacetimes $M_2$ in (b) and (e) have compact Cauchy surfaces. For conformally flat pairs with constant frames and bounded conformal factors the threshold for the boost is exactly of order $(\rho/\Lambda)^{2/d}$, and uniqueness holds at \emph{every} boost if each spacetime's counts are also right in the unboosted cells of the other. The example of Theorem~\ref{thm:counter} violates the null energy condition for $d\ge3$, and necessarily so:
+\begin{theorem}\label{thm:nec}
+Let $d\ge3$ and let $M_1=(M,g_1,T_1)$, $M_2=(M,g_2,T_2)$ be in $\B$ with $g_2=\Omega^2g_1$, $\Omega$ bounded above and below, both satisfying the null energy condition. Let $C\subset M$ be locally $(\rho,\Lambda)$-faithful in both. If the boost between $T_1$ and $T_2$ is at most a fixed power of $1/\eps$ and volumes of $h_1$-balls grow at most polynomially, then $|\Omega-1|\le C\eps^{1/(d+1)-\delta}$.
+\end{theorem}
+This covers metrics that are exactly conformal by the map that matches the elements. Whether two spacetimes that both satisfy the null energy condition can fail to be close in general is open.
+
+\subsection{Exact isometry fails}
+Even matched frames do not give isometry at fixed density, and $\rho\to\infty$ does not help if the embeddings drift.
+\begin{proposition}\label{prop:exact}
+(a) For $d=2,3,4$ there is a lattice $L\subset\R^d$, for instance $\{(\sqrt7\,t,x,y,z):t,x,y,z\in\Z\}$ for $d=4$, with $|\#(L\cap J)-\rho V(J)|\le C(1+\sqrt{V(J)})$ for \emph{all} causal diamonds of Minkowski space, at every boost. It is also faithful, for all diamonds, in the curved, complete spacetimes \eqref{eq:wave} with $k$ fixed and $a$ small. No lattice has this property for $d\ge5$.
+(b) Let $M_1,M_2$ be globally hyperbolic, $\rho_n\to\infty$, and let locally finite $C_n$ have order embeddings $f_i^n$ into $M_i$ that satisfy \eqref{eq:faith} on each compact causally convex $K$ with $\Lambda_n(K)/\rho_n\to0$. If $f_1^n(c_n)$ stays in a compact set exactly when $f_2^n(c_n)$ does, $M_1$ and $M_2$ are isometric. Without the last condition there are non-isometric complete spacetimes of bounded geometry that share faithful sets at every density, also with compact space.
+\end{proposition}
+Proofs are in the supplement (\cite{EV}, note S5 for (a), Theorems~22 and~23 for (b)). In the examples of (b) the two spacetimes contain nearly the same regions, in different places. They are almost isometric in the sense of Theorem~\ref{thm:global}.

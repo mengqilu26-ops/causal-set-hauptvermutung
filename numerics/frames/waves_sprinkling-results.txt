@@ -1,0 +1,9 @@
+max |F| Gamma^(d/2) over diamonds with T1-extents <= 1
+2 0.997 0.995 0.997 0.995 0.997
+3 1.213 1.177 1.207 1.185 1.216
+4 1.641 1.657 1.575 1.665 1.611
+d=2, rho=200000, ripple 0.1, Gamma=40000; largest effective Lambda over 4000 diamonds
+M2 frame against rippled volume: 10.1
+M1 frame against flat volume:    15.1
+M2 frame against flat volume:    176.0  (the ripple is visible here)
+M1 frame, Gamma=3, flat volume:  170.4  (comparable frames: visible)

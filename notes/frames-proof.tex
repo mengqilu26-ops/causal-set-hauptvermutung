@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{P\arabic{theorem}}\renewcommand{\theequation}{P\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\newcommand{\Ric}{\mathrm{Ric}}
+\title{When are the rest frames of two embeddings comparable?}
+\author{Companion to \texttt{fixed-density} (F-numbers) and to the paper (version 3).\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The fixed-density theorem for infinite spacetimes (Theorem F4) assumes that the local rest frames seen by two embeddings of one causal set are ``matched''. It was conjectured that this is automatic after a change of the reference fields. \emph{This is false in every dimension $d\ge2$}: Minkowski space and a fixed, curved, conformally flat spacetime of bounded geometry share locally faithful causal sets at every large density.
+For conformally flat pairs the relative boost must be at least of order $(\rho/\Lambda)^{2/d}$, which is where diamonds small in both frames stop containing more than about $\Lambda$ elements. We then prove what survives. (A) Relative boosts up to a small power of $\rho/\Lambda$ are harmless, in the whole class $\B$. (B) Matching is automatic if one spacetime obeys the null energy condition, has matter on every null geodesic within a bounded length, and is uniformly null complete. If it is globally hyperbolic, its space is then compact.
+(C) For conformally flat pairs, closeness holds at \emph{all} relative boosts if each spacetime's counts are also right in the other's rest frame. (D) Conformally flat counterexamples with bounded conformal factor violate the null energy condition for $d\ge3$. Whether two \emph{spatially infinite} spacetimes that both obey it can fail is open, except within one conformal class.
+\end{abstract}
+
+\section{Setting}
+The class $\B$, the radius $r_0$, and the terms \emph{good pair}, \emph{locally faithful} (with parameters $\rho,\Lambda$) and \emph{matched} are as in Definitions F1--F3; $\ve=(\Lambda/\rho)^{1/2}$, $s=\ve^{2/d}$. Faithfulness means that $C$ has the order of $M$ and
+\begin{equation}\label{faith}|\#(f(C)\cap J(p,q))-\rho V(p,q)|\le\sqrt{\Lambda\rho V(p,q)}+\Lambda\end{equation}
+for all $p\le q$ in one chart $\psi_x(|z|<4r_0)$. The charts are adapted to the field $T$. So a diamond that is small in the frame of $T$ is tested, and one with an extreme boost relative to $T$ is not, unless it is very small. We say that $M$, with global coordinates, is \emph{tested to boost $B$} if \eqref{faith} holds for all $p\le q$ with $\tau(p,q)\le r_0$ whose rest frame has boost at most $B$ relative to $T$.
+
+\section{Matching is not automatic}
+\begin{theorem}\label{ce}
+Let $d\ge2$, $B\ge1$, $k\ge1$. Let $M_1$ be Minkowski space and $M_2=(\R^d,\,(1+\epsilon_0\cos x^1)^{2/d}\eta)$, with $T_i$ proportional to $\dd_0$, and let $\epsilon_0>0$ be small and \emph{fixed}. Both are in $\B$, geodesically complete and globally hyperbolic. There are $A,K,\rho_1$ depending on $d,\epsilon_0,B,k$ such that for all $\rho\ge\rho_1$ some infinite $C$ has embeddings $f_1:C\to M_1$, $f_2:C\to M_2$ that are both locally $(\rho,\Lambda)$-faithful, and tested to boost $B$, with $\Lambda=A\log\rho$.
+One can take $f_1=L\circ f_2$, $L$ the boost along $x^1$ with any Lorentz factor $\Gamma\in[KB(\rho/\Lambda)^{2/d},\rho^k]$ (with $k\ge 1$ large enough for this to be nonempty). No diffeomorphism $\Phi:M_1\to M_2$ has $\|\Phi^*g_2-g_1\|_{C^2}\le c\,\epsilon_0$, whatever unit timelike fields $T_i$ are used to define the norm.
+\end{theorem}
+The parallel note \texttt{frames-counterexample} contains the same example, found independently at the same time.
+\begin{lemma}\label{wave}
+Let $J=J(p,p+\Delta)\subset\R^d$, $\tau^2=-\eta(\Delta,\Delta)>0$, let $k$ be a covector with $\eta(k,k)>0$, and let $\kappa$ be the length of its spatial part in the rest frame of $J$. Then $\bigl|\int_Je^{ik\cdot x}\bigr|\le C_d(\tau/\kappa)^{d/2}$.
+\end{lemma}
+\begin{proof}
+In the rest frame $J$ is a union of $(d-1)$-balls of radius $r=\tau/2-|t|$. The Fourier transform of such a ball at $\kappa$ is $(2\pi r/\kappa)^{(d-1)/2}J_{(d-1)/2}(r\kappa)$. As $|J_\nu(z)|\le C_\nu z^{-1/2}$ for all $z>0$, $\nu\ge\frac12$, it is at most $Cr^{(d-2)/2}\kappa^{-d/2}$. Integrate the absolute value over $t$.
+\end{proof}
+\begin{lemma}\label{geom}
+Let $k=\Gamma(dx^1-v\,dx^0)+q\,dx^2$, $\Gamma=(1-v^2)^{-1/2}$ ($q=0$ if $d=2$), and let $\Delta$ be future timelike with $a=\Delta^0+\Delta^1$. Then $\tau/\kappa\le 8a/\Gamma$, for every $q$.
+\end{lemma}
+\begin{proof}
+Let $b=\Delta^0-\Delta^1$. Then $\tau^2\le ab$, $(\Delta^2)^2\le ab$, and $\kappa^2=1+q^2+(k\cdot\Delta)^2/\tau^2$. Put $\sigma=\frac12[\Gamma(1-v)a-\Gamma(1+v)b]$, so $k\cdot\Delta=\sigma+q\Delta^2$. If $\frac12\Gamma(1+v)b<\Gamma(1-v)a$, then $b<2a\frac{1-v}{1+v}\le2a/\Gamma^2$, so $\tau\le\sqrt2a/\Gamma$, and $\kappa\ge1$. Otherwise $|\sigma|\ge\Gamma b/4$. If $|k\cdot\Delta|\ge|\sigma|/2$, then $\tau/\kappa\le\tau^2/|k\cdot\Delta|\le8a/\Gamma$. If not, $|q|\sqrt{ab}\ge|\sigma|/2\ge\Gamma b/8$, so $\tau/\kappa\le\sqrt{ab}/|q|\le8a/\Gamma$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{ce}]
+\emph{Order.} $g_2$ is conformal to $\eta$ and $L$ is an isometry of $\eta$. So for any set of points the orders induced by $f_2=\mathrm{id}$ and $f_1=L$ agree.
+
+\emph{Mean counts.} Take a Poisson process of intensity $\rho\,d\mathrm{vol}_{g_2}=\rho(1+\epsilon_0\cos x^1)dx$. In diamonds of $M_2$ its mean is exactly $\rho V_2$. In the coordinates of $M_1$ its density is $\rho(1+\epsilon_0\cos k\cdot x)$, where $k$ is the covector of Lemma~\ref{geom} with $q=0$ (up to a reflection of $x^1$). Diamonds tested in $M_1$ have $a\le2B$. So their mean count differs from $\rho V_1$ by at most
+$C\rho\epsilon_0(B/\Gamma)^{d/2}\le\Lambda/4$, if $K$ is large.
+
+\emph{Fluctuations.} Cover both spaces by cells of size $CB$ (balls of the coordinate norm) with bounded overlap, such that every tested diamond lies in a cell. By the proof of Theorem~4, the probability that in a given cell some count differs from its mean $\mu$ by more than $\sqrt{\Lambda\mu/4}+\Lambda/4$ is at most $\rho^{-A'}$, $A'\to\infty$ as $A\to\infty$. Otherwise \eqref{faith} holds in the cell, since $\sqrt{\frac\Lambda4(\rho V+\frac\Lambda4)}+\frac\Lambda4+\frac\Lambda4\le\sqrt{\Lambda\rho V}+\Lambda$.
+A cell of one family meets at most $C(B\Gamma)^d\le\rho^{dk+1}$ cells of the other. So for large $A$ the Lov\'asz local lemma avoids any finite number of bad events, and a limit as in the proof of Theorem~F8(a) gives $C$.
+
+\emph{Not close.} The scalar curvature of $g_2$ is $\frac{2(d-1)}d\epsilon_0\cos x^1+O(\epsilon_0^2)$. A diffeomorphism $\Phi$ is onto, so some $x$ is mapped to a point with curvature $\ge c'\epsilon_0$. If $\Phi^*g_2$ were $c\epsilon_0$-close to $\eta$ in $C^2$ in one orthonormal chart at $x$, its curvature there would be smaller than that.
+\end{proof}
+
+\paragraph{Why this does not contradict Theorem F6(1).} That theorem says that a spacetime sharing a causal set with Minkowski space is nearly flat, if counts in Minkowski space are right for all diamonds up to a fixed volume \emph{at all boosts}. This hypothesis fails here. Take a diamond at rest in $M_2$ with $\tau=r_0$, centred where $\cos x^1=1$. In $M_1$ it has the same flat volume $V\sim r_0^d$ and boost $\Gamma$. It contains about $\rho(1+\epsilon_0)V$ elements instead of $\rho V$. The excess, $\epsilon_0\rho V$, is much larger than $\sqrt{\Lambda\rho V}$.
+So \eqref{faith} is violated in $M_1$ at boost $\Gamma$, though it holds at all boosts up to $B$. The proof of F6(1) uses exactly such diamonds, in its first step. Its Lemmas F10 and F11 are not involved. The example shows that ``all boosts'' in F6(1) cannot be replaced by ``all boosts up to $B$'', for any $B$. If $B\le\rho^j$, $K$ does not depend on $B$ and $A$ depends only on $j$ (and $k$), since the union bound and the number of dependent cells stay polynomial. So $B$ can even be a power of $\rho$. Cases (2) and (3) of F6 are not touched either: both spacetimes contain infinite achronal null lines, and both violate the strict null condition.
+
+\begin{proposition}[One matched region is not enough]\label{half}
+Let $d\ge3$. For all large $\rho$ there are $M_1,M_2\in\B$ (with constants independent of $\rho$) and a common $(\rho,A\log\rho)$-faithful $C$ with these properties. On the half space $\{x^2<0\}$ the metrics, the fields $T_i$ and the embeddings coincide. But $M_1$ is flat, and $M_2$ has scalar curvature $\ge c\epsilon_0$ at some points.
+\end{proposition}
+\begin{proof}
+$M_1=(\R^d,\eta,\dd_0)$. Let $\phi$ be smooth and nondecreasing with bounded derivatives, $\phi=0$ for $x^2\le0$, and $\phi=\operatorname{arcosh}\Gamma$ for $x^2\ge y_0=2\operatorname{arcosh}\Gamma+1$. Let $T'=\cosh\phi(x^2)\dd_0+\sinh\phi(x^2)\dd_1$. Boosts along $x^1$ do not change $x^2$, so in the rest frame of $T'$ at a point $y$, $T'$ is the boost of $\dd_0$ with rapidity $\phi(x^2)-\phi(y^2)$. So $(\R^d,\eta,T')\in\B$ uniformly in $\Gamma$. Let $0\le\chi\in C_c^\infty(\R)$, $\chi(0)=1$, and
+\[g_2=\bigl(1+\epsilon_0\chi(x^2-y_0-c_\chi)\cos k\cdot x\bigr)^{2/d}\eta,\]
+$k$ as in Lemma~\ref{geom} with $q=0$, $c_\chi$ such that the support is in $\{x^2>y_0\}$. Where $\chi\ne0$, $k\cdot x$ is the coordinate $x^1$ of the rest frame of $T'$. So $M_2=(\R^d,g_2,T_2)\in\B$, $T_2\parallel T'$. Both embeddings are the identity on one point set of density $\rho\,d\mathrm{vol}_{g_2}$. Write $\chi$ as an integral of $\hat\chi(q)e^{iqx^2}$. By Lemmas~\ref{wave} and \ref{geom} the mean counts in $M_1$ are off by at most
+$C\rho\epsilon_0\Gamma^{-d/2}\int|\hat\chi|$. The rest is as before.
+\end{proof}
+So a seed pair, as in F6(3), does not spread without a condition on curvature, even if it has unit size.
+
+\section{(A) Polynomially bounded boosts are harmless}
+\begin{theorem}\label{poly}
+Let $m\in\mathbb N$, $\delta>0$. There are $\alpha>0$ depending on $d,m,\delta$, and $\ve_*,C_*$ depending also on $(B_j)$, such that the following holds for $\ve\le\ve_*$. Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$, and let every $x\in M_1$ be matched at scale $\ell=\ve^\alpha$: there are $a_x\prec b_x$ with $f_1a_x,f_1b_x$ within $Cs$ of $\psi_x(\mp\ell e_0)$ and $(f_2a_x,f_2b_x)$ good.
+Then there is a diffeomorphism $\Phi$ of $M_1$ onto $M_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m}\le C_*\ve^{1-\delta}\ \text{ on all of }M_1,\qquad d_{h_1}(f_1c,\Phi^{-1}(f_2c))\le C_*\ve^{1-\delta}.\]
+\end{theorem}
+Here $T_2$ may have boost up to $C/\ell=C\ve^{-\alpha}$ relative to $\Phi_*T_1$. After replacing $T_2$ by $\Phi_*T_1$ the frames are matched. So the conjecture is true with a bound $(\rho/\Lambda)^{\alpha/2}$ on the relative boost, and false with a bound $K(\rho/\Lambda)^{2/d}$.
+\begin{proof}
+$C$ denotes constants depending on $d,(B_j),m,\delta$. Fix an integer $k_*\ge C_0(m+1)/\delta$ first; $\alpha$ may depend on $k_*$ and is decreased finitely often. $r_0$ is so small that $h_2$-balls of radius $Cr_0$ are $g_2$-convex.
+
+\emph{Local maps.} $J_1(f_1a_x,f_1b_x)$ is nearly the flat unboosted diamond of size $\ell$ about $x$, so $\mathcal N\ge c\,\ve^{-2}\ell^d$. Proposition~F9 gives $\Phi_x$ on $B_x=\psi_x(|z|<c_1\ell)$. Returning from units $\ell$ to unit length costs $\ell^{-1}$ per derivative. So on $B_x$
+\[\|\Phi_x^*g_2-g_1\|_{C^{k_*}}\le C\ell^{-k_*}(\ve^2\ell^{-d})^{1/2-\delta/8}\le C\ve^{1-\delta/2},\qquad d_{h_1}(f_1c,\Phi_x^{-1}f_2c)\le C\ve^{1-\delta/2},\]
+for small $\alpha$. The second bound uses the first and the bound in the rest frame of $J_2$, to which $d\Phi_x$ maps the frame of $T_1$ up to a bounded factor.
+
+\emph{Overlaps.} Let $d_{h_1}(x,x')\le c_1\ell/4$. Choose $d+1$ elements whose $f_1$-images in $B_x\cap B_{x'}$ form a simplex, nondegenerate at scale $\ell$. $\Phi_x$ and $\Phi_{x'}$ take its vertices to the same points $f_2c$, up to $C\ve^{1-\delta/2}$ in their own frames. Both diamonds $J_2$ lie in one $g_2$-convex ball, so the normal coordinates of $g_2$ at one vertex serve for both maps. In them each map is linear up to $O(\ell^2+\ve^{1-\delta/2})$ \emph{as a map from its own chart}: $\Phi_x$ is a near-isometry, so in the frame $d\Phi_x(T_1)$ the metric $g_2$ looks like $g_1$, whose curvature is $O(1)$. (In the frame of $T_2$ this would fail, since the boost can be $1/\ell$.) With $L,L'$ the two differentials and $w_i$ the vertices, $L(v_i+e_i)=w_i=L'(v_i+e_i')$, $|e_i|,|e_i'|\le C(\ell^2+\ve^{1-\delta/2})$. So $d\Phi_{x'}^{-1}d\Phi_x=1+O(\ell+\ve^{1-\delta/2}/\ell)$ there: the two frames in $M_2$ are comparable, whatever their boost relative to $T_2$. So $\Theta=\Phi_{x'}^{-1}\Phi_x$ is
+defined on a smaller overlap, has bounded derivatives (after scaling), and moves the points $f_1c$, which are $Cs$-dense, by at most $C\ve^{1-\delta/2}$. As $\Theta$ is bounded in $C^{k_*}$ after scaling, Lemma~19 and interpolation, with $k_*$ large, give $\|\Theta-\mathrm{id}\|_{C^{m+1}}\le C\ve^{1-3\delta/4}$.
+
+\emph{Gluing.} Take a cover by balls $B_{x_\alpha}$ of bounded multiplicity, with a partition of unity $\chi_\alpha$, $|\dd^j\chi_\alpha|\le C\ell^{-j}$. Let $\Phi(x)$ be the solution $y$ of $\sum\chi_\alpha(x)\exp_y^{-1}(\Phi_{x_\alpha}(x))=0$, $\exp$ the exponential map of $g_2$. This is defined by the connection of $g_2$ alone, so it does not see boosts. Pulled back by one of the $\Phi_{x_\alpha}$, $g_2$ is $C^{k_*}$-close to $g_1$ in the chart $\psi$ and the points $\Phi_{x_\alpha}(x)$ are close together. So the solution exists, is unique nearby, and
+$\Phi=\Phi_{x_\alpha}\circ(\mathrm{id}+O(\ve^{1-\delta}))$ in $C^{m+1}$. This gives the two estimates, and $\Phi$ is an embedding on every $h_1$-ball of radius $c\ell$.
+
+\emph{Injective.} As $(f_2a_x,f_2b_x)$ is good with $\tau\ge c\ell$, $\Phi_*T_1$ has boost at most $\gamma=C/\ell$ relative to $T_2$. Let $\Phi(z)=\Phi(z')=y$, and let $f_1c,f_1c'$ be within $Cs$ of $z,z'$. Then $f_2c,f_2c'$ are within $C\gamma\ve'$, $\ve'=s+\ve^{1-\delta}$, of $y$ in $h_2$, so within $C\gamma^2\ve'$ in the frame $d\Phi_z(T_1)$. For small $\alpha$ this is much less than $\ell$. So $f_2c'$ is deep inside $J_2(f_2a_z,f_2b_z)$. Hence $a_z\prec c'\prec b_z$, and
+$f_1c'\in J_1(f_1a_z,f_1b_z)$. Proposition~F9 with the roles exchanged shows that $f_1c'$ is within $C\gamma^2\ve'\ll\ell$ of $f_1c$. So $d_{h_1}(z,z')\ll\ell$, and $z=z'$.
+
+\emph{Onto.} $\Phi(M_1)$ is open. Around each of its points it contains the image of an $h_1$-ball of radius $c\ell$, so an $h_2$-ball of radius $c\ell/\gamma\ge c\ell^2$. This does not depend on the point, so $\Phi(M_1)$ is closed. $M_2$ is connected.
+\end{proof}
+
+\section{(B) Matter on every light ray}
+\begin{definition}\label{mat}
+Let $\theta,H_1>0$ and let $\mathcal A:[0,\infty)\to[0,\infty)$ be unbounded and nondecreasing. $\B_{\mathrm{mat}}$ is the class of $(M,g,T)\in\B$, $d\ge3$, such that (i) $\Ric(k,k)\ge0$ for null $k$; (ii) every null geodesic segment of $h$-length $H_1$ contains a point with $\Ric(k,k)\ge\theta g(k,T)^2$, $k$ the tangent; (iii) a null geodesic segment of $h$-length $H$ starting (or ending) at $x$ with tangent $k$, $g(k,T)=-1$ at $x$, has affine length at least $\mathcal A(H)$.
+\end{definition}
+(iii) is a uniform form of null completeness. It holds if the energy $-g(k,T)$ of light rays, starting at 1, is bounded by a fixed function $E(l)$ of the length $l$ with $\int dl/E=\infty$ in both directions. If $T$ is parallel to a Killing field and the lapse is bounded above and below, the energies are bounded. An example is $\R\times S^{d-1}$ with the product metric.
+\begin{theorem}\label{matter}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$, and let $M_2\in\B_{\mathrm{mat}}$. Then the conclusion of Theorem~F4 holds for $\ve\le\ve_*$, where $\ve_*$ and $C_*$ depend only on $d,(B_j),\theta,H_1,\mathcal A,m,\delta$. No seed pair is needed. The proof is by compactness, so $\ve_*$ is not explicit.
+\end{theorem}
+\begin{proof}
+By Theorem~F6(2) it is enough to find $H_0,\tau_0>0$, depending only on the class, such that $J(p,w)$ contains a good pair with $\tau\ge\tau_0$ whenever $p\le w$ are joined by a causal curve of $h$-length at least $H_0$. Suppose there are none. Then there are $M^n\in\B_{\mathrm{mat}}$ and causal curves $\gamma_n:[-n,n]\to M^n$, parametrized by $h$-length, such that $J(\gamma_n(-n),\gamma_n(n))$ contains no good pair with $\tau\ge1/n$.
+
+After passing to a subsequence, $(M^n,\gamma_n(0))$ converges smoothly on compact sets to a pointed $(M,g,T)$, with charts of the same bounds, that satisfies (i)--(iii) (null geodesic segments of $M$ are limits of null geodesic segments of the $M^n$). The condition on $J(p,q)$ in Definition F1 passes to the limit only in a slightly weaker form, but it is not used below. The $\gamma_n$ converge locally uniformly to a causal curve $\gamma:\R\to M$. It has infinite $h$-length in both directions, because $-g(\gamma_n',T)\ge c$, and this passes to the limit in integrated form.
+
+$\gamma$ is achronal. Otherwise $\gamma(t)\ll\gamma(t')$ for some $t<t'$, and $I^+(\gamma(t))\cap I^-(\gamma(t'))$ contains a good pair with $\tau=2\tau_1>0$. The relation $\ll$ is open and stable under $C^0$-small changes of the metric near a compact timelike curve. So for large $n$ there is a good pair with $\tau\ge\tau_1$ in $J(\gamma_n(t),\gamma_n(t'))$, a contradiction.
+
+So $\gamma$ is a null geodesic without conjugate points, and by (iii) it is complete in both directions. As it has no conjugate points, there is a Lagrange tensor along $\gamma$ which is nonsingular everywhere (the limit, as $t\to\infty$, of those vanishing at $-t$). Its expansion $\vartheta$ satisfies Raychaudhuri's inequality $\vartheta'\le-\vartheta^2/(d-2)-\Ric(k,k)\le-\vartheta^2/(d-2)$ on the whole affine line. If $\vartheta>0$ at one point, it becomes infinite at a finite parameter to the past, and if $\vartheta<0$, to the future. So $\vartheta\equiv0$
+and $\Ric(k,k)\equiv0$ along $\gamma$, against (ii).
+\end{proof}
+The seed of F6(3) is replaced by completeness. Something of this sort is needed for this method. If (in suitable units) the energy grows exponentially along light rays, $E'\ge\lambda E$ with $\lambda^2>4\theta/(d-2)$, then the equation for $\vartheta/E$ has a bounded solution for all time, and the matter does not focus.
+\begin{proposition}[These universes are closed]\label{closed}
+Let $M_2\in\B$ be globally hyperbolic with no long achronal curves, as in F6(2). Then its Cauchy surfaces are compact. In particular this holds for globally hyperbolic $M_2\in\B_{\mathrm{mat}}$.
+\end{proposition}
+\begin{proof}
+Let $p\in M_2$. Every point of $\dd I^+(p)=J^+(p)\setminus I^+(p)$ is joined to $p$ by an achronal null geodesic, of $h$-length less than $H_0$. So $\dd I^+(p)$ is a closed subset of a closed $h$-ball, and compact. It is an achronal topological hypersurface without edge. Following the integral curves of a complete timelike field to a Cauchy surface $S$ gives a continuous injective map $\dd I^+(p)\to S$. It is open by invariance of domain. So its image is open and compact, and equals $S$.
+\end{proof}
+So all sufficient conditions known so far, apart from (A) and from tests at all boosts, concern spatially closed universes (F6(2) and Theorem~\ref{matter}) or need a seed (F6(3)).
+
+\section{(C) Conformally flat pairs tested in each other's frames}
+Let $g_i=\Omega_i^2\eta$ on $\R^d$, $F_i=\Omega_i^d\in[\frac12,2]$, let $T_i$ be parallel to constant unit vectors $e^{(i)}$, and let the first two derivatives of $F_i$ be bounded by $K$ in the frame of $e^{(i)}$. Let $\Gamma=-\eta(e^{(1)},e^{(2)})$. Suppose that one set $C\subset\R^d$ is locally $(\rho,\Lambda)$-faithful for both.
+\begin{theorem}\label{conf}
+Let $C'$ depend on $d,K,r_0$, and let the right-hand sides below be small.
+\begin{enumerate}
+\item[(i)] $\sup|F_1-F_2|\le C'(\ve\,\Gamma^{d/4})^{4/(d+4)}$.
+\item[(ii)] If \eqref{faith} holds for both metrics in all diamonds of flat proper time $\le r_0$ at rest for $e^{(1)}$ or for $e^{(2)}$, then $\sup|F_1-F_2|\le C'\ve^{2/(d+2)}$, \emph{whatever $\Gamma$ is}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If \eqref{faith} holds for both metrics in a diamond $J$ of flat volume $V\ge\Lambda/\rho$, comparing the two counts gives
+\begin{equation}\label{avg}\Bigl|\frac1V\int_J(F_1-F_2)\Bigr|\le C\ve V^{-1/2}.\end{equation}
+(i) Let $J$ be centred at $z$, at rest for $e^{(1)}+e^{(2)}$, with $\tau=\eta_0\Gamma^{-1/2}$. Its frame has boost $((\Gamma+1)/2)^{1/2}$ relative to both $e^{(i)}$. So $J$ has size $\le C\eta_0$ in both frames and is tested. It is symmetric about $z$, so linear terms cancel and the mean of $F_i$ is $F_i(z)+O(\eta_0^2)$. As $V=c\,\eta_0^d\Gamma^{-d/2}$, \eqref{avg} gives $|F_1-F_2|(z)\le C(\eta_0^2+\ve\Gamma^{d/4}\eta_0^{-d/2})$. Take $\eta_0=(\ve\Gamma^{d/4})^{2/(d+4)}$.
+
+(ii) Let $D^{(i)}(z)$ be the diamond with centre $z$, proper time $\eta_0$, at rest for $e^{(i)}$. Let $\xi$ have size $\le\eta_0$ in the frame of $e^{(1)}$. Then $F_1(\cdot+\xi)-F_1=O(\eta_0)$ everywhere, so by \eqref{avg} for $D^{(2)}(z)$ and $D^{(2)}(z+\xi)$
+\[F_2(z+\xi)=\operatorname{mean}_{D^{(2)}(z+\xi)}F_1+O(\omega)=\operatorname{mean}_{D^{(2)}(z)}F_1+O(\omega)=F_2(z)+O(\omega),\qquad\omega=\eta_0+\ve\eta_0^{-d/2}.\]
+So $F_2$ varies by $O(\omega)$ on $D^{(1)}(z)$, although this set may be very large in the frame of $e^{(2)}$. By \eqref{avg} on $D^{(1)}(z)$, $F_1(z)=\operatorname{mean}_{D^{(1)}(z)}F_2+O(\omega)=F_2(z)+O(\omega)$. Take $\eta_0=\ve^{2/(d+2)}$.
+\end{proof}
+The parallel note improves the exponent in (ii) to $\ve^{4/(d+4)}$ by commuting the two averages.
+
+Part (i) and Theorem~\ref{ce} show that $\Gamma\sim(\rho/\Lambda)^{2/d}$ is the exact threshold for such pairs. Part (ii) shows what the counterexample exploits: neither spacetime is tested in the frame in which the other is smooth.
+
+\section{(D) The null energy condition}
+\begin{proposition}\label{nec}
+Let $d\ge3$, $g=\Omega^2\eta$ on $\R^d$, $\Omega$ smooth, bounded and bounded away from $0$, and $\Ric(k,k)\ge0$ for all null $k$. Then $\Omega$ is constant.
+\end{proposition}
+\begin{proof}
+Along a null line of $\eta$ with affine parameter $\lambda$ and tangent $k$, $\Ric(k,k)=(d-2)\,\Omega\,\frac{d^2}{d\lambda^2}(\Omega^{-1})$. So $\Omega^{-1}$ is convex and bounded on $\R$, hence constant on every null line. Any two points are joined by a chain of null segments.
+\end{proof}
+So no conformally flat example with bounded factor, and in particular none like Theorem~\ref{ce}, has both spacetimes satisfying the null energy condition, except for flat space. This suggests the following replacement for the refuted conjecture. \emph{Question: let $M_1,M_2\in\B$ be null complete, satisfy the null energy condition, and share a locally $(\rho,A\log\rho)$-faithful causal set, $\rho$ large. Are they nearly isometric in the sense of Theorem~\ref{poly}?} By the proof of Theorem~\ref{matter}, a failure needs null lines in limits of both spacetimes, along which $\Ric(k,k)=0$. The vacuum case, for instance gravitational waves, is included and open.
+
+The parallel note proves an important part of this (Theorem ``Null energy condition on both sides''): if $g_2=\Omega^2g_1$ on one manifold, both in $\B$ with the null energy condition, $\Omega$ is bounded, volumes grow polynomially and the relative boost is at most $\ve^{-N}$, then $|\Omega-1|\le C\ve^{1/(d+1)-\delta}$. We read that proof line by line and found no gap. What is missing is a proof that sharing the order makes the two metrics nearly conformal when the relative boost is large.
+A second open question is whether Theorem~\ref{conf}(ii) extends to all of $\B$.
+
+\section{Numerical check}
+\texttt{check\_frames.py}, output in \texttt{results.txt}. (1) The largest value of $|\int_Je^{ik\cdot x}|\,\Gamma^{d/2}$ found among 3000 random diamonds with $a,b\le1$ stays constant for $\Gamma$ from $10$ to $1000$: about $1.0$, $1.2$, $1.65$ for $d=2,3,4$. So the bound $\Gamma^{-d/2}$ holds and is attained. (2) In $d=2$, $\rho=2\cdot10^5$, $\epsilon_0=0.1$, $\Gamma=4\cdot10^4$, the least $\Lambda$ for which \eqref{faith} holds in 4000 diamonds is $10$ for $M_2$ and $15$ for flat $M_1$ (here $\log\rho=12$). The same points, counted against \emph{flat} volume in the frame of $M_2$, need $\Lambda=176$. This is the violation of the all-boost hypothesis
+of F6(1) described above. At $\Gamma=3$ the ripple is visible in $M_1$ too ($\Lambda=170$).
+
+\section{Status}
+Theorem~\ref{ce} was found twice independently. Its proof uses only Theorem~4, the local lemma and Lemmas~\ref{wave}, \ref{geom}. Theorem~\ref{poly} depends on Theorem~9 of the paper through Proposition~F9, and Theorem~\ref{matter} on F6(2) as well. The note was read by an AI referee (report 10) and a second AI reviewer (\texttt{frames-review.md}); their repairs are included. No human has checked it. To check first: the overlap and injectivity steps of Theorem~\ref{poly}, and the limit argument in Theorem~\ref{matter}.
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{K\arabic{theorem}}
+\renewcommand{\theequation}{K\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}
+\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\title{Matched frames cannot be dropped:\\ a flat and a curved spacetime sharing one causal set}
+\author{Companion to ``The Hauptvermutung for infinite spacetimes at fixed density''.\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+The fixed-density theorem for infinite spacetimes (Theorem F4) assumes that the rest frames of the two spacetimes are ``matched'', and the note conjectures that this is automatic. We show that it is not. For every $d\ge2$ and all large $\rho$ there is one infinite causal set that is locally $(\rho,A\log\rho)$-faithful
+both in Minkowski space and in a complete spacetime of bounded geometry whose curvature is of a fixed size, independent of $\rho$. The two frames differ by a boost $\gamma\sim(\rho/\Lambda)^{2/d}$. In the frame of the flat spacetime the curvature is a wave far shorter than the discreteness length, so counts do not see it.
+The exponent $2/d$ is the threshold within conformally flat pairs. The example depends on counts being tested only in cells that are unboosted for the spacetime in question. For conformally flat pairs, testing each spacetime in the other's cells too restores uniqueness for every boost. The energy condition matters: if two spacetimes in one conformal class (flat or not) \emph{both} satisfy the null energy condition, $d\ge3$, their volume factor is determined up to a small error at all boosts up to any power of $\rho/\Lambda$ (under polynomial volume growth). So this mechanism has no vacuum version.
+\end{abstract}
+
+\section{Setting}
+References F$n$ are to \texttt{fixed-density.tex}, whose notation we use: the class $\B$ of spacetimes $(M,g,T)$ of uniformly bounded geometry (Definition F1), local $(\rho,\Lambda)$-faithfulness (Definition F2), which for all $p\le q$ in one chart set $\psi_x(|z|<4r_0)$ asks
+\begin{equation}\label{faith}
+|\#(C\cap J(p,q))-\rho V(p,q)|\le\sqrt{\Lambda\rho V(p,q)}+\Lambda ,
+\end{equation}
+matched frames (Definition F3), and $\ve=(\Lambda/\rho)^{1/2}$. $\eta$ is the Minkowski metric on $\R^d$, $x^0=t$, and $V(J)$ is flat volume. For a unit timelike $w$ put $w=(w^0,w^1,w^\perp)$. $C,c$ are constants depending on $d$ and on the fixed numbers $a_0,k,r_0$.
+
+Fix $k>0$ and $a_0\in(0,\frac1{22}]$. For $0<a\le a_0$ let
+\[
+M_1=(\R^d,g_1),\quad g_1=\Omega^2\eta,\quad \Omega^d=f:=1+a\cos(kx^1),\quad T_1=\Omega^{-1}\dd_t,
+\]\[
+M_2=(\R^d,\eta),\qquad T_2=\gamma(\dd_t+\beta\dd_1),\quad \gamma=(1-\beta^2)^{-1/2},\ \beta>0 .
+\]
+For $M_1$ use the charts $z\mapsto x+\Omega(x)^{-1}z$ and for $M_2$ translates of the boosted coordinates. We assume that the constants $B_j$ of $\B$ are not smaller than those of the single metric $g_1$ with $a=a_0$. Then $M_1,M_2\in\B$ for all $a\le a_0$ and \emph{all} $\gamma$. Both spacetimes are complete and globally hyperbolic. The boost taking $T_2$ to $\dd_t$ is an isometry of $M_2$,
+so $M_2$ is simply Minkowski space with its standard frame, and the identity map $M_1\to M_2$ becomes a boost. We may take $r_0\le\frac1{40}$.
+
+The two metrics are conformal, so $J(p,q)$ is the same set in both and \emph{the order agrees exactly}. The volumes are $V_1(J)=\int_Jf\,dx$ and $V_2(J)=V(J)$.
+
+\section{The estimate}
+\begin{lemma}\label{key}
+There is $C_1=C_1(d,k,r_0)$ such that for all $\gamma\ge1$ and all $p\le q$ in one $4r_0$-chart set of $M_2$,
+\begin{equation}\label{keyest}
+|V_1(J)-V_2(J)|\le C_1\,a\,\gamma^{-d/4}\,V(J)^{1/2},\qquad J=J(p,q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $q-p=\tau w$, $\tau>0$, $w$ a unit vector. (If $\tau=0$ both volumes vanish.) Put $\chi=(1+(w^1)^2)^{1/2}$.
+
+\emph{Size.} The $T_2$-height of $J$ is $-\eta(q-p,T_2)=\tau\gamma(w^0-\beta w^1)\le8r_0$. As $w^0\ge\chi$, we have $w^0-\beta w^1\ge\chi-|w^1|=(\chi+|w^1|)^{-1}\ge(2\chi)^{-1}$. So
+\begin{equation}\label{size}
+\tau\le16r_0\,\chi/\gamma .
+\end{equation}
+\emph{Oscillation.} The covector $K=k\,dx^1$ has frequency $K(w)=kw^1$ in the rest frame of $J$, so its spatial length there is $\kappa=(k^2+k^2(w^1)^2)^{1/2}=k\chi$. By the wave lemma (counterexample report, section 1; its proof gives the bound with $\kappa$) $|\int_J\cos(kx^1)\,dx|\le C(k\chi)^{-d/2}V^{1/2}$. Trivially it is also at most $V=c_d^{1/2}\tau^{d/2}V^{1/2}$.
+
+As $\min(X,Y)\le\sqrt{XY}$, the integral is at most $C\bigl(\tau/(k\chi)\bigr)^{d/4}V^{1/2}$, and \eqref{size} gives $\tau/\chi\le16r_0/\gamma$.
+\end{proof}
+For completeness, the wave lemma: in the rest frame the slices of $J$ are balls of radius $R=\tau/2-|t|$ in $\R^{d-1}$, whose Fourier transform is at most $CR^{(d-2)/2}\kappa^{-d/2}$. Integrating over $t$ gives $C\tau^{d/2}\kappa^{-d/2}$.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+Let $d\ge2$. There are $A,C_0,\rho_1$ depending only on $d,k,a_0,r_0$ such that the following holds for $\rho\ge\rho_1$, $\Lambda=A\log\rho$ and $1\le\gamma\le\rho^2$. Let
+\begin{equation}\label{amp}
+a=\min\bigl(a_0,\;C_0^{-1}(\Lambda/\rho)^{1/2}\gamma^{d/4}\bigr).
+\end{equation}
+There is an infinite set $C\subset\R^d$, with the order of $\R^d$, whose inclusions in $M_1$ and in $M_2$ are both locally $(\rho,\Lambda)$-faithful. In particular $a=a_0$ is allowed as soon as
+\[ \gamma\ge\bigl(C_0a_0\bigr)^{4/d}\,(\rho/\Lambda)^{2/d}. \]
+For $a=a_0$ the following hold with $c>0$ independent of $\rho$.
+\begin{itemize}
+\item[(i)] Every ball of radius $1+2\pi/k$ in $M_1$ contains a point $x$ such that $\|\Phi^*\eta-g_1\|_{C^2}\ge c$ near $x$ for \emph{every} local diffeomorphism $\Phi$ into $M_2$. So the conclusion of Theorem F4 fails, on every such ball.
+\item[(ii)] If $c\prec c'$ in $C$ lie within $Cs$, $s=(\Lambda/\rho)^{1/d}$, of the line $\{x^1=0,x^\perp=0\}$ at time difference at least $C's$, then $\tau_1(c,c')\ge(1+\frac{a_0}2)^{1/d}\tau_2(c,c')$. Along $\{x^1=\pi/k,x^\perp=0\}$ one has $\tau_1(c,c')\le(1-c)\tau_2(c,c')$ when the time difference is also at most $c$.
+Pairs of both kinds exist. So the two proper times disagree by a fixed percentage, in both directions, and no rescaling helps.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\emph{Cells.} Each $4r_0$-chart set of $M_1$ is contained in a ball $\{|y-x|<5r_0\}$ in the coordinates of $\R^d$, and hence in one of the balls $Q_i=\{|y-x_i|<6r_0\}$ with $x_i\in cr_0\mathbb Z^d$. Let $Q_i^*=\{|y-x_i|<1\}$, which contains $J(p,q)$ for $p,q\in Q_i$. Let $P_i\subset P_i^*$ be the images of $Q_i\subset Q_i^*$ under the boost $L$ with $L\dd_t=T_2$. They play the same part for $M_2$.
+$L$ has norm at most $2\gamma$ and determinant 1, and is the identity in the directions $x^\perp$. So each $Q_i^*$ meets at most $C\gamma$ of the $P_j^*$, and conversely.
+
+\emph{Events.} Take a Poisson process with intensity $\mu=\rho f\,dx$ on $\R^d$. For a cell $Q$ of either family let $E_Q$ be the event that
+\begin{equation}\label{dev}
+|N(J)-\mu(J)|\le\tfrac12\sqrt{\Lambda\mu(J)}+\tfrac12\Lambda ,\qquad J=J(p,q),
+\end{equation}
+fails for some $p\le q$ in $Q$, or that two points in $Q^*$ are closer than $\rho^{-4}$ in the coordinates of the cell (the standard ones for $Q_i$, those of $L$ for $P_i$). \emph{Claim: $P(E_Q)\le\rho^{-4}$ if $A$ is large.} In the coordinates of the cell $Q^*$ is a unit ball, the metric is conformal to $\eta$, and $\mu$ has density at most $2\rho$ with respect to
+Lebesgue measure, for both families. Nothing else is used, so $\gamma$ does not enter. Take a grid of step $\rho^{-2}$. For $p\le q$ in $Q$ there are grid pairs with $J(p',q')\subset J(p,q)\subset J(p'',q'')$ ($J(p',q')$ may be empty) and $\mu(J(p'',q'')\setminus J(p',q'))\le C\rho\cdot\rho^{-2}\le1$. By Bernstein's inequality
+\eqref{dev} with the constants $\frac14$ fails for one grid pair with probability at most $2e^{-c\Lambda}$, and there are at most $C\rho^{4d}$ grid pairs. For $A$ large the claim follows for the first part. The expected number of pairs of points in $Q^*$ at distance less than $\rho^{-4}$ is at most $C\rho^2\rho^{-4d}\le\frac12\rho^{-4}$ for $\rho$ large, which settles the second.
+
+\emph{Local lemma.} $E_Q$ depends only on the points in $Q^*$, so it is independent of the family of all $E_{Q'}$ with $Q'^*\cap Q^*=\emptyset$. All but $D\le C\gamma\le C\rho^2$ events have this property. As $e\rho^{-4}(D+1)\le1$ for large $\rho$, any finite number of the $E_Q$ can be avoided together. A limit as in the proof of Theorem F8(a) gives a locally finite infinite set $C$ which satisfies \eqref{dev} in all cells of both families.
+
+\emph{Faithfulness.} For $M_1$, $\mu(J)=\rho V_1(J)$, and \eqref{dev} is stronger than \eqref{faith}. For $M_2$ let $p\le q$ lie in a $4r_0$-chart set. By \eqref{dev}, $\mu(J)\le2\rho V(J)$ and Lemma~\ref{key},
+\[
+|N(J)-\rho V|\le\tfrac1{\sqrt2}\sqrt{\Lambda\rho V}+\tfrac12\Lambda+\rho\,C_1a\gamma^{-d/4}V^{1/2}\le\sqrt{\Lambda\rho V}+\Lambda ,
+\]
+because the last term is at most $(C_1/C_0)\sqrt{\Lambda\rho V}$ by \eqref{amp}. Take $C_0\ge4C_1$. The order is exact since the two metrics are conformal.
+
+\emph{(i)} $g_1$ is not flat. For $d=2$ its scalar curvature is $-2\Omega^{-2}\dd_1^2\log\Omega$, which is not identically zero because $\log\Omega$ is periodic and not constant. For $d\ge3$, flatness would force the Hessian of $\Omega^{-1}$ to be a multiple of $\eta$ (see \eqref{ric}), so $\dd_1^2\Omega^{-1}=0$, which is false for the same reason. By periodicity there is in every ball of the stated radius a point $x$ with $|\mathrm{Riem}(g_1)|\ge2c'$. The curvature of
+$\Phi^*\eta$ is zero, and curvature is a continuous function of the 2-jet of the metric.
+
+\emph{(ii)} On the segment from $c$ to $c'$ we have $|x^1|\le Cs$, so $f\ge1+\frac{a_0}2$ there, and its $g_1$-length is at least $(1+\frac{a_0}2)^{1/d}$ times the flat one. In the second case every causal curve from $c$ to $c'$ stays where $f\le1-\frac{a_0}2$. Faithfulness in $M_1$ gives elements within $Cs$ of any given point.
+\end{proof}
+
+\begin{corollary}
+By (i), whose proof uses only that $g_1$ has scalar curvature of size at least $c\,a_0$ at some point of every such ball, Definition F3 (matched frames) cannot be dropped from Theorem F4, and the conjecture at the end of that note is false for local faithfulness: no choice of the fields $T_i$ helps, because the conclusion on the metrics fails.
+\end{corollary}
+
+\begin{remark}[Finite regions, ordinary sprinklings]
+The local lemma is needed only because $\R^d$ is infinite. Restrict both spacetimes to a flat diamond of unit size in the $\dd_t$ frame. It meets $C\gamma\le C\rho^2$ cells, so the union bound shows that an \emph{ordinary sprinkling} of it works with probability at least $1-C\rho^{-2}$. So uniqueness under local tests already fails for finite regions. This does not contradict the theorems for compact regions, because Definition~2 of the paper requires \eqref{faith} for \emph{all} $p\le q$ in the region, and in $M_2$ the diamonds of fixed size at rest for $\dd_t$ violate it.
+\end{remark}
+\begin{remark}[Consistency with Theorem F6]
+(1) There, the counts in Minkowski space are tested at all boosts. Here the diamonds of $M_2$ at rest in the $\dd_t$ frame violate \eqref{faith}: their counts follow $f$. So that hypothesis is needed. Testing $M_2$ in diamonds of $T_2$-height up to any fixed $R$ is not enough: \eqref{size} becomes $\tau\le2R\chi/\gamma$, so the same
+proof works with $\gamma/R$ in place of $\gamma$. (2) Minkowski space has long achronal curves. (3) $M_1$ violates the null energy condition for $d\ge3$, see Proposition~\ref{nec}.
+\end{remark}
+
+\begin{lemma}[General wave covectors]\label{gen}
+Let $K=k\,dx^1+q\cdot dx^\perp$ with $k\ne0$ and $q\in\R^{d-2}$ arbitrary. For $J$ as in Lemma~\ref{key} and any phase, $|\int_J\cos(K\cdot x+\phi)\,dx|\le C\gamma^{-d/4}V(J)^{1/2}$ with $C=C(d,k,r_0)$, uniformly in $q$.
+\end{lemma}
+\begin{proof}
+Let $\kappa$ be the spatial length of $K$ in the rest frame of $J$ (axis $w$). Then $\kappa^2=k^2+|q|^2+K(w)^2$. Put $u=w^0-w^1$. The height bound gives $\tau\le Cr_0/(\gamma u)$. As in Lemma~\ref{key} it suffices that $\kappa u\ge c$.
+If $u\ge c_1w^0$ this holds, since $w^0\ge1$ and $\kappa\ge c$. Let $u<c_1w^0$. From $1+|w^\perp|^2=u(w^0+w^1)$ we get $uw^0\ge\frac12$ and $|w^\perp|\le(2uw^0)^{1/2}$. Also $K(w)=kw^0-ku+q\cdot w^\perp$. If $|q\cdot w^\perp|\le\frac{|k|}4w^0$ and $c_1$ is small, then $\kappa\ge\frac{|k|}2w^0$ and $\kappa u\ge c$. Otherwise
+$|q|\ge c(w^0/u)^{1/2}$ and $\kappa u\ge c(w^0u)^{1/2}\ge c$.
+\end{proof}
+
+\begin{proposition}[A matched half space does not help]\label{half}
+Let $d\ge3$. In Theorem~\ref{main} with $a=a_0$ one can arrange in addition that $g_1=\eta$ and $T_1=T_2=\dd_t$ on a half space, so that there the two spacetimes and their frames are identical, while (i) and (ii) hold on another half space.
+\end{proposition}
+\begin{proof}
+(This variant was suggested by the thread working on the positive side.) Let $T_2=\cosh\varphi\,\dd_t+\sinh\varphi\,\dd_1$, where $\varphi=\varphi(x^2)$ is smooth, zero for $x^2\le0$, equal to $\log2\gamma$ for $x^2\ge\log2\gamma+1$, with derivatives bounded uniformly in $\gamma$. Since $d\varphi$ is a multiple of $dx^2$, which boosts along $x^1$ do not change, $T_2$ has bounded derivatives in its own frame, and
+$(\R^d,\eta,T_2)\in\B$. Let $f=1+a_0h(x^2)\cos(kx^1)$, $h$ smooth, $h=0$ for $x^2\le\log2\gamma+2$ and $h=1$ for $x^2\ge\log2\gamma+3$. A cell of $M_2$ which meets $\{h\ne0\}$ has constant $\varphi=\log2\gamma$. On it $h$ can be replaced by a function of $x^2$ of compact support with uniform bounds, whose Fourier transform $\hat h(q)$ has bounded $L^1$ norm.
+Lemma~\ref{gen} with $K=(0,k,q,0)$, integrated against $\hat h$, gives \eqref{keyest}. The remaining cells of $M_2$ have $V_1=V_2$. Any cell of one family still meets at most $C\gamma$ of the other. The rest of the proof is unchanged.
+\end{proof}
+So in Theorem F6(3) the curvature condition cannot be dropped: one seed pair, or even a matched half space, is not enough.
+
+\section{The threshold is $(\rho/\Lambda)^{2/d}$ for conformally flat pairs}
+\begin{proposition}\label{thr}
+Let $M_1=(\R^d,\Omega^2\eta)$, $T_1\parallel\dd_t$, $f=\Omega^d$, $\frac12\le f\le2$, with first and second derivatives of $f$ bounded by $B$, and let $M_2,T_2$ be as above. Let a set $C$, embedded by the inclusions, be locally $(\rho,\Lambda)$-faithful in both. If $\omega:=\ve\gamma^{d/4}\le c$, then
+$|f-1|\le C\omega^{4/(d+4)}$ on $\R^d$.
+\end{proposition}
+\begin{proof}
+Let $w$ be the unit vector half way (in rapidity) between $\dd_t$ and $T_2$. Its boost relative to both is $\chi=((1+\gamma)/2)^{1/2}$. For $\theta\le c$ let $J$ be the diamond with centre $x$ and axis $\tau w$, $\tau=\theta/\chi$. It has size at most $C\theta$ in both frames, so it is tested in both spacetimes. Hence $|V_1(J)-V(J)|\le C\ve V^{1/2}+C\ve^2$, with $V=c_d\tau^d\ge c\,\theta^d\gamma^{-d/2}$.
+Provided $V\ge\ve^2$, the mean of $f-1$ over $J$ is at most $C\ve V^{-1/2}\le C\omega\theta^{-d/2}$. $J$ is symmetric about $x$, so this mean differs from $f(x)-1$ by at most $CB\theta^2$. Choose $\theta=\omega^{2/(d+4)}$. Then both errors are $C\omega^{4/(d+4)}$, and $V\ge\ve^2$ up to a constant, since $\theta^{d/2}=\omega^{d/(d+4)}\ge\omega$.
+\end{proof}
+So for these pairs a boost $\gamma\ll(\rho/\Lambda)^{2/d}$ is harmless, and by Theorem~\ref{main} a boost $\gamma\ge C(\rho/\Lambda)^{2/d}$ is not. For the waves themselves the amplitude \eqref{amp} is optimal up to the constant: if $x$ is on a crest and $\theta=c$ is fixed, then $f-1\ge a/2$ on $J$, so $a\le C\ve\gamma^{d/4}$ whenever $V\ge\ve^2$. At $\gamma=1$ this is the known lower bound $\ve$, and at $\gamma=(\rho/\Lambda)^{2/d}$ it reaches order one.
+
+\section{What restores uniqueness}
+\begin{proposition}[Cross-testing]\label{cross}
+Let $M_i=(\R^d,\Omega_i^2\eta)$, $f_i=\Omega_i^d\in[\frac12,2]$, with \emph{constant} unit vectors $e_i\parallel T_i$ whose relative boost is arbitrary. Assume that the first and second derivatives of $f_i$ in the frame of $e_i$ are bounded by $B$. Suppose that $C$ satisfies \eqref{faith} for both volumes $\int_Jf_1$, $\int_Jf_2$, in all diamonds $J$ of size at most $c$ in the frame of $e_1$ \emph{and} in all those of size at most $c$ in the frame of $e_2$. Then
+$|f_1-f_2|\le C\ve^{4/(d+4)}$ on $\R^d$, with $C$ independent of the boost.
+\end{proposition}
+\begin{proof}
+Let $A_i$ be the average over the diamond with centre $x$ and axis $\theta e_i$. The $A_i$ are convolutions, so they commute, and they do not increase the sup norm. With $\zeta=C(\theta^2+\ve\theta^{-d/2})$ and $\simeq$ meaning equality up to $\zeta$ in sup norm (with a new $C$ each time), smoothness and symmetry give $A_1f_1\simeq f_1$ and $A_2f_2\simeq f_2$. The counts give $A_1f_1\simeq A_1f_2$ and $A_2f_1\simeq A_2f_2$. So
+\[
+f_2\simeq A_2f_2\simeq A_2f_1\simeq A_2A_1f_1\simeq A_2A_1f_2=A_1A_2f_2\simeq A_1f_2\simeq A_1f_1\simeq f_1 .
+\]
+Take $\theta=\ve^{2/(d+4)}$.
+\end{proof}
+So frames may be unmatched and the metrics still agree. Two frames on the same spacetime are a trivial example. What Theorem~\ref{main} exploits is only that each spacetime is tested in its own cells. For infinite random sprinklings, testing \emph{all} boosts in a fixed volume is impossible (some empty diamond always exists), but cross-testing two given families of cells is possible, by the argument in the proof of Theorem~\ref{main}.
+
+\begin{proposition}[Null energy condition]\label{nec}
+Let $d\ge3$ and $g_1=\Omega^2\eta$ on $\R^d$ with $\Omega$ smooth and bounded above and below by positive constants. If $\mathrm{Ric}_{g_1}(k,k)\ge0$ for all null $k$, then $\Omega$ is constant.
+\end{proposition}
+\begin{proof}
+With $\varphi=1/\Omega$, $g_1=\varphi^{-2}\eta$, and for $\eta$-null $k$
+\begin{equation}\label{ric}
+\mathrm{Ric}_{g_1}(k,k)=(d-2)\,\varphi^{-1}\,\nabla^2\varphi(k,k).
+\end{equation}
+So $\varphi$ is convex along every complete null line. It is bounded, hence constant on it. Any two points are joined by finitely many null segments.
+\end{proof}
+So in the example the curved partner of flat space must contain matter that violates the null energy condition, and in particular it cannot be a vacuum. More is true. The mechanism, a hidden conformal factor, fails in every conformal class if both spacetimes satisfy the condition.
+
+\begin{theorem}[Null energy condition on both sides]\label{both}
+Let $d\ge3$ and let $M_1=(M,g_1,T_1)$, $M_2=(M,g_2,T_2)$ be in $\B$ with $g_2=\Omega^2g_1$, $\Omega\in[D^{-1},D]$, both satisfying $\mathrm{Ric}_{g_i}(k,k)\ge0$ for null $k$. Let $C\subset M$ be locally $(\rho,\Lambda)$-faithful in both. Suppose that the boost between $T_1$ and $T_2$ is at most $\ve^{-N}$ everywhere and that $h_1$-balls of radius $r\ge1$ have volume at most $Nr^N$.
+Then for each $\delta>0$ and $\ve\le\ve_*$
+\[ |\Omega-1|\le C\,\ve^{\frac1{d+1}-\delta}\quad\text{on all of }M, \]
+$C,\ve_*$ depending only on $d,(B_j),D,N,\delta$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: $\Omega$ is Lipschitz for $h_1$ and for $h_2$.} Let $\varphi=\Omega^{-1}$. For null $k$,
+\begin{equation}\label{two}
+(d-2)\,\varphi^{-1}\nabla^2_{g_1}\varphi(k,k)=\mathrm{Ric}_{g_2}(k,k)-\mathrm{Ric}_{g_1}(k,k)\le\mathrm{Ric}_{g_2}(k,k)\le C\,g_2(k,T_2)^2 .
+\end{equation}
+Take any null $k$ at $x$ with $-g_2(k,T_2)=1$ and the $g_1$-geodesic with this tangent. It is a null geodesic of $g_2$ up to parametrization, and the two affine parameters are related by $d\lambda_2=\Omega^2d\lambda_1$ up to a constant. So on an interval $|\lambda|\le c$ it stays in a chart of $M_2$ and $-g_2(k,T_2)\le C$. By \eqref{two}, $\varphi''\le C$ on it. Hence $0<\varphi(\lambda)\le\varphi(0)+\varphi'(0)\lambda+C\lambda^2$, and
+$\lambda=\pm c$ gives $|\varphi'(0)|\le C$. Such $k$ span the tangent space uniformly, so $|d\Omega|_{h_2}\le C$. Exchange the roles, with $\Omega^{-1}$ in place of $\Omega$: the condition on $M_2$ gives $|d\Omega|_{h_1}\le C$.
+
+\emph{Step 2: a distance adapted to both.} Let $\mathcal D(x,y)$ be the infimum of $\int\min(|\dot c|_{h_1},|\dot c|_{h_2})$ over piecewise smooth curves from $x$ to $y$. Then $\mathcal D(x,\cdot)$ is 1-Lipschitz for $h_1$ and for $h_2$, and by Step 1
+\begin{equation}\label{lip} |\Omega(y)-\Omega(x)|\le C\,\mathcal D(x,y). \end{equation}
+Fix $x$ and put $S_\theta=\{\mathcal D(x,\cdot)<\theta\}$. It contains the $h_1$-ball of radius $\theta$. As $|v|_{h_1}\le C\ve^{-N}|v|_{h_2}$, for $\theta\le1$ it lies in an $h_1$-ball of radius $C\ve^{-N}$. So $c\,\theta^d\le V_1(S_\theta)\le C\ve^{-N'}$.
+
+\emph{Step 3: counts.} Let $\nu=\rho^{-1}\sum_{c\in C}\delta_c$, $\psi=(1-\mathcal D(x,\cdot)/\theta)_+$ and $\sigma\le\theta$. For $y\in M$ let $J_1(y)$ be the diamond with centre $y$ and axis $\sigma T_1$ in normal coordinates. By \eqref{faith} $\nu(J_1(y))=V_1(J_1(y))(1+O(\zeta))$, $\zeta=\ve\sigma^{-d/2}\le1$. Integrate over $y$ against $\psi\,dV_1$ and exchange the integrals. The sets $J_1(y)$ and $\{y:z\in J_1(y)\}$ have the same volume up to a factor $1+O(\sigma)$, and $\psi$ varies by at most $C\sigma/\theta$ on them,
+because it is $\theta^{-1}$-Lipschitz for $h_1$. Moreover $\nu(S_{\theta+C\sigma})\le CV_1(S_{2\theta})$: cover $S_{\theta+C\sigma}$ by $h_1$-balls of radius $c\sigma$ with bounded overlap, each inside a tested diamond of volume at most $C\sigma^d$ in $S_{2\theta}$, and use \eqref{faith} with $\zeta\le1$. So
+\[ \Bigl|\int\psi\,d\nu-\int\psi\,dV_1\Bigr|\le C(\zeta+\sigma/\theta)\,V_1(S_{2\theta}) \]
+if $\sigma\le c\,\theta$. The same argument in $M_2$, where $\psi$ is also $\theta^{-1}$-Lipschitz, gives this with $V_2$. As $dV_2=\Omega^ddV_1$, \eqref{lip} gives
+\[ |\Omega(x)^d-1|\int\psi\,dV_1\le C(\theta+\zeta+\sigma/\theta)\,V_1(S_{2\theta}) ,\qquad\int\psi\,dV_1\ge\tfrac12V_1(S_{\theta/2}). \]
+\emph{Step 4: a good scale.} Take $\sigma=c\,\theta^2$, so the bracket is at most $C(\theta+\ve\theta^{-d})$. Let $\theta_j=4^{-j}\theta_*$, $\theta_*=\ve^{1/(d+1)}$, $0\le j<n$, with $4^{-n}\approx\ve^{\delta'}$. The ratios $V_1(S_{2\theta_j})/V_1(S_{\theta_j/2})$ have product at most $C\ve^{-N''}$, because $\frac12\theta_j=2\theta_{j+1}$. So one of them is at most $(C\ve^{-N''})^{1/n}\le C(\delta')$. Use this $\theta=\theta_j\in[\ve^{1/(d+1)+\delta'},\ve^{1/(d+1)}]$. The bracket is at most $C\ve^{1/(d+1)-d\delta'}$.
+\end{proof}
+\begin{remark}
+In the counterexample only one spacetime, the flat one, satisfies the null energy condition. Then Step 1 gives a Lipschitz bound only in the frame of the \emph{other} spacetime, and there is no analogue of \eqref{lip}. So the condition is needed on both sides. The theorem includes two vacuum spacetimes, and two spacetimes with a cosmological constant.
+\end{remark}
+
+\section{Numerical check}
+\texttt{check\_frames.py}, output in \texttt{check-output.txt}. (a) Random search for the supremum of $\gamma^{d/4}V^{-1/2}|\int_J\cos kx^1|$ over diamonds in cells of $M_2$ of height 1, $k=2\pi$. For $\gamma$ from $10$ to $10^5$ it stays between $0.47$ and $0.48$ ($d=2$), $0.34$ and $0.36$ ($d=3$), $0.27$ and $0.30$ ($d=4$). So the power $\gamma^{-d/4}$ in \eqref{keyest} is right.
+(b) Sprinklings of $g_1$ in $d=2$, $a=\frac12$ (larger than in the theorem, for visibility), $k=2\pi$: the smallest $\Lambda$ for which all intervals between elements of a cell pass \eqref{faith}, averaged over 3 runs.
+\begin{center}\begin{tabular}{lcccc}
+&\multicolumn{2}{c}{$\rho=1000$}&\multicolumn{2}{c}{$\rho=4000$}\\
+cell&$g_1$ volume&flat volume&$g_1$ volume&flat volume\\\hline
+unboosted&7.9&28.4&13.7&92.4\\
+boost 10&10.3&13.9&13.7&28.9\\
+boost $\rho/8$&7.7&7.9&12.4&12.4\\
+boost $\rho$&10.1&10.1&12.5&12.5
+\end{tabular}\end{center}
+In unboosted cells the flat hypothesis is rejected ever more strongly as $\rho$ grows. In strongly boosted cells it passes as well as the true one.
+
+\section{What is open, and what to check first}
+\begin{itemize}
+\item Whether uniqueness holds under local tests for all pairs in $\B$ that satisfy the null energy condition. Theorem~\ref{both} covers pairs that are exactly conformal by the map that matches the elements. The missing step is to show that sharing the order makes a pair nearly conformal when the boost is large.
+\item Whether cross-testing suffices beyond conformally flat pairs. The order is tested at all boosts by definition, so one expects the conformal structures to agree and only the volume density to be able to hide. We have no proof of this.
+\item Whether the threshold $(\rho/\Lambda)^{2/d}$ holds for general pairs in $\B$.
+\end{itemize}
+To check first: Lemma~\ref{key} (half a page), then the dependency count in the local lemma, then Theorem~\ref{both}. Theorem~\ref{main} was found independently, at the same time and with the same threshold, by the thread working on the positive side. No human has checked it. The results do \emph{not} use Theorem~9, nor any other theorem of the paper, except the wave lemma, reproved here.
+\end{document}

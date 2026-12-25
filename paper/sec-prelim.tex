@@ -1,0 +1,51 @@
+\section{Preliminaries}\label{sec:prelim}
+Fix a class $\G$. $C,c>0$ denote constants that depend only on $\G$ and on parameters named in the context. They may change from line to line. We write $x\le y$, $x\ll y$ for the causal and chronological relations. Let $X\in\G$, with $T,h,\varphi_u,X'$ as in Definition~\ref{def:class}. Causal curves in $X'$ have $h$-length at most $C$, because $t$ increases along them at a rate at least $C^{-1}$ and has height at most $H$. So $J(p,q)$ for $p,q\in X'$ lies in boundedly many charts, and $V\le C$. Balls of a uniform radius are convex normal. As $|g-\eta|\le\frac1{10}$ in the charts, for small $u>0$
+\begin{equation}\label{eq:small}
+B_h(x,cu)\subset J(\varphi_{-u}x,\varphi_ux)\subset B_h(x,Cu),\qquad V(\varphi_{-u}x,\varphi_ux)\ge cu^d .
+\end{equation}
+
+\begin{lemma}[Shifting]\label{lem:shift} There is $E\ge1$ such that for small $u\ge0$ and $p,z\in X'$:
+(a) if $p\le z$, then $\varphi_u(p)\le\varphi_{Eu}(z)$ and $\varphi_{-Eu}(p)\le\varphi_{-u}(z)$;
+(b) $|\tau(x,z)-\tau(x',z')|\le C\sqrt u$ if $x,z\in X$, $x',z'\in M$ and $d_h(x,x'),d_h(z,z')\le u$. If moreover $\tau(x,z)\ge\kappa$ and $u\le u(\kappa)$, the bound improves to $C_\kappa u$.
+\end{lemma}
+\begin{proof}
+For a causal curve $\gamma$ with velocity $v$ and $\beta(s)=\varphi_{u(s)}(\gamma(s))$,
+\begin{equation}\label{eq:beta}
+g(\beta',\beta')\le g(v,v)+C|u||v|_h^2+2u'g(T,d\varphi_uv)+u'^2g(T,T),
+\end{equation}
+and $g(T,d\varphi_uv)\le-C^{-1}|v|_h$ for small $u$. (a) Let $\gamma$ run from $p$ to $z$, $u(0)=u$, $u'=C'u|v|_h$. For $C'$ large $\beta$ is causal, and $u(1)\le Eu$. The second claim is the time-reverse.
+(b) Let $L=\tau(\varphi_{-u}p,z)>0$ and let $\gamma:[0,1]\to M$ be an affinely parametrized maximizer, $g(v,v)=-L^2$. By the geodesic equation $|v|_h$ varies by a bounded factor, so $|v|_h\le C$. With $u(s)=u(1-s)$, $\beta$ runs from $p$ to $z$ and $g(\beta',\beta')\le-L^2+C'u$. So $\tau(p,z)\ge\sqrt{L^2-C'u}$ if $L^2>C'u$. Hence $\tau(\varphi_{-u}p,z)\le\tau(p,z)+C\sqrt u$, and $\le\tau(p,z)+C_\kappa u$ if $L\ge\kappa$. The same holds at the other end. Finally $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'\le\varphi_{Cu}x$, and likewise for $z$, so $\tau(x',z')$ lies between $\tau(\varphi_{Cu}x,\varphi_{-Cu}z)$ and $\tau(\varphi_{-Cu}x,\varphi_{Cu}z)$. As $x,z\in X$, the four shifted points are in $X'$.
+\end{proof}
+
+A useful consequence: \emph{if $A\subset X'$ meets every flow line of $T$ in a set of parameters of length at most $a$, then $\vol(A)\le Ca$, provided $A$ lies in boundedly many charts.}
+
+\begin{lemma}[Volume functions]\label{lem:vol} Let $X\in\G$ have dimension $d$, and let $x,p,q\in X$, $\kappa>0$. Constants may depend on $\kappa$.
+\begin{itemize}
+\item[(1)] If $V(x,p)\ge\kappa$, then $B_h(p,c)\subset J^+(x)$. Dually $B_h(x,c)\subset J^-(p)$.
+\item[(2)] $|V(x,p)-V(x,q)|\le C\,d_h(p,q)$, and dually.
+\item[(3)] If $p\le q$ and $V(x,p)\ge\kappa$, then $V(x,q)-V(x,p)\ge c\,d_h(p,q)$, and dually.
+\item[(4)] In a chart, for $w$ in a compact set of uniformly timelike future vectors and $0<R\le R_0$, $V(x,x+Rw)=R^dv(x,w,R)$ with $v$ smooth up to $R=0$, with uniform bounds on all derivatives, and $v(x,w,0)=c_d(-g_x(w,w))^{d/2}$.
+\item[(5)] If $d_h(x,p)\le R\le c(\kappa)$ and $V(x,p)\ge\kappa R^d$, then $\exp_x^{-1}(p)/R$ lies in a compact set of future timelike vectors that depends only on $\G$ and $\kappa$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(1) Let $u$ be small with $x\not\le\varphi_{-u}p$. If $z\le p$, then $\varphi_{-Eu}z\le\varphi_{-u}p$, so $\varphi_{-a}z\notin J^+(x)$ for $a\ge Eu$. So each flow line spends parameter time at most $Eu$ in $J(x,p)$, and $V(x,p)\le Cu$. Hence $x\le\varphi_{-u}p$ for some $u\ge c\kappa$, and $B_h(p,cu)\subset J^+(\varphi_{-u}p)$.
+
+(2) Let $u=d_h(p,q)$ be small. Then $q\le\varphi_{Cu}p$. If $z\le\varphi_{Cu}p$, then $\varphi_{-C'u}z\le p$. So flow lines spend time at most $C'u$ in $J(x,q)\setminus J(x,p)$. Exchange $p$ and $q$.
+
+(3) Let $r=d_h(p,q)$. By (1), $B:=B_h(p,a)\subset J^+(x)$ with $a\ge c$, and we may take $B$ well inside a convex normal ball. We may assume $r\le c_0a$ with $c_0$ small. Otherwise replace $q$ by a point at distance $c_0a$ on a causal curve from $p$ to $q$ and use monotonicity. It is enough to bound $\vol(B\cap J^-(q)\setminus J^-(p))$ below. Let $\Sigma(y,z)$ be the signed squared geodesic distance in the convex ball, negative for timelike pairs. Let $k=\exp_p^{-1}(q)$ have components $(k^0,\vec k)$ in an orthonormal frame with $e_0=T$, so $k^0\ge|\vec k|$ and $k^0\ge cr$. For unit $\omega\in\R^{d-1}$ with $\omega\cdot\vec k\le0$ and $a'\in[c_1a,2c_1a]$ let $z=\exp_p(-a'(1,\omega))$. Then $\Sigma(z,p)=0$, and the differential of $\Sigma(z,\cdot)$ at $p$ is $2\langle a'(1,\omega),\cdot\rangle$. So
+\[\Sigma(z,q)\le-2a'(k^0-\omega\cdot\vec k)+Cr^2\le-a'k^0\]
+for $c_0$ small, and $\varphi_vz\ll q$ for $0\le v\le c_2ar$. For $v>0$, $\varphi_vz\not\le p$, since otherwise $z\ll p$. The points $z$ fill a piece of a null hypersurface of area at least $c$ (for $d=2$, a null segment of length at least $c$), to which $T$ is uniformly transversal. So the points $\varphi_vz$ fill a volume at least $cr$ in $B\cap J^-(q)\setminus J^-(p)$.
+
+(4) $\exp_x^{-1}(x+Rw)=R\tilde w$ with $\tilde w$ smooth in $(x,w,R)$ and $\tilde w=w$ at $R=0$. Choose a $g_x$-orthonormal frame, smooth in the parameters, with $e_0=\tilde w/|\tilde w|$, and put $y=\exp_x(R|\tilde w|\xi)$. In $\xi\in\R^d$ the metric $g^R=(R|\tilde w|)^{-2}g$ depends smoothly on all parameters including $R=0$, where it is $\eta$. The endpoints are $0$ and $e_0$, and radial lines are geodesics. So $V=(R|\tilde w|)^d\vol_{g^R}(D_R)$, $D_R=\{\xi^0\ge|\vec\xi|\}\cap J^-_{g^R}(e_0)$. By Taylor's formula the world function of $g^R$ has the form $\Sigma_R(e_0,e_0+\zeta)=\zeta^{\mathsf T}Q(\zeta,R)\zeta$ with $Q$ smooth, $Q(\cdot,0)=\eta$. In the half-plane $\xi=(\theta,x\omega)$, $x\ge0$, $\omega\in S^{d-2}$, the past cone of $e_0$ is $\theta=1-xk$, where $(-k,\omega)^{\mathsf T}Q(x(-k,\omega),R)(-k,\omega)=0$. At $R=0$ this is $1-k^2=0$, so by the implicit function theorem $k=k(x,\omega,R,\cdot)$ is smooth down to $x=0$. The line $\theta=x$ meets $\theta=1-xk$ at a unique $x=l(\omega,R,\cdot)$ near $\frac12$, which is smooth. So
+\begin{equation}\label{eq:volint}
+\vol_{g^R}(D_R)=\int_{S^{d-2}}\int_0^l\int_x^{1-xk}\sqrt{|g^R|}\;x^{d-2}\,d\theta\,dx\,d\omega
+\end{equation}
+is smooth in all parameters, with value $c_d$ at $R=0$ ($S^0=\{\pm1\}$ for $d=2$).
+
+(5) Rescale a chart at $x$ by $1/R$. The bounds improve, and the proof of (1) applies. So $B_h(p,c'R)\subset J^+(x)$, which keeps $\exp_x^{-1}(p)/R$ away from the light cone.
+\end{proof}
+The expansion in (4) is for \emph{bounded} boost only. By (5) this is all we need.
+
+\begin{lemma}[Interpolation]\label{lem:interp} Let $e$ be a function on a product of balls $\mathcal D\subset\R^D$ of fixed size, $\|e\|_{C^k}\le A$ and $|e|\le a$ on a $\varsigma$-dense subset. If $\varsigma\le\varsigma_k$, then $\sup|e|\le C_k(a+A\varsigma^k)$. Moreover $\|e\|_{C^j}\le C_k(\sup|e|)^{1-j/k}A^{j/k}$ for $j\le k$, if $\sup|e|\le A$.\end{lemma}
+\begin{proof} Every point lies in a ball $\mathcal D'\subset\mathcal D$ of radius $L\varsigma$. Let $P$ be the Taylor polynomial of $e$ of degree $<k$ at its centre, so $|e-P|\le CA(L\varsigma)^k$ on $\mathcal D'$. By Markov's inequality $|\nabla P|\le\frac{C_k}{L\varsigma}\max|P|$. Within $3\varsigma$ of a maximum point of $|P|$ there is a point of the dense set in $\mathcal D'$, so $\max|P|\le2(a+CA(L\varsigma)^k)$ for $L=6C_k$. The second claim is the Landau--Kolmogorov inequality.\end{proof}

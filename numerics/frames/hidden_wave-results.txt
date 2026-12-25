@@ -1,0 +1,13 @@
+Part 1: sup of |int cos| gamma^(d/4)/V^(1/2), k=2pi, cells of height 1
+ d=2  g=1e+01:0.469 g=1e+02:0.479 g=1e+03:0.478 g=1e+04:0.470 g=1e+05:0.476
+ d=3  g=1e+01:0.343 g=1e+02:0.354 g=1e+03:0.358 g=1e+04:0.360 g=1e+05:0.353
+ d=4  g=1e+01:0.273 g=1e+02:0.292 g=1e+03:0.273 g=1e+04:0.282 g=1e+05:0.273
+Part 2: d=2, g_1 = (1+a cos k x) eta, a=.5, k=2pi, cells of null sides 1 in their own frame
+ rho=1000 e_0 cell     Lambda against g_1 volume 7.9, against flat volume 28.4
+ rho=1000 boost 10     Lambda against g_1 volume 10.3, against flat volume 13.9
+ rho=1000 boost rho/8  Lambda against g_1 volume 7.7, against flat volume 7.9
+ rho=1000 boost rho    Lambda against g_1 volume 10.1, against flat volume 10.1
+ rho=4000 e_0 cell     Lambda against g_1 volume 13.7, against flat volume 92.4
+ rho=4000 boost 10     Lambda against g_1 volume 13.7, against flat volume 28.9
+ rho=4000 boost rho/8  Lambda against g_1 volume 12.4, against flat volume 12.4
+ rho=4000 boost rho    Lambda against g_1 volume 12.5, against flat volume 12.5
