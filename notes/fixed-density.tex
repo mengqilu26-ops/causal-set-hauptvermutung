@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{F\arabic{theorem}}
+\renewcommand{\theequation}{F\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\B}{\mathcal B}
+\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\title{The Hauptvermutung for infinite spacetimes at fixed density}
+\author{Companion to ``A finite-density Hauptvermutung for compact regions'', version 3.\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let one infinite causal set embed faithfully, at one fixed density $\rho$, in two complete non-compact spacetimes of uniformly bounded geometry. Exact isometry is known to fail. We prove the next best thing in several cases: there is a single
+diffeomorphism $\Phi:M_1\to M_2$ with $\|\Phi^*g_2-g_1\|_{C^m}\le C(\Lambda/\rho)^{1/2-\delta}$ \emph{at every point}, with $C$ independent of position and of the duration of the spacetimes, so that proper times agree up to a fixed small \emph{relative} error over any distance.
+The proof needs the local rest frames of the two spacetimes to be comparable (``matched''). We show that this is automatic (1) if one spacetime is Minkowski space and faithfulness there holds in all frames; (2) if one of them has no long achronal causal curves, for example if it is spatially compact with bounded
+diameter and infinite duration; (3) if one of them satisfies a uniform strict null energy condition and the causal set matches the frames in one place, on a scale that may shrink with $\rho$. The hypotheses are never empty, and the exponent $\frac12$ cannot be improved. What we cannot exclude in general is that the two frames differ by a
+boost that grows like a power of $\rho$ everywhere. That is the only obstruction left by the method.
+\end{abstract}
+
+\section{Setting and results}
+Notation is that of the paper: $V(p,q)$ is the volume of $J(p,q)$, $\tau$ the Lorentzian distance, $c_d$ the volume of a flat diamond of unit proper time. ``Theorem 9'' etc.\ without F refers to the draft of the paper of 25 December 2026 (version 3 and later, Theorems 1--23). Lengths are measured in units of the scale on which the geometry varies, so $\rho$ is large.
+All spacetimes have the same dimension $d\ge2$. (For unequal dimensions use Proposition~10 on one diamond.)
+
+\begin{definition}[Uniformly bounded geometry]\label{def:B}
+Fix constants $B_1,B_2,\dots$. $\B$ is the class of connected $(M,g,T)$, $T$ a smooth future unit timelike field, such that each $x\in M$ is the centre of a chart $\psi_x:\{|z|<1\}\to M$ with $g(0)=\eta$, $T(0)=\dd_0$, $|g-\eta|\le\frac1{10}$, $|\dd^jg|,|\dd^jT|\le B_j$, and $J(p,q)\subset\psi_x(|z|<1)$ whenever $p,q\in\psi_x(|z|\le\frac18)$.
+Let $h=g+2T^\flat\otimes T^\flat$.
+\end{definition}
+$M$ need not be globally hyperbolic. Closed $h$-balls of radius $\frac12$ are compact, so $h$ is complete. We fix a small $r_0=r_0(d,B)$ and call $(p,q)$ a \emph{good pair} if $p\le q$ and both lie in $\psi_x(|z|<r_0)$ for some $x$. The \emph{boost} of a unit timelike vector $e$ at $x$ is $-g(e,T)$.
+
+\begin{definition}[Uniform local faithfulness]\label{def:F}
+An injective $f:C\to M$ from a poset, with locally finite image, is \emph{locally $(\rho,\Lambda)$-faithful} if $c\preceq c'\Leftrightarrow f(c)\le f(c')$ and
+\begin{equation}\label{faith}
+\bigl|\#(f(C)\cap J(p,q))-\rho V(p,q)\bigr|\le\sqrt{\Lambda\rho V(p,q)}+\Lambda
+\end{equation}
+for all $p\le q$ lying in one set $\psi_x(|z|<4r_0)$. Put $\ve=(\Lambda/\rho)^{1/2}$, $\Lambda\ge1$.
+\end{definition}
+Counts in long diamonds are not needed. This matters, since a sprinkling of an infinite spacetime violates \eqref{faith} somewhere for every fixed $\Lambda$ if \emph{all} diamonds are tested.
+
+\begin{definition}[Matched frames]\label{def:M}
+Let $f_i:C\to M_i$, $M_i\in\B$, be locally faithful. $M_1$ is \emph{matched to $M_2$ at scale $r\le r_0/4$} if for each $x\in M_1$ there are $a\prec b$ in $C$ with $f_1a$, $f_1b$ within $Cs$, $s:=(\Lambda/\rho)^{1/d}$, of $\psi_x(-re_0)$, $\psi_x(re_0)$, such that $(f_2a,f_2b)$ is a good pair in $M_2$.
+\end{definition}
+In words: around each point there is one diamond that looks unboosted in $M_1$ and not extremely boosted in $M_2$.
+
+\begin{theorem}[Global approximate isometry]\label{glob}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$ and let $M_1$ be matched to $M_2$ at scale $r$. For $m\in\mathbb N$, $\delta>0$ there are $C_*,\ve_*$, depending only on $d,(B_j),r,m,\delta$, such that if $\ve\le\ve_*$ there is a diffeomorphism $\Phi$ of $M_1$ \emph{onto} $M_2$ with
+\[
+\|\Phi^*g_2-g_1\|_{C^m}\le C_*\,\ve^{1-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\ve\quad(c\in C),
+\]
+the norm being taken in the charts $\psi_x$, uniformly over all of $M_1$. Moreover $C_*^{-1}h_1\le\Phi^*h_2\le C_*h_1$.
+\end{theorem}
+\begin{corollary}[Relative bound on proper time]\label{rel}
+In Theorem~\ref{glob} let $\gamma$ be a causal curve in $M_1$ along which the unit tangent has boost at most $\Gamma$. Then its proper length changes by a factor $1+O(\Gamma^2\ve^{1-\delta})$ under $\Phi$, whatever its length. So if $\tau_1(x,y)$ is almost attained by such curves,
+$\tau_2(\Phi x,\Phi y)\ge(1-C\Gamma^2\ve^{1-\delta})\,\tau_1(x,y)$, and the same holds with the roles exchanged.
+\end{corollary}
+\begin{proof}
+For a unit tangent $v$, $|v|_{h_1}^2\le2\Gamma^2$, so $|(\Phi^*g_2-g_1)(v,v)|\le C\Gamma^2\ve^{1-\delta}$.
+\end{proof}
+
+\begin{theorem}[When frames are matched]\label{when}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$. In each of the following cases the conclusion of Theorem~\ref{glob} holds for $\ve\le\ve_*$. (In (1) the bound on $\Phi^*h_2$ is dropped, and the second bound is $d_{h_1}(f_1c,\Phi^{-1}(f_2c))\le C_*\ve$.)
+\begin{itemize}
+\item[(1)] $M_2$ is Minkowski space and \eqref{faith} holds there for all diamonds of volume at most $v_0$, $v_0>0$ fixed, \emph{at all boosts}.
+\item[(2)] $M_2$ has \emph{no long achronal curves}: there are $H_0,\tau_0>0$ such that if $p\le w$ are joined by a causal curve of $h_2$-length at least $H_0$, then $J(p,w)$ contains a good pair $(p',q')$ with $\tau(p',q')\ge\tau_0$.
+\item[(3)] $M_1$ satisfies the \emph{strict null condition} $\mathrm{Ric}(k,k)\ge\theta\,g(k,T)^2$ for all null $k$, $\theta>0$ fixed, and there is \emph{one} pair $a\prec b$ in $C$ for which $(f_1a,f_1b)$ and $(f_2a,f_2b)$ are both good and $V_1(f_1a,f_1b)\ge\ve^{\alpha}$. Here $\alpha=\alpha(d)>0$ is a small fixed exponent.
+\end{itemize}
+$C_*$, $\ve_*$ depend also on $v_0$, resp.\ $(H_0,\tau_0)$, resp.\ $\theta$, but not on the spacetimes otherwise.
+\end{theorem}
+Case (1) says: \emph{a spacetime of bounded geometry that shares a causal set with Minkowski space is diffeomorphic to $\R^d$ and flat up to $O(\ve^{1-\delta})$ everywhere}. Case (2) covers spatially compact spacetimes of infinite duration:
+
+\begin{corollary}\label{cpt}
+Let $M_2=\R\times\Sigma$, $\Sigma$ compact, $g_2=-N^2dt^2+\sigma_t$, be in $\B$ with $T=N^{-1}\dd_t$, $N\in[N_0^{-1},N_0]$ and $\operatorname{diam}(\Sigma,\sigma_t)\le D$ for all $t$. Then for $\ve\le\ve_*(d,B,N_0,D)$ every $M_1\in\B$ that shares a locally $(\rho,\Lambda)$-faithful causal set with $M_2$ is diffeomorphic to $M_2$ by a $\Phi$ as in Theorem~\ref{glob}.
+\end{corollary}
+\begin{proof}
+Moving along a $\sigma$-geodesic while $t$ increases, one can reach any point of $\Sigma$ from any other by a causal curve within a time $t_*=t_*(N_0,D,B)$. (On unit time intervals the metrics $\sigma_t$ are uniformly comparable by the bounds on $T$.) If $p\le w$ are joined by a causal curve of $h_2$-length $L$, their $t$-difference is at least $cL$. For $cL\ge2t_*+1$, $J(p,w)$ contains a segment of a
+$t$-line of time length $1$, hence a good pair with $\tau\ge\tau_0(N_0,r_0)$.
+\end{proof}
+For the third case, note that by the Einstein equations $\mathrm{Ric}(k,k)=8\pi T(k,k)$, so for a perfect fluid the strict null condition says that energy density plus pressure is bounded below.
+
+\begin{theorem}[The hypotheses are not empty, and the rate is optimal]\label{sharp}
+(a) Let $M\in\B$. There are $A,\rho_1$ depending only on $d,(B_j)$ such that for every $\rho\ge\rho_1$ some infinite $C\subset M$ is locally $(\rho,A\log\rho)$-faithful, uniformly on all of $M$.
+
+(b) For every $d\ge2$, $v_0>0$, $\alpha'>0$ and $\rho\ge\rho_1(d,v_0,\alpha')$ there is a set $C\subset\R^d$ which satisfies \eqref{faith} for all diamonds of volume $\le v_0$, at all positions and \emph{all boosts}, with $\Lambda/\rho=C\rho^{-1/d+\alpha'}$. So the hypothesis of case (1) can be met with $\ve\to0$.
+
+(c) Let $g_\epsilon=(1+\epsilon\cos x^1)^{2/d}\eta$ on $\R^d$ with $\epsilon=c_0\ve$. Every set as in (a) or (b) for $\eta$ is one for $g_\epsilon$, with the same points and $5\Lambda$. The pair is matched, but every diffeomorphism $\Phi$ has $\|\Phi^*g_\epsilon-\eta\|_{C^2}\ge c\,\ve$, and proper times along the line $x^1=\dots=x^{d-1}=0$ differ by the relative amount $c\,\ve$ at all durations.
+\end{theorem}
+So at fixed density uniqueness up to exact isometry fails in \emph{every} dimension $d\ge2$ under local faithfulness, or faithfulness for diamonds of bounded volume. For all diamonds with one $\Lambda$ this is known for $d=2,3,4$ only (note \texttt{lattice}). Case (1) of Theorem~\ref{when} asks for faithfulness at all boosts, which sprinklings of Minkowski space do not have, so it concerns special sets. Theorem~\ref{glob} is the best possible form up to the $\delta$ in the exponent.
+
+\section{A local theorem that does not see boosts}
+\begin{proposition}\label{loc}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$, and let $a\prec b$ in $C$ be such that $(f_ia,f_ib)$ is good in $M_i$ for $i=1,2$. Let $V=V_1(f_1a,f_1b)$, $\mathcal N=\rho V/\Lambda$, and measure lengths in units of $V^{1/d}$ in the rest frame of each diamond $J_i=J(f_ia,f_ib)$. For $\kappa,m,\delta$ there are
+$C_*,\mathcal N_*$, depending only on these, $d$ and $(B_j)$, such that if $\mathcal N\ge\mathcal N_*$ there is a smooth embedding $\Phi$ of a neighbourhood of the $\kappa$-deep interior $J_1^\kappa$ into $J_2$ with $\|\Phi^*g_2-g_1\|_{C^m}\le C_*\mathcal N^{-1/2+\delta}$ and $|\Phi(f_1c)-f_2c|\le C_*\mathcal N^{-1/2}$ for $f_1c\in J_1^\kappa$.
+\end{proposition}
+\begin{proof}
+As $\mathcal N$ is large, $f_ia\ll f_ib$. Let $\tau_i$ be their distance. The pair lies in a chart $\psi$ and has height at most $2r_0$ there, so the rest frame has boost $\Gamma_i\le Cr_0/\tau_i$ in it. Let $\hat z$ be normal coordinates in the rest frame at $f_ia$, in units of $\tau_i$. In that frame the components of
+$\nabla^jR$ are at most $C\Gamma_i^{2+j}$: Riemann gives $\Gamma_i^2$ by antisymmetry (proof of Proposition~14), and each derivative one more factor. In units of $\tau_i$ they are at most $C(\Gamma_i\tau_i)^{2+j}\le C r_0^{2+j}$. By the Jacobi equation and its derivatives, $\hat g_i=\eta+O(r_0^2)$ in every $C^k$ on $|\hat z|<4$. Extend $\hat g_i$ to $\R^d$, equal to $\eta$ outside
+$|\hat z|<4$ and unchanged on $|\hat z|<3$, still $C^k$-close to $\eta$. The extension is globally hyperbolic with time function $\hat z^0$. By the cone bound, $J_i$ is the same set as before and lies in $|\hat z|<2$. So $J_1,J_2$, rescaled, are in \emph{one} class $\mathcal G$ of Definition~6, whose constants depend only on $d$ and $(B_j)$. Pairs in $J_i$ lie in $\psi(|z|<4r_0)$, so \eqref{faith} applies to them, and $f_i$ maps
+$[a,b]$ onto the elements in $J_i$. Equality of counts gives $V_2/V_1=1+O(\mathcal N^{-1/2})$, so using $V^{1/d}$ for both changes nothing. In these units the density is $\rho V$. Apply Theorem~9.
+\end{proof}
+The constants do not depend on where the diamonds are, nor on how strongly they are boosted against each other. All that remains is gluing.
+
+\section{Proof of Theorem~\ref{glob}}
+$C$ denotes constants depending on $d,(B_j),r,m,\delta$. Put $\nu=\ve^{1-\delta}$. For $x\in M_1$ take $a_x,b_x$ from Definition~\ref{def:M}. The diamond $J_1(a_x,b_x)$ is nearly the flat diamond of radius $r$ about $x$, unboosted, with volume $\ge cr^d$. By Proposition~\ref{loc} there is $\Phi_x$ on $B_x:=\psi_x(|z|<c_1r)$, a deep part of it, with
+\begin{equation}\label{locx}
+\|\Phi_x^*g_2-g_1\|_{C^{m+1}(B_x)}\le C\nu,\qquad|\Phi_x(f_1c)-f_2c|\le C\ve ,
+\end{equation}
+the last norm in the rest frame of $J_2(a_x,b_x)$. The good pair $(f_2a_x,f_2b_x)$ has volume $\ge cr^d$, so its rest frame has boost at most $C$ relative to $T_2$. Hence \eqref{locx} holds with $h_2$, and $C^{-1}h_1\le\Phi_x^*h_2\le Ch_1$ on $B_x$.
+
+\emph{Overlaps.} If $d_{h_1}(x,x')\le c_1r/4$, then $\Phi_x$ and $\Phi_{x'}$ differ by at most $C\ve$ at elements of $B_x\cap B_{x'}$. These are $Cs$-dense, and all derivatives of the maps are bounded. By Lemma~19 and interpolation the maps are $C\nu$-close in $C^{m+1}$ (after changing $\delta$). Glue them, with a partition of unity subordinate to a uniformly locally finite cover by balls of radius $c_1r/8$, by the centre of mass for $h_2$ as in Step~4 of the proof of Theorem~8. The result $\Phi:M_1\to M_2$ satisfies \eqref{locx} with $\Phi$ in place of $\Phi_x$. It is a local diffeomorphism, and an embedding on balls of a uniform radius.
+
+\emph{Injective.} Let $\Phi(z)=\Phi(z')=y$. Take $c,c'\in C$ with $f_1c,f_1c'$ within $Cs$ of $z,z'$. Then $f_2c,f_2c'$ are within $Cs$ of $y$. So $f_2c'$ is deep inside $J_2(a_z,b_z)$, hence $a_z\prec c'\prec b_z$, and $f_1c'\in J_1(a_z,b_z)$. Proposition~\ref{loc} with the roles exchanged, applied to $[a_z,b_z]$, gives a map close to $f_2c\mapsto f_1c$ on a deep part, so $f_1c'$ is within $Cs$ of $f_1c$. So $z,z'$ are within $Cs$, and
+$z=z'$ by local injectivity. This step is where the order is used globally: an interval of $C$ is the same set in both spacetimes.
+
+\emph{Onto.} $\Phi(M_1)$ is open. As $\Phi^*h_2\ge C^{-1}h_1$ and $\Phi$ is an embedding on uniform balls, it contains an $h_2$-ball of uniform radius around each of its points. So it is closed, and $M_2$ is connected. \hfill$\blacksquare$
+
+\section{Proof of Theorem~\ref{when}(1): Minkowski space}
+\emph{Matching.} Let $x\in M_1$ and take $a,b\in C$ near $\psi_x(\mp re_0)$, $r$ small and fixed. The interval $[a,b]$ has at most $\frac32\rho V_1$ elements if $\ve$ is small. If $V_2(f_2a,f_2b)>2V_1$, then $J_2(f_2a,f_2b)$ contains a diamond of volume $2V_1\le v_0$, which by \eqref{faith} has more elements than that. So $V_2\le2V_1$. In Minkowski space every diamond of volume $\le v_0$ is good \emph{in its own rest frame}, and
+\eqref{faith} holds in it. So the proof of Proposition~\ref{loc} applies, and gives $\Phi_x:B_x\to\R^d$ with $\|\Phi_x^*\eta-g_1\|_{C^{m+1}(B_x)}\le C\nu$ and $\Phi_x^{-1}(f_2c)$ within $C\ve$ of $f_1c$. There is now no bound on the boost of $d\Phi_x(T_1)$.
+
+\emph{Gluing.} Let $x,x'$ be close as before. The overlap contains $d+1$ elements whose $f_1$-images form a simplex that is nondegenerate at scale $r$. $\Phi_x$ and $\Phi_{x'}$ carry it, up to $C\ve$ in their own frames, to the \emph{same} points $f_2c$. So the two rest frames in $\R^d$ differ by a bounded Lorentz transformation, and the maps are $C\nu$-close in $C^{m+1}$ relative to either frame. Define $\Phi=\sum_\alpha\chi_\alpha\Phi_{x_\alpha}$ in the affine space $\R^d$, with a
+partition of unity $\chi_\alpha$ on $M_1$. Then
+\begin{equation}\label{flatmap}
+\|\Phi^*\eta-g_1\|_{C^m}\le C\nu\ \text{ on }M_1 .
+\end{equation}
+Let $A_x=d(\Phi\circ\psi_x)(0)$. It is within $C\nu$ of a Lorentz transformation in the sense that $A_x=\bar A_x(1+O(\nu))$, $\bar A_x\in O(1,d-1)$, and
+\begin{equation}\label{Ax}
+\Phi\circ\psi_x(z)=\Phi(x)+A_x\bigl(z+O(|z|^2)\bigr)\ (|z|<c),\qquad A_{x'}=A_x\,O(1)\ \text{ if }d_{h_1}(x,x')\le1 .
+\end{equation}
+So $\Phi$ is a diffeomorphism from a uniform ball around $x$ onto a set containing $\Phi(x)+A_x\{|z|<c\}$. Here $O(1)$ is a bounded matrix with bounded inverse. Write $\beta(x)=|A_xe_0|$, the boost seen in a fixed frame of $\R^d$. By \eqref{Ax}, $\beta(x')\ge e^{-C(1+d_{h_1}(x,x'))}\beta(x)$.
+
+\emph{Injective and onto.} This is not automatic: the inclusion of the half space $\{x^0<x^1\}$ in $\R^d$ satisfies \eqref{flatmap} exactly, and the half space lies in $\B$ with a suitable $T$, whose boost tends to infinity at the null boundary. We show that this is the only way to fail.
+
+Lifts of curves through the local diffeomorphism $\Phi$ are unique. For $x\in M_1$, $y=\Phi(x)$, let $\Omega_x\subset I^+(y)$ be the set of $w$ such that the segment $[y,w]$ lifts to $M_1$ starting at $x$. It is open in $I^+(y)$ and star-shaped about $y$, and the ends of the lifts define a smooth $G_x:\Omega_x\to M_1$ with $\Phi\circ G_x=\mathrm{id}$.
+Call $w\in I^+(y)\setminus\Omega_x$ an \emph{exit} of $x$ if $[y,w)\setminus\{y\}\subset\Omega_x$. We use timelike segments only, because they are transversal to every null hyperplane.
+
+\begin{lemma}\label{exit}
+Let $w$ be an exit of $x$. There is a future null vector $n$ such that every point of $N\cap I^+(y)$, $N:=w+n^\perp$, is an exit of $x$, and $\beta(G_x(w_j))\to\infty$ whenever $w_j\in\Omega_x$ converge to a point of $N\cap I^+(y)$ along the segment from $y$ to it.
+\end{lemma}
+\begin{proof}
+Write $\Omega,G$ for $\Omega_x,G_x$.
+
+\emph{Boosts blow up.} Let $w_j\to w$ on $[y,w)$. Then $\beta(G(w_j))\to\infty$. Otherwise, for a subsequence, the images of uniform balls around $G(w_j)$ contain a fixed ball around $w$. The local inverse of $\Phi$ on it agrees with $G$ at $w_j$, hence along $[y,w)$ near $w$, so the lift extends to $w$. After passing to a subsequence, $A_{G(w_j)}$ is, up to a factor $1+O(\nu)$ on the right, a rotation followed by a boost with factor $\beta_j\to\infty$ towards a null direction $n_j$, and $n_j\to n$.
+
+\emph{Short-cuts.} Let $\xi\in n^\perp$, $\xi=\lambda n+\zeta$ with $\zeta$ orthogonal to $e_0$ and to $n$, $|\zeta|\le c$, $\lambda$ arbitrary, and let $\xi_j=\lambda n_j+\zeta_j\in n_j^\perp$ converge to $\xi$. A boost leaves $\zeta_j$ unchanged and its inverse maps $n_j$ to $O(1/\beta_j)$. So for large $j$, $\xi_j\in A_{G(w_j)}\{|z|<2c\}$, and the segment $[w_j,w_j+\xi_j]$ lifts, starting at $G(w_j)$, to a curve $P_j$ of bounded
+$h_1$-length. Along it $\beta\ge c'\beta_j\to\infty$, and the direction of the boost is $n_j+O(1/\beta_j)$, by the second part of \eqref{Ax}.
+
+$(*)$ \emph{If $[w_j,w_j+\xi_j]\subset\Omega$ for large $j$, then $\lim(w_j+\xi_j)\notin\Omega$.} For then $P_j$ ends at $G(w_j+\xi_j)$. If the limit $p$ were in $\Omega$, $\beta$ would converge there to the finite value $\beta(G(p))$.
+
+\emph{Short-cuts stay in $\Omega$.} Assume $w+t\xi\in I^+(y)$ for $0\le t\le1$. This is then true of $w_j+t\xi_j$ for large $j$. Suppose that $[w_j,w_j+\xi_j]$ leaves $\Omega$, first at $e$. As $\Omega$ is star-shaped, the triangle with vertices $y,w_j,e$, without the side $[y,e]$, lies in $\Omega$. It is nondegenerate, since $\xi_j$ is not timelike.
+
+If $[y,e)\subset\Omega$: let $G'$ be the local inverse of $\Phi$ near $e$ through the point of $P_j$ over $e$. It agrees with $G$ at points $p'\in[w_j,e)$ near $e$, hence on $[y,p']$ within a small ball around $e$, and by continuity of $G$ on $\Omega$ also on $[y,e)$ within this ball. So the lift of $[y,e)$ extends to $e$ and $e\in\Omega$, a contradiction.
+
+If not, $[y,e)$ contains an exit $e'$. Apply the first two steps to $e'$, with null vectors $n'_i\to n'$ and points $e'_i\to e'$ on $[y,e')$. Let $\pi$ be the vector plane of the triangle. It contains the timelike vector $e'-y$, which is not in $n'^\perp$. So $\pi\cap n_i'^\perp$ are lines converging to the line $\pi\cap n'^\perp$, and this is not the direction of $[y,e]$. So a vector $\xi'\in\pi\cap n'^\perp$, small and with the right sign, points from $e'$ into the open triangle. Choose
+$\xi'_i\in\pi\cap n_i'^\perp$ converging to $\xi'$. The segments $[e'_i,e'_i+\xi'_i]$ lie in the triangle, except for their starting points on $[y,e')$, so they lie in $\Omega$, while $e'_i+\xi'_i\to e'+\xi'\in\Omega$. This contradicts $(*)$.
+
+\emph{Conclusion.} So $[w_j,w_j+\xi_j]\subset\Omega$ for large $j$, and by $(*)$, applied to $t\xi$, no $w+t\xi$ is in $\Omega$. The cones with vertex $y$ over the pieces $\{w_j+\xi_j\}$ of hyperplanes lie in $\Omega$. The hyperplanes are transversal to the timelike segments from $y$, so for each such $\xi$ with $|\zeta|<c$ every point of the open segment from $y$ to $w+\xi$ lies in these cones for large $j$. So $w+\xi$ is an exit. The segment from $y$ to it meets the $j$th piece in a point tending to $w+\xi$, where $\beta\ge c'\beta_j$ and the
+boost direction tends to $n$. So the null vector for $w+\xi$ is again $n$. As $c$ is uniform and $N\cap I^+(y)$ is convex, iteration gives all of $N\cap I^+(y)$.
+\end{proof}
+\begin{lemma}\label{plane}
+If $x$ has an exit, there is a null hyperplane $N_x$ with $\Omega_x$ is the part of $I^+(y)$ to the past of $N_x$, and all points of $N_x\cap I^+(y)$ are exits. $N_x$ is the same hyperplane for all $x\in M_1$.
+\end{lemma}
+\begin{proof}
+Let $w$ be an exit, $N=\{-\eta(n,\cdot-y)=a\}$, $a>0$. $\Omega_x$ is connected and misses $N$, so it lies in $\{-\eta(n,\cdot-y)<a\}$, and so do, weakly, all exits. Let $w'$ be another exit with hyperplane $N'$ and null vector $n'$. All of $N'\cap I^+(y)$ consists of exits. If $n'$ is not proportional to $n$, $-\eta(n,\cdot)$ is unbounded on $N'\cap I^+(y)$, a contradiction. So $N'$ is parallel to $N$, and exchanging the roles $N'=N$. A point of $I^+(y)$ to the past of $N$ that were not in $\Omega_x$ would have an exit on its segment from $y$, but
+this segment does not meet $N$. This proves the first claim.
+
+Let $x'$ be close to $x$ with $y'=\Phi(x')\in I^+(y)$. $\Omega_x$ and $\Omega_{x'}$ are convex, and $G_x=G_{x'}$ near $y'$ in $I^+(y')$, hence on $\Omega_x\cap\Omega_{x'}$. Let $p\in N_x\cap I^+(y')$. If $p\in\Omega_{x'}$, then $\beta(G_{x'})$ is bounded near $p$, while $\beta(G_x)\to\infty$ along $[y,p)$, a contradiction. So $x'$ has an exit, and no point of $N_x\cap I^+(y')$ is to the past of $N_{x'}$. If the null vectors $n,n'$ were not proportional, $N_x\cap I^+(y')$ would contain points close to $y'+\mu n'$, $\mu>0$, which are to the past
+of $N_{x'}$. So the hyperplanes are parallel, and $N_x$ is not to the past of $N_{x'}$. By the same argument with the roles exchanged, using $N_{x'}\cap I^+(y')\subset I^+(y)$, $N_{x'}$ is not to the past of $N_x$. (It also shows that $x$ has an exit if $x'$ has one.) So $N_x=N_{x'}$. Two nearby points have a common $x'$ of this kind, so $N_x$ is locally constant, and $M_1$ is connected.
+\end{proof}
+\emph{End of the proof.} Suppose some $x$ has an exit. By Lemma~\ref{plane} $\Phi(M_1)$ lies to the past of one null hyperplane $N$. Every $f_2c$ is in $\Phi(M_1)$, since it is within $C\ve$ of $\Phi(f_1c)$ in the frame at $f_1c$. So there are no elements to the future of $N$. But there are diamonds of volume $v_0$ there, and by \eqref{faith} they contain elements, a contradiction. So there are no exits: \emph{from every $x\in M_1$ all future timelike segments lift}, and by time reversal all past ones.
+
+So $\Phi$ is onto, as any two points of $\R^d$ are joined by a future and a past timelike segment. It is a covering map: let $q\in\R^d$. Each $x\in\Phi^{-1}(q)$ gives a section $G_x$ over $I^+(q)$. Each $x'$ with $\Phi(x')\in I^+(q)$ lies in the image of exactly one of them, found by lifting the segment from $\Phi(x')$ back to $q$. The images are open and disjoint, so $I^+(q)$ is evenly covered, and these sets cover $\R^d$. As $\R^d$ is simply connected and $M_1$ connected, $\Phi$ is a diffeomorphism. \hfill$\blacksquare$
+
+\section{Proof of Theorem~\ref{when}(2): no long achronal curves}
+We show that $M_2$ is matched to $M_1$, and apply Theorem~\ref{glob} with the roles exchanged. (Its conclusion is symmetric, as $\Phi$ is onto and bounded with its inverse.) Let $c\in C$, $x=f_1c$, and take $a,b\in C$ with $f_1a,f_1b$ near $\psi_x(\mp re_0)$, where $r$ is fixed below. The intervals $[a,c],[c,b]$ have between $c_2\rho r^d$ and $C\rho r^d$ elements, and so does $[a,b]$.
+
+\emph{Bounded height.} If some causal curve from $f_2c$ to $f_2b$ had $h_2$-length at least $H_0$, then $J_2(f_2c,f_2b)$ would contain a good pair with $\tau\ge\tau_0$, and by \eqref{faith} at least $\frac12\rho\cdot\frac12c_d\tau_0^d$ elements. For $r$ small, depending on $\tau_0$, this is too many. So all these curves are shorter than $H_0$.
+
+\emph{Vertical gap.} For $p\le q$ in $M_2$ let $\mathrm{gap}(p,q)$ be the largest $u\le r_0$ with $\psi_p(ue_0)\in J^-(q)$. \emph{Claim: there is $u_0>0$ depending only on $d,(B_j),H_0,r$ such that $\mathrm{gap}(f_2c,f_2b)\ge u_0$ for $\ve\le\ve_*$.} If not, there are such examples $(M^k,p_k,q_k)$ in $\B$ with gaps tending to $0$, $\ve_k\to0$. All causal curves from $p_k$ to $q_k$ stay in the $h$-ball of radius $H_0$ about $p_k$. After passing to a subsequence, $(M^k,p_k)$ converges smoothly on
+compact sets to a pointed spacetime with the same bounds, and $q_k\to q$. Causal curves of $h$-length at most $H_0$, parametrized by arc length, subconverge to causal curves. So the sets $J(p_k,q_k)$ accumulate on a compact set $S$ of points on causal curves from $p$ to $q$. If $p\ll q$, a timelike curve from $p$ to $q$ and small perturbations of it give a lower bound on the gaps. So $p\not\ll q$, and then every causal curve from $p$ to $q$ is a null geodesic. So $S$ is contained in the image of
+the null cone at $p$ under the exponential map, and has measure zero. Hence for each $\sigma>0$ the $\sigma$-neighbourhood $S_\sigma$ of $S$ satisfies $\mathrm{vol}(S_\sigma)\le\omega(\sigma)$, $\omega(\sigma)\to0$. Cover $S$ by $n(\sigma)$ good diamonds of size $\sigma$, contained in $S_{C\sigma}$ and with multiplicity at most $C$. For large $k$ they correspond to good diamonds in $M^k$ that cover $J(p_k,q_k)$, and by \eqref{faith} the number of elements in $J(p_k,q_k)$ is at most
+$2\rho_k\cdot C\omega(C\sigma)$ once $\ve_k$ is small compared with $\sigma^{d/2}$. For $\sigma$ small this is less than $c_2\rho_kr^d$, a contradiction.
+
+\emph{Matching.} The same holds for $J(f_2a,f_2c)$ with time reversed. So the $T_2$-vertical segment of length $u_0$ on each side of $f_2c$ lies in $J_2(f_2a,f_2b)$. Choose $a',b'\in C$ with images within $Cs$ of $\psi_{f_2c}(\mp\frac{u_0}2e_0)$ and inside this diamond. Then $a\prec a'\prec b'\prec b$, so $f_1a',f_1b'\in J_1(f_1a,f_1b)$ is a good pair in $M_1$. Every point of $M_2$ is within $Cs$ of some $f_2c$, so $M_2$ is matched to $M_1$ at scale $u_0/2$. \hfill$\blacksquare$
+
+\section{Proof of Theorem~\ref{when}(3): frames fixed by curvature}
+$C$ now denotes constants depending on $d,(B_j)$ and $\theta$. Say that $x\in M_1$ is \emph{matched at scale $\ell$} if Definition~\ref{def:M} holds at $x$ with $\ell$ in place of $r$.
+
+\begin{lemma}[Curvature fixes the frame]\label{frame}
+There are $\Gamma_0$ (depending on $d,(B_j),\theta$) and $\alpha_0(d)>0$ such that if $x$ is matched at scale $\ell\ge\ve^{\alpha_0}$, $\ell\le r_0/4$, and $\ve\le\ve_*$, then with $\Phi$ from Proposition~\ref{loc} the vector $d\Phi^{-1}(T_2)$ at $x$ has boost at most $\Gamma_0$ relative to $T_1$.
+\end{lemma}
+\begin{proof}
+Let $e_0=d\Phi^{-1}(T_2)$, normalized, with boost $\gamma$. A priori $\gamma\le Cr_0/\ell$, since $(f_2a,f_2b)$ is good with $\tau\ge c\ell$. By Proposition~\ref{loc}, the Ricci tensors of $\Phi^*g_2$ and $g_1$ differ in the $T_1$ frame by at most $\ell^{-2}(C\ve^2\ell^{-d})^{1/2-\delta}$, and so in a frame containing $e_0$ by at most $C\gamma^2$ times that. This is at most $1$ if $\alpha_0$ is small. The Ricci tensor of $g_2$ is bounded in $T_2$-frames, so that of $g_1$ is at most $C$ in the $e_0$-frame.
+Write $e_0=\gamma(T_1+vu)$, $u\perp T_1$ a unit vector, and $e_1=\gamma(vT_1+u)$. Then $k=e_0+e_1$ is null with $-g(k,T_1)=\gamma(1+v)\ge\gamma$. So $\theta\gamma^2\le\mathrm{Ric}(k,k)\le C$.
+\end{proof}
+
+\begin{lemma}[No escape]\label{noescape}
+There is $\ell_0>0$ depending on $d,(B_j),\theta$ such that if $x$ is matched at scale $\ell\in[\ve^{\alpha_0},\ell_0]$ and $d_{h_1}(x,x')\le\ell/10$, then $x'$ is matched at scale $\min(10\ell,\ell_0)$.
+\end{lemma}
+\begin{proof}
+Let $\ell'=\min(10\ell,\ell_0)$ and take $b'',a''\in C$ with $f_1$-images near $\psi_{x'}(\pm\ell'e_0)$. Inside the matched diamond at $x$ take $z,b\in C$ near $\psi_{x'}(-\frac\ell{20}e_0)$, $\psi_{x'}(\frac\ell{20}e_0)$. So $z\prec b\prec b''$, and $[z,b'']$ has at most $C\rho\ell^d$ elements. We claim that $f_2b''$ is within $h_2$-distance $r_0/8$ of $f_2b$. If not, follow a causal curve from $f_2b$ to $f_2b''$ up to a point $w$ at distance $r_0/8$ from $f_2b$. By Proposition~\ref{loc} and Lemma~\ref{frame} the vector from
+$f_2z$ to $f_2b$ has proper time $\ge c\ell$ and boost at most $C\Gamma_0$ relative to $T_2$. So $J^+(f_2z)$ contains the point obtained from $f_2b$ by moving a distance $c\ell/\Gamma_0$ to the past along $T_2$. Shift the curve from $f_2b$ to $w$ by an amount that decreases linearly from $c\ell/\Gamma_0$ to $0$. As in the proof of Lemma~16, its length becomes at least $c(\ell r_0/\Gamma_0)^{1/2}$, if $r_0$ is small. So $\tau_2(f_2z,w)\ge c(\ell r_0/\Gamma_0)^{1/2}$. The pair is good, so by \eqref{faith} $J_2(f_2z,w)$ contains
+at least $c\rho(\ell r_0/\Gamma_0)^{d/2}$ elements, all of them in $[z,b'']$. This is more than $C\rho\ell^d$ if $\ell\le\ell_0$ is small compared with $r_0/\Gamma_0$, a contradiction. By time reversal $f_2a''$ is within $r_0/8$ of $f_2z$, and $f_2z$ is within $C\Gamma_0\ell\le r_0/8$ of $f_2b$. So $(f_2a'',f_2b'')$ is good.
+\end{proof}
+\emph{End of the proof.} Let $a\prec b$ be the given pair, of volume at least $\ve^\alpha$. Both rest frames have boost at most $C\ve^{-\alpha/d}$. So the diamond $J_1(f_1a,f_1b)$ contains an $h_1$-ball of radius $c\,\ve^{C\alpha}$ around some $x_0$. The images in $M_2$ lie in $J_2(f_2a,f_2b)\subset\psi(|z|<4r_0)$. For a pair near $\psi_{x_0}(\mp\ell e_0)$ with $\ell=c\,\ve^{C'\alpha}$, $C'$ large, Proposition~\ref{loc} and the bounds on the boosts show that the images are at distance at most $C\ve^{-C\alpha}\ell<r_0$, so the pair is good. So $x_0$ is matched at scale $\ell\ge\ve^{\alpha_0}$, if $\alpha$ is small. By Lemma~\ref{noescape} with $x'=x_0$, repeatedly, $x_0$ is matched at scale $\ell_0$. By the same lemma, all points within $\ell_0/10$ of a point
+matched at scale $\ell_0$ are matched at scale $\ell_0$. As $M_1$ is connected, all of it is. Apply Theorem~\ref{glob}. \hfill$\blacksquare$
+
+The seed pair in (3) can be found from a weak bound on the size of one diamond:
+\begin{proposition}\label{barrier}
+Let $x\in M_1$ and $a,b\in C$ near $\psi_x(\mp re_0)$, $r\le r_0/4$. If $J_2(f_2a,f_2b)$ is covered by $n$ sets $\psi_y(|z|<r_0)$, there is a pair $a'\prec b'$ in $[a,b]$ that is good in both spacetimes, with $V_1(f_1a',f_1b')\ge c(r^d/n)^d$, provided this is at least $C\Lambda/\rho$.
+\end{proposition}
+\begin{proof}
+$[a,b]$ has at least $c\rho r^d$ elements, so one of the sets, $K$, has at least $c\rho r^d/n$ elements in $J_2\cap K$. $J_2$ is causally convex, so it meets each $T_2$-line in $K$ in a connected piece. If all pieces were shorter than $u$, then points of $J_2\cap K$ on lines at distance $\le u$ would differ in height by at most $Cu$, since otherwise the diamond between them would contain a longer piece. So $J_2\cap K$ would be covered by $Cu^{1-d}$ diamonds of size $u$, of total volume at most $Cu$, and would have at most $C\rho u$ elements. So some piece has length at least $u=cr^d/n$. Choose $a',b'$ near its ends, inside $J_2$.
+Then $(f_2a',f_2b')$ is good, and so is $(f_1a',f_1b')$, as $a\preceq a'\prec b'\preceq b$. Equal counts give equal volumes up to a factor $2$.
+\end{proof}
+So the seed exists as soon as \emph{one} diamond of $M_1$ of fixed size corresponds to a region of $M_2$ that meets at most $\ve^{-\alpha'}$ unit cells, $\alpha'(d)>0$ small.
+
+\section{Proof of Theorem~\ref{sharp}}
+\emph{(a)} Take a maximal $r_0$-separated set $x_i$ in $M$ for $h$ and a Poisson process of density $\rho$. Let $E_i$ be the event that \eqref{faith} fails for some $p\le q$ in $\psi_{x_i}(|z|<6r_0)$ with $\Lambda=A\log\rho$, or that two points there are closer than $\rho^{-3}$. By the proof of Theorem~4, uniform over $\B$, $P(E_i)\le\rho^{-1}$ for suitable $A$. $E_i$ depends only on the points in $\psi_{x_i}(|z|<1)$, so it is independent of all $E_j$ outside a set of at most $D(d,B)$ indices. If $e\rho^{-1}(D+1)\le1$,
+the Lov\'asz local lemma says that any finite number of the $E_i$ can be avoided together. Take configurations avoiding $E_1,\dots,E_n$ and a locally convergent subsequence as $n\to\infty$. In the limit points do not merge, and \eqref{faith} persists: with $p^-\ll p$, $q\ll q^+$ close by, $\limsup N_n(J(p,q))\le N(J(p,q))\le\liminf N_n(J(p^-,q^+))$, and $V(p^-,q^+)\to V(p,q)$. Give the limit set the order of $M$.
+
+\emph{(b)} Let $q(x)=\sum_{i<d}x_i^2-\sqrt2\,x_0^2$ and, for $x\in\Z[\sqrt2]^d$, let $x^*$ be the conjugate, $\sqrt2\mapsto-\sqrt2$. The conjugate form $\bar q(x)=\sum x_i^2+\sqrt2\,x_0^2$ is positive definite. Put
+\[P=\{x\in\Z[\sqrt2]^d:\ \bar q(x^*)\le1\}\subset\R^d .\]
+$P$ is a cut-and-project set with a density $\rho_0>0$, and it is preserved by $\Gamma=SO(q,\Z[\sqrt2])$, because $\Gamma^*$ preserves $\bar q$. Since $\bar q$ is definite, $q$ does not represent zero over $\mathbb Q(\sqrt2)$, and $\Gamma$ is a cocompact lattice in $SO(q)\cong SO(1,d-1)$ (Borel--Harish-Chandra, Godement). So every diamond for $q$ is mapped by some $\gamma\in\Gamma$ to one of bounded boost, and $\gamma$ preserves $P$ and volumes. It is enough to count $P$ in diamonds
+$J$ of size $R\ge1$ with bounded boost, at an arbitrary position.
+
+\emph{Claim: $|\#(P\cap J)-\rho_0V(J)|\le C_\eta R^{d-1/2+\eta}$ for every $\eta>0$.} The pairs $(x,x^*)$ form a lattice $\mathcal L\subset\R^{2d}$. Every vector $(k,k^*)\ne0$ of the dual lattice has a component with $|k_jk_j^*|\ge c$, as norms of nonzero elements of a fractional ideal are bounded below, so $|k||k^*|\ge c$. Bound the indicator functions of $J$ and of the window from both sides by smooth functions that differ from them only within $\sigma R$, resp.\ $\sigma$, of the boundary. This changes the main term by $C\sigma R^d$. By Poisson summation the
+rest is at most $C_AR^d\sum(1+\sigma R|k|)^{-A}(1+\sigma|k^*|)^{-A}$ over nonzero dual vectors. With $\sigma=R^{-1/2+\eta}$ no nonzero vector satisfies both $\sigma R|k|\le R^{\eta/2}$ and $\sigma|k^*|\le R^{\eta/2}$, because then $|k||k^*|\le R^{\eta-1}\sigma^{-2}=R^{-\eta}<c$ for large $R$. So the sum is smaller than any power of $R$. This proves the claim.
+
+So for diamonds of volume at most $R_1^d$, \eqref{faith} holds with $\Lambda=CR_1^{d-1+2\eta}$, since $R^{2(d-1/2+\eta)}\le CR_1^{d-1+2\eta}R^d$ for $1\le R\le R_1$, and smaller diamonds contain a bounded number of points. Rescale to density $\rho$ with $R_1^d\sim\rho v_0$: $\Lambda/\rho\sim\rho^{-1/d+2\eta/d}$. A linear map takes $q$ to a multiple of $\eta$.
+
+\emph{(c)} Lemma~20 with $k=1$ gives $5\Lambda$, as in the section on lower bounds of the paper. The frames are identical, so the pair is matched with $\Phi_0=\mathrm{id}$. The scalar curvature of $g_\epsilon$ is of size $\epsilon$ on a fixed share of every unit ball, that of $\eta$ is zero, and scalar curvature is controlled by the $C^2$ norm in the charts of $\eta$. The maximal curves on the line $x^1=0$ have length $(1+\epsilon)^{1/d}$ times the flat one. \hfill$\blacksquare$
+
+For $d=2$ the set in (b) is of the kind used in the counterexample report, where the error is even $O(\sqrt V)$. Numerically (\texttt{check\_quasicrystal.py}, $d=3$) the smallest admissible $\Lambda$ of $P$ stays bounded as the boost grows, while that of the cubic lattice grows without bound. See \texttt{results.txt}. The parallel note \texttt{lattice} shows that for $d=3,4$ suitable lattices have error $O(1+\sqrt V)$ in all diamonds, which is much better, and that no lattice has this for $d\ge5$. The set $P$ exists in every dimension, with a weaker error and for bounded volumes only.
+
+\section{Remarks}
+\paragraph{Sprinklings.} The theorems are local in $M_1$. If \eqref{faith} holds with a constant $\Lambda(x)$ depending on the position, the construction gives $\Phi$ on the set where $\ve(x)=(\Lambda(x)/\rho)^{1/2}\le\ve_*$, with error $C\ve(x)^{1-\delta}$ at $x$, provided the frames are matched there. For a sprinkling a given unit ball fails with probability at most $e^{-c\ve_*^2\rho}$. So a sprinkling determines the geometry everywhere except in a set of exponentially small density. Around a given point the first failure is expected at distance
+$e^{c\rho}$ if volumes of $h$-balls grow polynomially, and at distance $c\rho$ if they grow exponentially. Failures cannot be avoided (Proposition~E5 of \texttt{extensions}).
+
+\paragraph{Relation to drift.} Theorem~23 of the paper gives two non-isometric spacetimes that share causal sets at every density. This agrees with Theorem~\ref{glob}: there $\Phi$ is a translation $T_\rho$ that moves off to infinity as $\rho\to\infty$, and $\|T_\rho^*g_b-g_0\|\to0$. So the correct limit statement without a no-drift condition is that the two spacetimes are \emph{almost isometric}, by maps with uniformly small error. If $M_1$ has a cocompact group of isometries preserving $T_1$, drift can be undone by such isometries, and with matched frames $M_1$ and
+$M_2$ are then isometric if they share locally faithful causal sets with $\ve_n\to0$.
+
+\paragraph{What is not proved.} Matching is an assumption in general. The method fails only if, around some point, all diamonds that are good in $M_1$ and have volume $\gg\Lambda/\rho$ are extremely elongated in $M_2$. By Proposition~\ref{barrier} each such diamond of unit size then meets at least $\ve^{-\alpha'}$ unit cells of $M_2$. In flat space two frames whose relative boost exceeds about $(\rho/\Lambda)^{2/d}$ have no common good diamond that contains many elements, so counts alone carry no
+information from one frame to the other. We found no counterexample of this kind. In $d=2$, for conformal factors, we checked by hand only that the simplest candidates fail: rapid oscillations in one frame are excluded by the long diamonds good in the other. \emph{Conjecture: matching, after a change of the fields $T_i$, is automatic in $\B$.}
+
+\paragraph{What to check first.} Lemmas~\ref{exit} and~\ref{plane} (null boundaries) and the vertical-gap claim in case (2) are new arguments. The rest is gluing on top of Theorem~9, whose proof has had no human review. So all results here depend on Theorem~9.
+\end{document}

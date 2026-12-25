@@ -22,7 +22,7 @@ Let one finite causal set $C$ embed into two compact, causally convex spacetime 
 elements in every causal interval equal to $\rho\times$volume up to Poisson-size errors. We prove, with constants uniform over regions of bounded geometry:
 (i) the dimensions agree once one region is long compared with the discreteness length; (ii) the Lorentzian distances agree on $C$ up to $O(s^{1/2})$ with explicit constants, where $s\sim(\Lambda/\rho)^{1/d}$ is the discreteness length up to
 a logarithm, and up to $O(s^\beta)$ for all pairs, nearly null or not, with $\beta=\min(1,2d/(d+4))$; (iii) away from the boundary there is a diffeomorphism $\Phi$ onto its image, matching the two embeddings
-up to $O((\Lambda/\rho)^{1/2})$, with $\|\Phi^*g_2-g_1\|_{C^m}=O((\Lambda/\rho)^{1/2-\delta})$ for every $m$ and $\delta>0$, in every dimension. The exponent $\frac12$ is optimal, and the rate holds up to the boundary if that is regular. For complete non-compact spacetimes we prove uniqueness in the limit if the embeddings do not drift apart, and show that it fails otherwise. Poisson sprinklings satisfy the
+up to $O((\Lambda/\rho)^{1/2})$, with $\|\Phi^*g_2-g_1\|_{C^m}=O((\Lambda/\rho)^{1/2-\delta})$ for every $m$ and $\delta>0$, in every dimension. The exponent $\frac12$ is optimal, and the rate holds up to the boundary if that is regular. For complete non-compact spacetimes we prove uniqueness in the limit if the embeddings do not drift apart, and show that it fails otherwise. At fixed density we construct one global map with the same error at every point, if the local rest frames are comparable. Further results treat rough spacetimes, errors in the order, and the number of points needed to tell two spacetimes apart. Poisson sprinklings satisfy the
 hypothesis with probability tending to one. Only order and interval counts are used. The constants must depend on geometry and size, because known
 counterexamples show that the statement fails without such control.
 \end{abstract}
@@ -638,6 +638,26 @@ The proofs are in \texttt{notes/statistics.tex}. So $\varepsilon^{-2-\delta}$ po
 
 For Theorem~\ref{thm:delta} take the waves above with $a=c(\Lambda/\rho)^{1/2}k^{d/2}$. By Lemma~\ref{lem:wave} and (\ref{eq:transfer}) the two metrics share causal sets that are faithful up to a factor in $\Lambda$. Also $D\ge ca$ with $c$ independent of $k$: on a crest of the wave proper time sees the maximum of the conformal factor, and volume sees its mean. Now let $k\to\infty$, with $\rho$ large depending on $k$. If only $J$ derivatives are bounded, $a\sim k^{-J}$ gives the lower bound $c(\Lambda/\rho)^{J/(2J+d)}$, which for $J=2$ is Proposition~\ref{prop:lower}(b). If $B_j=(cj)^j$, one may take $k\sim\log(\rho/\Lambda)$, and at least a factor $(\log(\rho/\Lambda))^{d/2}$ is lost.
 
+\section{Infinite spacetimes at fixed density}\label{sec:infinite}
+Exact uniqueness fails at fixed density (Section~\ref{sec:lower}). Closeness at every point, uniformly over an infinite spacetime, can still hold. Let $\mathcal B$ be the class of connected spacetimes $(M,g,T)$ of one dimension $d$, with a unit timelike field $T$, such that every point is the centre of a chart of unit size in which $g$ and $T$ have uniformly bounded derivatives, $g$ is close to $\eta$, $T=\partial_0$ at the centre, and small diamonds stay in the chart. Let $h=g+2T^\flat\otimes T^\flat$. An embedding is \emph{locally faithful} if it preserves the order and (\ref{eq:faith}) holds for all diamonds inside charts of a small fixed size. Two embeddings $f_1,f_2$ of $C$ are \emph{matched} (at a fixed scale $r$) if around each point of $M_1$ there are $a\prec b$ in $C$ such that $f_1a,f_1b$ span a diamond of size $r$ at rest for $T_1$, and $f_2a,f_2b$ also lie in one small chart. So the two local rest frames do not differ by an extreme boost.
+
+\begin{theorem}[Global approximate isometry]\label{thm:global}
+Let $M_1,M_2\in\mathcal B$ carry matched locally $(\rho,\Lambda)$-faithful embeddings of one infinite causal set $C$, $m\in\mathbb N$, $\delta>0$. If $\Lambda/\rho$ is small there is a diffeomorphism $\Phi$ of $M_1$ onto $M_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m}\le C_*(\Lambda/\rho)^{1/2-\delta}\ \text{ on all of }M_1,\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*(\Lambda/\rho)^{1/2}\quad(c\in C).\]
+$C_*$ depends only on $\mathcal B,r,m,\delta$, and not on the duration or size of the spacetimes.
+\end{theorem}
+\begin{theorem}[When frames are matched]\label{thm:matched}
+The conclusion of Theorem~\ref{thm:global} holds without assuming matching if $\Lambda/\rho$ is small and one of the following is true.
+\begin{enumerate}
+\item[(a)] $M_2$ is Minkowski space and (\ref{eq:faith}) holds there for all diamonds up to a fixed volume, at every boost. (The second bound is then measured in $M_1$.)
+\item[(b)] $M_2$ has no long achronal causal curves. An example is $\R\times\Sigma$ with $\Sigma$ compact of bounded diameter and lapse bounded above and below, of infinite duration.
+\item[(c)] $M_1$ satisfies $\mathrm{Ric}(k,k)\ge\theta g(k,T)^2$ for null $k$, with $\theta>0$ fixed, and there is \emph{one} pair in $C$ that spans small diamonds in both spacetimes, of volume at least $(\Lambda/\rho)^{\alpha}$ for a certain $\alpha(d)>0$.
+\end{enumerate}
+\end{theorem}
+Precise statements and proofs are in \texttt{notes/fixed-density.tex} (Theorems F4 and F6). Theorem~\ref{thm:rate}, applied to one small diamond in its own rest frame, does not see where the diamond is or how it is boosted. Matching makes the frames comparable, so the local maps can be glued with uniform constants. The map is injective because an interval of $C$ is the same set in both spacetimes. In (a) one has to exclude that $M_1$ is only part of Minkowski space, bounded by a null hyperplane.
+
+The hypotheses can be met. For large $\rho$ every $M\in\mathcal B$ contains locally $(\rho,A\log\rho)$-faithful sets, by the Lov\'asz local lemma. For (a) there are cut-and-project sets in every dimension. The theorem contains the relative form of uniqueness: along curves of bounded boost, proper time changes by a factor $1+O((\Lambda/\rho)^{1/2-\delta})$, however long they are. It also explains Theorem~\ref{thm:drift}, where $\Phi$ is a translation that moves off to infinity. With local faithfulness, exact uniqueness fails in every dimension $d\ge2$. Sprinklings of Minkowski space do not satisfy (a), and we do not know whether matching is automatic in general.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -653,16 +673,18 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 
 \paragraph{Formal check.} The proofs of Theorem~\ref{thm:main}, with the constant $13$, and of Proposition~\ref{prop:dim} have been checked in Lean~4 with Mathlib (folder \texttt{lean/}). The check is conditional. It takes (G1), (G2), the reverse triangle inequality and the existence of maximizers as hypotheses. In particular Proposition~\ref{prop:G2}, which provides (G2), is not checked, nor are the other theorems.
 
+\paragraph{Simulations.} Sprinklings of nine curved and flat regions in $d=3,4$ (\texttt{numerics/simulations}) agree with Theorem~\ref{thm:main}: along the chains of its proof the error falls like $s^{0.50}$ to $s^{0.51}$ for $d=3$ and $s^{0.46}$ to $s^{0.47}$ for $d=4$, and no error exceeds a tenth of the bound. For an estimate from order and counts alone, the largest error over the sampled pairs falls with exponent $0.96$ to $1.08$ ($d=3$; Theorem~\ref{thm:sharp} gives $6/7$) and $0.93$ to $1.00$ ($d=4$; it gives $1$) in the discreteness length. Three limits: each run uses one spacetime, not two that share a causal set; the densities are too low to test the constant $13$; and the recovered metrics, off by $0.5$ to $18\%$, show no steady improvement, so Theorems~\ref{thm:metric} and~\ref{thm:rate} are not confirmed numerically.
+
 \paragraph{What remains open.}
 \begin{enumerate}
 \item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$. By Theorem~\ref{thm:delta} some loss is unavoidable, but for analytic bounds a power of the logarithm may be enough.
 \item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
-\item For complete spacetimes at fixed density only local or relative statements can hold, at least for $d\le4$ (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
+\item For complete spacetimes at fixed density we need the frames to be matched (Theorem~\ref{thm:global}), which is proved only in the cases of Theorem~\ref{thm:matched}. Exact uniqueness is false there (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:matched} and Sections~\ref{sec:errors}--\ref{sec:infinite} were added later.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.

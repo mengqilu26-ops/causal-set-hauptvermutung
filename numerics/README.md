@@ -11,3 +11,4 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 - `check_lattice.py` with `count.c`, and `check_process.py`: exact point counts for the lattices in d = 3, 4, and the number variance of the random lattice process.
 - `check_stability.py`: ingredients of the theorems on imperfect order.
 - `check_statistics.py` (argument `stress`, `noise`, `chi2` or `wave`): single steps of the statistical theorems (Theorems 28 and 29).
+- `check_quasicrystal.py` (arguments: duration, rapidity, samples): counts for the cut-and-project set in d = 3 at growing boosts.

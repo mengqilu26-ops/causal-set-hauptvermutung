@@ -19,10 +19,12 @@ Imperfect order: the metrics still agree if a small share of the relations is wr
 
 Statistics: if the random orders sprinkled from two regions are not almost perfectly distinguishable, the metrics agree up to rho^(-1/2+delta) (Theorem 28). The delta in Theorem 9 cannot be dropped (Theorem 29, if the class allows short waves). Proofs in `notes/statistics.tex`.
 
-Not proved: the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
+Infinite spacetimes at fixed density: one global map with the same error at every point, if the local rest frames are comparable (Theorem 30). They are comparable in three cases, for example for spatially compact spacetimes of infinite duration (Theorem 31). Proofs in `notes/fixed-density.tex`.
 
-`notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling).
+Not proved: that the frames are always comparable; the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
 
-`numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole.
+`notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling), `statistics.tex` (Theorems 28 and 29), `fixed-density.tex` (Theorems 30 and 31).
+
+`numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole. `numerics/simulations/` holds sprinklings in 3 and 4 dimensions: they agree with Theorems 3 and 7 over the range tested, and are too coarse to confirm the metric theorems (see `SUMMARY.md` there).
 
 `lean/` holds a Lean 4 check of Theorem 3 and Proposition 10, conditional on the geometric hypotheses (above all (G2), which Proposition 14 proves on paper only). It is not a check of the whole paper; see `lean/README.md`.
