@@ -20,6 +20,16 @@ Apart from data and choices of scale, what is still assumed is that **normal coo
 
 τ is defined as the supremum of the lengths of future causal curves in M, ≤ by the existence of such a curve, and the volume as the measure of J(p,q) in M.
 
+## Added after the recheck (`Recheck/`)
+
+| Lean | Statement |
+|---|---|
+| `controlled_of_compactRegion`, `theorem_1_8` (`Controlled.lean`) | Theorem 1.8 of the paper in its own form, for any H, r₀, K, D |
+| `dsRegion` (`DeSitter.lean`) | Causal diamonds of any height in de Sitter space, d ≥ 2, satisfy every hypothesis, so there is a curved example |
+
+`RECHECK.md` is the report of a second AI reviewer, who rebuilt everything from source and ran an independent proof checker.
+There the `Recheck` files were a separate package. Here they are a library in this one, and this exact layout has not been built.
+
 ## Exactly what the combined theorem assumes
 
 **The spacetime** (`Spacetime`, `Spacetime.lean`): a Hausdorff manifold M modelled on a d-dimensional space, a field g of bilinear forms, a differentiable
@@ -61,7 +71,6 @@ They were not formalised. Mathlib has the Levi-Civita connection, but a text sea
 
 - Not covered: Theorem 4 (sprinklings are faithful) except its last arithmetic step, the convergence of metrics, and all later theorems.
 - c_d is defined as the volume of the flat diamond of proper time 1. Its closed form is not derived.
-- The only example checked in Lean is flat space.
 - The hypotheses were written by an AI and no person has reviewed them. A human check should start with `Spacetime`, `NormalChart` and `CompactRegion`, plus `NormalCoords` and `CurvBound` in `CausalVolume/Metric.lean`.
 
 ## Rebuilding

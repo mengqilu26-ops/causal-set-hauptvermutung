@@ -69,7 +69,7 @@ There is also a version for proper times with explicit constants. Call $X$ \emph
 Every $X\in\G$ is controlled, with uniform constants. If two controlled regions of dimension $d$, with common $H,r_0,K$ and proper times at most $D$, share $C$ through $(\rho,\Lambda)$-faithful embeddings, then for \emph{all} $c,c'\in C$, near the boundary or nearly null as they may be,
 \[|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le13\sqrt{\tfrac H{r_0}\,D\,s},\qquad s=\Bigl(\frac{6\Lambda}{c_d\rho}\Bigr)^{1/d}.\]
 \end{theorem}
-Both statements have been checked in Lean, given that normal coordinates of uniform size exist and depend continuously on the point (Section~\ref{sec:verif}).
+Both statements have been checked in Lean, given that normal coordinates of uniform size exist and depend continuously on the point (Section~\ref{sec:verif}). The constant $13$ is not optimal, and the bound needs a high density: for flat regions with $r_0=H=D$ it is smaller than $H$ only if $\rho H^d/\Lambda$ exceeds about $3\cdot10^5$, $10^8$, $4\cdot10^{10}$ for $d=2,3,4$.
 
 \subsection{Results for infinite spacetimes}
 In an infinite spacetime a sprinkling contains arbitrarily bad fluctuations somewhere, so one can ask for \eqref{eq:faith} only in a restricted family of diamonds. The natural choice is \emph{local} faithfulness: all diamonds that fit in a chart of fixed small size, for spacetimes in a class $\B$ of uniformly bounded geometry with a reference field $T$ (Section~\ref{sec:infinite}). The order is still exact and global.

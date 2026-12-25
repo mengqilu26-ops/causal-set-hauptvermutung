@@ -1,5 +1,5 @@
 name = "causalregion"
-defaultTargets = ["CausalRegion"]
+defaultTargets = ["CausalRegion", "Recheck"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -18,3 +18,6 @@ name = "CausalSet"
 
 [[lean_lib]]
 name = "CausalRegion"
+
+[[lean_lib]]
+name = "Recheck"
