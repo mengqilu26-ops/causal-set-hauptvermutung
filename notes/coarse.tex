@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathcal G}\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\mathrm{vol}}\newcommand{\inter}{\operatorname{int}}
+\title{A coarse Hauptvermutung:\\ rough spacetimes that share a causal set}
+\author{Working note for the causal set project. Not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The current theorem (``the paper'', version 3) assumes that both spacetimes have bounded geometry. Here the spacetimes may be arbitrarily rough. They need not be smooth, have bounded curvature, or even be manifolds of a fixed dimension.
+All that is assumed is that each has a \emph{coarse-graining}: a map to a region of bounded geometry that changes the volumes of causal intervals by at most $w$. We prove that if two such spaces share a $(\rho,\Lambda)$-faithful causal set, their coarse-grainings have the same dimension and are
+isometric up to $O(e^{1-\delta})$ in every $C^m$ away from the boundary, where $e=(\Lambda/\rho)^{1/2}+w$ (Theorem B). The reason is a uniqueness theorem with no causal set in it: an ordered measure space has at most one coarse-graining, up to $O(w^{1-\delta})$ (Theorem A). The power of $e$ is optimal up to $\delta$.
+The theorem covers $C^0$-small perturbations of any curvature, metrics that are arbitrarily large on sets of small volume, order-one waves at the discreteness length, and hidden compact dimensions. The known compact counterexamples built from narrow tubes, short closed directions and hidden dimensions are therefore not counterexamples to the coarse statement.
+Proper time cannot be used to state it: we show that proper times are \emph{not} determined at the coarse level, while interval volumes are.
+\end{abstract}
+
+\section{Results}
+\begin{definition}
+An \emph{ordered measure space} $(Y,\le,\mu)$ is a set with a partial order and a finite measure such that all intervals $J_Y(y,y')=\{z:y\le z\le y'\}$ are measurable. Put $v_Y(y,y')=\mu(J_Y(y,y'))$, and $v_Y(y,y')=0$ if $y\not\le y'$.
+\end{definition}
+Two examples matter. A spacetime region with its causal order and volume is one, however rough the metric. A finite causal set $C$ with $\mu=\rho^{-1}\#$ is another; we write $C_\rho$.
+
+$\G$ is the paper's class of bounded geometry: compact causally convex regions $X\subset(M,g)$, $M$ globally hyperbolic, with time function $t$, $T=-\nabla t/|\nabla t|$, flow $\varphi_u$ of $T$, Riemannian metric $h=g+2T^\flat\otimes T^\flat$, bounded height, charts of uniform size on a neighbourhood
+$X'=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$, and uniform bounds on all derivatives. Here $\G$ may contain regions of several dimensions $2\le d\le d_0$. $V_X(p,q)=\vol J(p,q)$ and $X^\kappa=\{x:B_h(x,\kappa)\subset X\}$.
+
+\begin{definition}[Coarse-graining]\label{def:cg}
+Let $0<w\le1$ and $X\in\G$ of dimension $d$. A map $\pi:Y\to X$ is a \emph{$w$-coarse-graining} of $Y$ if
+\begin{itemize}
+\item[(C1)] $|v_Y(y,y')-V_X(\pi y,\pi y')|\le w$ for all $y,y'\in Y$;
+\item[(C2)] every ball $B_h(x,w^{1/d})$ contained in $X$ meets $\pi(Y)$.
+\end{itemize}
+\end{definition}
+The order is not mentioned separately. It enters (C1) through the convention $v=0$ for unrelated pairs, so $\pi$ may violate the order for pairs with small intervals. $\pi$ need not be injective or continuous. This is the notion of closeness that ignores fine structure: anything that changes interval volumes by at most $w$ is invisible.
+
+\begin{theorem}[Coarse-grainings are unique]\label{A}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,1)$. There are $C_*,w_*>0$ depending only on $\G,\kappa,m,\delta$ such that the following holds. Let $\pi_i:Y\to X_i\in\G$, $i=1,2$, be $w$-coarse-grainings of the same ordered measure space, $w\le w_*$, $X_1^\kappa\ne\emptyset$. Then $\dim X_1=\dim X_2$, and there is a smooth open embedding $\Phi$ of a neighbourhood of
+$X_1^\kappa$ into $X_2$ with
+\begin{itemize}
+\item[(i)] $d_{h_2}(\Phi(\pi_1y),\pi_2y)\le C_*w$ whenever $\pi_1y\in X_1^\kappa$;
+\item[(ii)] $\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*w^{1-\delta}$;
+\item[(iii)] $|\tau_1(\pi_1y,\pi_1y')-\tau_2(\pi_2y,\pi_2y')|\le C_*w^{1-\delta}$ if $\tau_1(\pi_1y,\pi_1y')\ge\kappa$ and there are $y_\pm\in Y$ with $V_1(\pi_1y_-,\pi_1y)\ge\kappa$, $V_1(\pi_1y',\pi_1y_+)\ge\kappa$.
+\end{itemize}
+\end{theorem}
+
+A finite poset $C$ is \emph{$(\rho,\Lambda)$-faithfully embedded} in $Y$ by an injective $f:C\to Y$ if $c\preceq c'\Leftrightarrow f(c)\le f(c')$ and, as in the paper, $|\#(f(C)\cap J_Y(y,y'))-\rho v_Y(y,y')|\le\sqrt{\Lambda\rho v_Y(y,y')}+\Lambda$ for all $y\le y'$ in $Y$.
+
+\begin{theorem}[Coarse Hauptvermutung]\label{B}
+Let $Y_1,Y_2$ be ordered measure spaces with $w$-coarse-grainings $\pi_i:Y_i\to X_i\in\G$, and let one finite causal set $C$ have $(\rho,\Lambda)$-faithful embeddings $f_i:C\to Y_i$. If $e:=(\Lambda/\rho)^{1/2}+w$ is small, depending on $\G,\kappa,m,\delta$, then the conclusions of Theorem \ref{A} hold with $Y=C$, with $\pi_if_i$ in place of $\pi_i$, and $C_*e$, $C_*e^{1-\delta}$ in place of
+$C_*w$, $C_*w^{1-\delta}$.
+\end{theorem}
+For $w=0$ and $Y_i=X_i$ this is the paper's Theorem 9. No regularity of $Y_1,Y_2$ is used. This is a uniqueness statement for the smooth approximation, not for the rough spaces, and it does not say when an approximation exists. The error $w$ is absolute, so the resolution is $w^{1/d}$.
+
+\begin{theorem}[Sprinklings, and a statistical form]\label{C}
+Let $m>0$, $V_0>0$. There is $K$ depending on $\G,m,V_0$ such that for all $\rho\geq2$, for $Y$ with atomless $\mu$, $\mu(Y)\le V_0$ and $\{y\le y'\}$ product measurable, and a $w$-coarse-graining $\pi:Y\to X\in\G$: with $e=(\log\rho/\rho)^{1/2}+w$, if $Ke\le1$, a Poisson sprinkling $C$ of $Y$ at density $\rho$ has, with probability at least $1-\rho^{-m}$, the property that
+$\pi|_C$ is a $Ke$-coarse-graining of $C_\rho$.
+
+Consequently, let $Y_1,Y_2$ be two such spaces with $w$-coarse-grainings $X_1,X_2$. If the laws of the finite orders sprinkled from them at density $\rho$ have total variation distance less than $1-2\rho^{-m}$, and $Ke\le w_*$, then $X_1,X_2$ satisfy the dimension statement and \textup{(ii)} of Theorem \ref{A} with $Ke$ in place of $w$.
+\end{theorem}
+So two rough spacetimes whose coarse-grainings differ by more than $C_*(Ke)^{1-\delta}$ can be told apart, with probability close to one, from the order of one sprinkling. Here no regularity of $Y$ is needed even for sprinklings to be well behaved.
+
+\begin{theorem}[Limit]\label{D}
+Let $X_1,X_2$ be any two compact causally convex regions with non-empty interior in globally hyperbolic spacetimes of dimensions at least $2$, and let $Y_n$ have $w_n$-coarse-grainings to both, $w_n\to0$. Then $\inter X_1$ and $\inter X_2$ are smoothly isometric.
+\end{theorem}
+
+\paragraph{Scales.} If the coarse geometry varies on the scale $\lambda$, rescale to $\lambda=1$. The condition is then $w\ll\lambda^d$ and $\Lambda/\rho\ll\lambda^d$, and the relative error is $(e_\lambda)^{1-\delta}$, $e_\lambda=(\Lambda/\rho\lambda^d)^{1/2}+w/\lambda^d$. Scale separation is needed between $\lambda$ and the discreteness length, for the \emph{coarse} geometry only. The actual geometry may have
+structure at every scale, below, at, or above the discreteness length, provided its total effect on interval volumes is at most $w$.
+
+\section{Which rough spaces have a coarse-graining?}
+\begin{proposition}\label{prop:ex} Let $X\in\G$ with metric $g$. $K$ denotes constants of the class.
+\begin{itemize}
+\item[(a)] \emph{$C^0$-small roughness, any curvature.} Let $\tilde g$ be a continuous metric on a neighbourhood of $X'$ with $|\tilde g-g|_h\le\delta\le K^{-1}$. Order $X$ by $\tilde g$-causal piecewise $C^1$ curves in $X'$ and use $\vol_{\tilde g}$; $\tau_{\tilde g}$ is the supremum of lengths of these curves. Then the identity is a $K\delta$-coarse-graining. No bound on derivatives of $\tilde g$ is assumed. Moreover $|\tau_{\tilde g}(p,q)-\tau_g(p,q)|\le K\delta^{1/2}$ on $X$, and $\leq K_\kappa\delta$ if one of the two is $\ge\kappa$.
+\item[(b)] \emph{Any perturbation on small volume.} Let $\tilde g=\Omega^2g$ with $\Omega>0$ continuous, or more generally keep the order of $g$ and take any measure $\mu$. The identity is a $w$-coarse-graining as soon as $\sup_{p,q}|\mu(J(p,q))-V_X(p,q)|\le w$, for instance if $\int_X|\Omega^d-1|\,d\vol_g\le w$.
+\item[(c)] \emph{Hidden dimensions.} Let $S$ be a compact connected Riemannian manifold of any dimension $n\geq 1$ and diameter $L\leq K^{-1}$, and $Y=X\times S$ with the product metric and $\mu=\vol/\vol(S)$. The projection $Y\to X$ is a $KL$-coarse-graining.
+\end{itemize}
+The errors add: if $\pi:Y\to X$ is a $w$-coarse-graining and the order and measure of $Y$ are changed so that all $v_Y$ move by at most $w'$, then $\pi$ is a $(w+w')$-coarse-graining.
+\end{proposition}
+\begin{corollary}[Rough metrics]\label{cor:rough}
+Let $\tilde g_1,\tilde g_2$ be continuous metrics within $\delta_0$ of regions $X_1,X_2\in\G$ as in (a). If they share a $(\rho,\Lambda)$-faithful causal set and $e=(\Lambda/\rho)^{1/2}+\delta_0$ is small, then $\|\Phi^*\tilde g_2-\tilde g_1\|_{C^0(X_1^\kappa)}\le Ce^{1-\delta}$ for a smooth $\Phi$ as in Theorem \ref{A}, and $|\tau_{\tilde g_1}-\tau_{\tilde g_2}|\le Ce^{1-\delta}$ for
+the pairs of elements in \textup{(iii)}.
+\end{corollary}
+\begin{proof} Theorem \ref{B} and (a). $\Phi$ is bounded in $C^1$, so $|\Phi^*\tilde g_2-\Phi^*g_2|\le C\delta_0$.\end{proof}
+This is a statement about the rough metrics themselves, with no curvature assumption.
+
+\paragraph{The known counterexamples.} All are consistent with Theorem \ref{B}.
+\begin{itemize}
+\item \emph{Narrow tubes} (M\"uller \cite{Muller}): $\Omega=A$ on a tube of small volume. By (b), $w$ is as small as we like while proper time along the tube is multiplied by $A$.
+\item \emph{Waves at the discreteness length:} $g$ flat, $\Omega^d=1+\frac12\cos kx^1$, $k=1/s$, $s\sim(\Lambda/\rho)^{1/d}$. By the paper's wave lemma $|\mu(J)-V(J)|\le Ck^{-d/2}V(J)^{1/2}\leq C'(\Lambda V(J)/\rho)^{1/2}$. So a metric fluctuation of order one is hidden in the Poisson noise, and $e\sim(\Lambda/\rho)^{1/2}$.
+\item \emph{Hidden dimensions:} (c). The coarse dimension is $\dim X$. The theorem says that it is determined.
+\item \emph{Short closed directions:} $[0,T]\times(\text{torus of side }W)$, $W^{d-1}T=1$. Here $v=W^{d-1}|t-t'|+O(W^d)$, so the coarse-graining is one-dimensional: the interval $[0,1]$ with its length as volume, the same for all $T$. (Regions in $\G$ have $d\ge2$. For intervals the analogue of Theorem \ref{A} is immediate, as $V$ is the distance.)
+\end{itemize}
+\paragraph{Proper time is not a coarse quantity.} In the first two examples one causal set is faithful in two spaces with the same coarse-graining, but with proper times that differ by any factor $A$, respectively by a fixed factor. So no theorem based on (C1) can control $\tau_Y$. It can only control $\tau$ of the coarse-graining. Case (a) is different, because there $\tau_{\tilde g}$ is close to $\tau_g$.
+
+\begin{proof}[Proof of Proposition \ref{prop:ex}]
+We use repeatedly: \emph{if $A\subset X$ and each flow line of $T$ meets $A$ in a set of parameters of length at most $a$, then $\vol(A)\le Ka$} (cover $X'$ by boundedly many flow boxes).
+
+(a) $\tilde g$-causal vectors have $dt(v)\ge K^{-1}|v|_h$ for $\delta$ small, so $\tilde g$-causal curves in $X'$ have $h$-length at most $K$. Let $\gamma$ be such a curve from $p$ to $z$ with velocity $v$, and $\beta(s)=\varphi_{u(s)}(\gamma(s))$, $u(0)=0$, $u'\geq 0$. As in the paper's shifting lemma,
+\[g(\beta',\beta')\le g(v,v)+K|u||v|_h^2+2u'g(T,d\varphi_uv)\le\tilde g(v,v)+(\delta+K|u|)|v|_h^2-K^{-1}u'|v|_h .\]
+With $u'=K(\delta+K|u|)|v|_h$ this is $\le\tilde g(v,v)$, and $u\le K'\delta$ throughout. Hence $\beta$ is $g$-causal with $g$-length at least the $\tilde g$-length of $\gamma$. Extending along the flow line of $z$:
+\begin{equation}\label{order}p\le_{\tilde g}z\ \Rightarrow\ p\le_g\varphi_{K'\delta}(z),\qquad\tau_{\tilde g}(p,z)\le\tau_g(p,\varphi_{K'\delta}z).\end{equation}
+Exchanging $g$ and $\tilde g$ (the same computation, with a slightly larger constant in $u'$ to compensate $|\tilde g-g|\le\delta$ on $\beta'$) gives the same with the roles exchanged. For $p,z\in X$ the curve then stays in $X'$. Time-reversed versions hold for the past.
+
+Let $p,q\in X$. If $z\in J_{\tilde g}(p,q)\setminus J_g(p,q)$, then $z\not\ge_gp$ or $z\not\le_gq$. In the first case $\varphi_{K'\delta}z\ge_gp$ by \eqref{order}. Since $\{\ge_gp\}$ is mapped into itself by the flow, such $z$ occupy a parameter length $\le K'\delta$ on each flow line. The second case is the time-reverse. So the volume is at most $K\delta$. The set $J_g(p,q)\setminus J_{\tilde g}(p,q)$ is treated in the same way, because $T$
+is $\tilde g$-timelike. This argument includes the cases where $p,q$ are related in only one of the two orders. Finally $\vol_{\tilde g}=(1+O(\delta))\vol_g$. This proves (C1), and (C2) is trivial. The upper bound for $\tau_{\tilde g}$ follows from \eqref{order} and parts (b), (c) of the paper's shifting lemma. For the lower bound, the converse of \eqref{order} ending at $q$ gives $\tau_g(p,\varphi_{-K'\delta}q)\le\tau_{\tilde g}(p,q)$, and the shifting lemma is again used for $g$ only. The intervals of $\tilde g$ are measurable: the flow maps $\{z\ge_{\tilde g}p\}$ into itself and, for positive time, into its interior, so this set differs from an open set by at most one point on each flow line.
+
+(b) is the definition.
+
+(c) $(x,a)\le(x',a')$ if and only if $x\le x'$ and $d_S(a,a')\le\tau(x,x')$: a causal curve in the product projects to a causal curve of $X$ whose length is at least that of its projection to $S$, and conversely one follows a maximizer. Put $V=V_X(x,x')$. Every $z$ in $J_Y((x,a),(x',a'))$ projects into $J(x,x')$, so $v_Y\le V$. If $\tau(x,x')\geq L$, all points over
+$\{z\in J(x,x'):\tau(x,z)\ge L,\ \tau(z,x')\ge L\}$ are in the interval. If $z$ and $\varphi_\sigma z$, $\sigma>0$, are both $\geq x$ then $\tau(x,\varphi_\sigma z)\ge\sigma$, because $T$ is a unit vector. So $\{z\in J(x,x'):\tau(x,z)<L\}$ occupies parameter length at most $L$ on flow lines, and has volume $\le KL$. Likewise for $\tau(z,x')<L$. So $v_Y\ge V-2KL$.
+If $\tau(x,x')<L$, then all $z\in J(x,x')$ have $\tau(x,z)<L$, so $V\le KL$, and (C1) holds whether or not the points are related. The projection is onto, so (C2) holds.
+\end{proof}
+
+\section{Proof of Theorem \ref{A}}
+The proof follows Theorem B of the project's note \emph{A second proof} (``SP''), which compares interval volumes directly. We check that it survives without exact order, without counting, and with density only as in (C2). The facts used are these, with $C,c>0$ constants of the class and of $\kappa$.
+\begin{lemma}[SP, Section 3, Lemmas 2--7]\label{lem:sp} Let $X\in\G$, of dimension $d$, $V=V_X$.
+\begin{itemize}
+\item[(1)] $B_h(x,cu)\subset J(\varphi_{-u}x,\varphi_ux)\subset B_h(x,Cu)$ and $V(\varphi_{-u}x,\varphi_ux)\ge cu^d$ for small $u$. If $x\in X$, $V(x,p)\ge\kappa$, then $B_h(p,c)\subset J^+(x)$, and dually.
+\item[(2)] $|V(x,p)-V(x,q)|\le C\,d_h(p,q)$, and dually.
+\item[(3)] If $p\le q$ and $V(x,p)\ge\kappa$, then $V(x,q)-V(x,p)\ge c\,d_h(p,q)$, and dually.
+\item[(4)] In a chart, for $w$ in a compact set of uniformly timelike future vectors, $V(x,x+Rw)=R^dv(x,w,R)$ with $v$ smooth up to $R=0$, with uniform bounds, and $v(x,w,0)=c_d(-g_x(w,w))^{d/2}$.
+\item[(5)] If $d_h(x,p)\le R\le c(\kappa_1)$ and $V(x,p)\ge\kappa_1R^d$, then $\exp_x^{-1}(p)/R$ lies in a compact set of future timelike vectors depending only on $\G,\kappa_1$.
+\item[(6)] If $\|E\|_{C^k}\le A$ on a product of balls and $|E|\le\eta$ on a $\varsigma$-dense subset, $\varsigma\le\varsigma_k$, then $|E|\le C_k(\eta+A\varsigma^k)$ everywhere. Derivatives of order $j$ are then at most $C(\sup|E|)^{1-j/k}A^{j/k}$.
+\end{itemize}
+\end{lemma}
+Write $V_i=V_{X_i}$, $y_i=\pi_iy$, $D=\max(\dim X_1,\dim X_2)$ and $\sigma=w^{1/D}$. By (C1) for both maps,
+\begin{equation}\label{E}|V_1(y_1,y_1')-V_2(y_2,y_2')|\le2w\qquad\text{for all }y,y'\in Y,\end{equation}
+and $\pi_i(Y)$ meets every ball of radius $\sigma$ in $X_i$. This is all that is used from now on. In particular
+\begin{equation}\label{rel}V_1(y_1,y_1')>2w\ \Rightarrow\ y_2\ll y_2',\end{equation}
+which replaces the exact order. The statement is symmetric in the two spaces.
+
+\emph{Step 0. Depth transfers.} Let $y_1\in X_1^\kappa$. By (C2) there are $a,b\in Y$ with $a_1,b_1$ near $\varphi_{\mp u}y_1$ for a fixed small $u$, so $V_1(a_1,y_1),V_1(y_1,b_1)\ge c$. By \eqref{E} the same holds in $X_2$ with $c/2$, and by (1) a ball $B_{h_2}(y_2,\kappa')$ lies in $J(a_2,b_2)\subset X_2$.
+
+\emph{Step 1. Coarse Lipschitz bound.} If $y_1,\tilde y_1\in X_1^{\kappa/4}$ and $r:=d_{h_1}(y_1,\tilde y_1)\le c_0$, then
+\begin{equation}\label{lip}d_{h_2}(y_2,\tilde y_2)\le C(r+\sigma),\end{equation}
+and conversely with $1,2$ exchanged. To see this, let $A$ be a large constant and choose $z\in Y$ with $z_1$ within $\sigma$ of $\varphi_{A(r+\sigma)}y_1$. For $A$ large, $J(y_1,z_1)$ and $J(\tilde y_1,z_1)$ contain diamonds as in (1) of size $r+\sigma$, and their volumes are at least $c A^{d_1}(r+\sigma)^{d_1}\geq cA^{2}w>2w$, where $d_1=\dim X_1\leq D$. By \eqref{rel}, $y_2\le z_2$ and $\tilde y_2\le z_2$. Take $x\in Y$ with
+$V_1(x_1,y_1),V_1(x_1,\tilde y_1)\ge c$. By (2) and \eqref{E}, $V_2(x_2,z_2)-V_2(x_2,y_2)\le C(r+\sigma)+4w\le C'(r+\sigma)$. By (3) in $X_2$, $d_{h_2}(y_2,z_2)\le C(r+\sigma)$. The same holds for $\tilde y$.
+
+\emph{Step 2. Dimension.} Fix a small $r$ and $y_1\in X_1^{\kappa/2}$. In $B_{h_1}(y_1,r)$ there are at least $c(r/B\sigma)^{d_1}$ points of $\pi_1(Y)$ that are $B\sigma$-separated. For a large constant $B$, the converse of \eqref{lip} shows that their partners are $cB\sigma$-separated, and by \eqref{lip} they lie in a ball of radius $C r$ of $X_2$. (If two partners are farther apart than the range of the converse, they are separated anyway.) So $c(r/B\sigma)^{d_1}\le C(r/B\sigma)^{d_2}$, which for small $\sigma$
+forces $d_1\le d_2$. By symmetry, starting from a deep point of $X_2$ given by Step 0, $d_1=d_2=:d$. Now $\sigma=w^{1/d}$.
+
+\emph{Step 3. Volume charts.} Let $y^*_1\in X_1^{\kappa/2}$, let $\omega_1,\dots,\omega_d$ be fixed independent unit timelike vectors and $r_2$ small. Choose $a^b\in Y$ with $a^b_1$ within $\sigma$ of $\exp_{y_1^*}(-r_2\omega_b)$, and put $F=(V_1(a_1^b,\cdot))_b$, $G=(V_2(a_2^b,\cdot))_b$. By (4) $F$ is a chart on a ball of uniform radius, for $r_2$ small, since $dF_b$ is nearly a nonzero multiple of $\omega_b^\flat$.
+By \eqref{lip} and \eqref{E}, $d_{h_2}(a_2^b,y_2^*)\le Cr_2$ and $V_2(a_2^b,y_2^*)\ge cr_2^d$, so by (5) and (4) $G$ is smooth with uniform bounds near $y_2^*$. Given an $h_2$-unit vector $\nu$ at $y^*_2$ and small $\mu$, take $y$ with $y_2$ within $\sigma$ of $\exp(\mu\nu)$. By the converse of \eqref{lip}, $|F(y_1)-F(y_1^*)|\ge c\mu-C\sigma$, so by \eqref{E}
+$c\mu-C\sigma\le|G(y_2)-G(y_2^*)|\le\mu|dG(\nu)|+C\mu^2+C\sigma$. Fixing $\mu$ and letting $\sigma$ be small gives $|dG(\nu)|\ge c$. So $G$ is a chart, both cover a common ball $\B$ of uniform radius, and by \eqref{E}
+\begin{equation}\label{match}|F(y_1)-G(y_2)|\le Cw,\qquad d_{h_2}(G^{-1}F(y_1),y_2)\le Cw .\end{equation}
+The error is $w$ and not $\sigma$, because \eqref{E} holds for each point of $Y$ and no nearest neighbour is used.
+
+\emph{Step 4. The metric.} Let $\hat g_1=F_*g_1$, $\hat g_2=G_*g_2$ and $\hat V_i$ their volume functions. There are a ball $W$ of vectors and a smaller $\B$ with $-\hat g_i(\omega,\omega)\ge c$ on $\B\times W$ for both $i$. For $i=1$ this is clear. For $i=2$, take a small fixed $R$ and $y,y'$ with $F(y_1),F(y_1')$ within $C\sigma$ of $x,x+R\omega$; then $V_2(y_2,y_2')\ge cR^d$ by \eqref{E}, and (5) and \eqref{match} place $\omega$, up to $O(R+\sigma/R)$, in a
+compact set of $\hat g_2$-timelike vectors independent of $R$. By (4), $\hat V_i(x,x+R\omega)=R^dv_i(x,\omega,R)$, smooth up to $R=0$. Let $E=v_1-v_2$.
+
+If $x=F(y_1)$ and $x+R\omega=F(y_1')$, then \eqref{E}, \eqref{match} and (2) give $|E(x,\omega,R)|\le CwR^{-d}$. Such $(x,\omega)$ are $C\sigma/R$-dense in $\B\times W$, so by (6) $|E(\cdot,\cdot,R)|\le C_k(wR^{-d}+(\sigma/R)^k)$. Polynomial extrapolation of degree $<k$ from nodes in $[R,2R]$ to $0$ gives
+\[|E(\cdot,\cdot,0)|\le C_k\bigl(wR^{-d}+(\sigma/R)^k+R^k\bigr).\]
+Take $R=w^{\delta'}$ with $\delta'<1/2d$. Then $\sigma/R\le w^{1/2d}$, and for $k$ large the right side is at most $Cw^{1-d\delta'}$. By (4), $E(x,\omega,0)=c_d[(-\hat g_1(\omega,\omega))^{d/2}-(-\hat g_2(\omega,\omega))^{d/2}]$. Hence $|(\hat g_1-\hat g_2)(\omega,\omega)|\le Cw^{1-d\delta'}$ for $\omega$ in an open set, so $|\hat g_1-\hat g_2|\le Cw^{1-d\delta'}$. By (6) $\|\hat g_1-\hat g_2\|_{C^m}\le Cw^{1-\delta}$ for $\delta'$ small and $k$ large.
+
+\emph{Step 5. Gluing and distances.} The local maps $G^{-1}F$ are defined on balls of radius $r_4$, and the balls of radius $r_4/2$ cover. If a point lies in two of the smaller balls, both maps are defined on the ball of radius $r_4/4$ around it. There they differ by $Cw$ at the points of $\pi_1(Y)$, which are $\sigma$-dense, hence by $C(w+\sigma^k)\le Cw$ everywhere, and by $Cw^{1-\delta}$ in $C^{m+1}$. Their $h_2$-centre of mass $\Phi$, weighted by a partition of unity, satisfies (i) and (ii). It is injective on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with
+$d_{h_1}(x,\tilde x)\ge r_5$, points of $\pi_1(Y)$ within $\sigma$ of $x,\tilde x$ have partners within $C\sigma$ of each other, contradicting the converse of \eqref{lip}. For (iii), by (1) the diamond of the pair is in the deep interior. The image under $\Phi$ of the maximizer is $g_2$-timelike of length at least $\tau_1-Cw^{1-\delta}$, its ends are within $Cw$ of $y_2,y_2'$, and part (c) of the paper's shifting lemma gives $\tau_2\ge\tau_1-Cw^{1-\delta}$. Exchange the roles.\hfill$\blacksquare$
+
+\section{Proofs of Theorems \ref{B}, \ref{C} and \ref{D}}
+\begin{lemma}\label{lem:loc} Let $\pi:Y\to X$ be a $w$-coarse-graining and $0<\eta\le1$. Let $C\subset Y$ be finite and such that $C\cap J_Y(y,y')\ne\emptyset$ whenever $y,y'$ are chosen as below. Then every ball $B_h(x,K(\eta+w)^{1/d})\subset X$ meets $\pi(C)$. The choice: $a=A(\eta+w)^{1/d}$, $A$ a large constant, and $\pi y,\pi y'$ within $w^{1/d}$ of $\varphi_{-a}x,\varphi_ax$. For these, $v_Y(y,y')\ge4\eta$.
+\end{lemma}
+\begin{proof} By Lemma \ref{lem:sp}(1), $V_X(\pi y,\pi y')\ge ca^d$, so $v_Y(y,y')\ge ca^d-w\ge4\eta$. Let $z\in C\cap J_Y(y,y')$. We must show that $\pi z$ is near $x$, although $\pi$ need not respect the order. Choose $y_0,y_1\in Y$ with $\pi y_0,\pi y_1$ within $w^{1/d}$ of $\varphi_{-3a}x,\varphi_{3a}x$. Then $V_X(\pi y_0,\pi y)\ge ca^d>2w$, so $v_Y(y_0,y)>0$ and $y_0\le y\le z$. By transitivity
+$J_Y(y_0,y)\subset J_Y(y_0,z)$. Therefore $V_X(\pi y_0,\pi z)\ge v_Y(y_0,z)-w\ge V_X(\pi y_0,\pi y)-2w>0$, so $\pi y_0\le\pi z$. Likewise $\pi z\le\pi y_1$. So $\pi z\in J(\varphi_{-4a}x,\varphi_{4a}x)\subset B_h(x,Ka)$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{B}] We show that $\pi_if_i$ is a $Ke$-coarse-graining of $C_\rho$. Then Theorem \ref{A} applies. For $c\preceq c'$, $f_i$ maps $[c,c']$ onto the elements in $J_{Y_i}(f_ic,f_ic')$. As $v_{Y_i}\le V_{X_i}+w\le K$ and $\Lambda/\rho\le1$, faithfulness gives $|\rho^{-1}\#[c,c']-v_{Y_i}(f_ic,f_ic')|\le K(\Lambda/\rho)^{1/2}$. If $c\not\preceq c'$ both terms vanish. With
+(C1) for $\pi_i$ this is (C1) with error $Ke$. For (C2) use Lemma \ref{lem:loc} with $\eta=\Lambda/\rho$: if $\rho v\ge4\Lambda$ then $\rho v-\sqrt{\Lambda\rho v}-\Lambda>0$, so the intervals contain elements. The radius is $K(\Lambda/\rho+w)^{1/d}\le(K'e)^{1/d}$.\end{proof}
+\begin{proof}[Proof of Theorem \ref{C}] Let $x=(m+3)\log\rho+K$. For a Poisson variable $N$ of mean $\mu_0$, $|N-\mu_0|\le\sqrt{2\mu_0x}+x$ with probability at least $1-2e^{-x}$. By Mecke's formula, the expected number of ordered pairs $c\le c'$ of distinct points of the sprinkling whose interval violates $|\#-2-\rho v_Y(c,c')|\le\sqrt{2\rho v_Y(c,c')x}+x$ is at most
+$\rho^2V_0^2\cdot2e^{-x}\le\frac12\rho^{-m}$. Off this event (C1) holds for $\pi|_C$ with error $K(x/\rho)^{1/2}+w$. No net of intervals is needed, so no regularity of $Y$ enters. (Pairs $c=c'$ are trivial.) For (C2) let $\eta=x/\rho$, $a=A(\eta+w)^{1/d}$, and take a maximal $2K'a$-separated set of centres. For each fix one choice of $y,y'$ as in Lemma \ref{lem:loc}. The argument of that lemma applies to every $z\in J_Y(y,y')$ and places $\pi z$ within $K'a$ of the centre. So the intervals of different centres are disjoint. Each has measure at least $4\eta$, so there are at most $V_0/4\eta\le K\rho$ of them, whatever the spatial size of $X$. An interval is empty with probability at most $e^{-4x}$, and the sum is below $\frac12\rho^{-m}$.
+
+For the second claim let $A_i$ be the set of finite orders $C$ such that $C_\rho$ has a $Ke$-coarse-graining to $X_i$. The set of finite orders up to isomorphism is countable, so $A_i$ is measurable. The two laws give $A_1$, resp.\ $A_2$, probability at least $1-\rho^{-m}$. If the total variation distance is less than $1-2\rho^{-m}$, the first law gives $A_2$ probability more than $\rho^{-m}$, so $A_1\cap A_2\ne\emptyset$. Apply Theorem \ref{A} to an order in it.\end{proof}
+\begin{proof}[Proof of Theorem \ref{D}] Let $R$ be a Hausdorff limit, along a subsequence, of $\{(\pi_1^ny,\pi_2^ny):y\in Y_n\}\subset X_1\times X_2$. By (C2) and compactness it covers both interiors. $V_i$ is continuous on $X_i\times X_i$, and $V_i(p,q)>0$ if and only if $p\ll q$. So (C1) gives, for \emph{all} $(x,y),(x',y')\in R$, $V_1(x,x')=V_2(y,y')$, and hence $x\ll x'\Leftrightarrow y\ll y'$.
+This is relation (3) in the proof of Theorem A of SP with $\lambda=1$. The rest of that proof uses only this relation, and shows that $R$ restricts to a smooth isometry of the interiors.\end{proof}
+
+\section{Sharpness}
+\begin{proposition}\label{prop:sharp}
+\begin{itemize}
+\item[(a)] \emph{Converse.} Let $X_1,X_2\in\G$ and let $\Psi$ be a diffeomorphism of $X_1'$ onto its image in $M_2$ with $\Psi(X_1)=X_2$ and $\|\Psi^*g_2-g_1\|_{C^0(X_1')}\le\nu$ small. If $\pi$ is a $w$-coarse-graining of $Y$ to $X_1$, then $\Psi\pi$ is a $K(w+\nu)$-coarse-graining of $Y$ to $X_2$, where $K$ depends also on the bi-Lipschitz constant of $\Psi$ for $h_1,h_2$.
+\item[(b)] \emph{The power of $w$ and of $\Lambda/\rho$.} The estimates (i), (ii) cannot both hold with $o(w)$, resp.\ $o((\Lambda/\rho)^{1/2})$, on the right.
+\end{itemize}
+\end{proposition}
+\begin{proof} (a) In the proof of Proposition \ref{prop:ex}(a) take $\tilde g=\Psi^*g_2$. The shifted curves stay in $X_1'$, and $\Psi$ maps them to causal curves of $M_2$. Curves of $M_2$ between points of $X_2$ stay in $X_2$. So $|V_1(p,q)-V_2(\Psi p,\Psi q)|\le K\nu$. The bi-Lipschitz bound gives (C2). (It does not follow from $\nu$ being small: a boost has $\nu=0$.)
+(b) Let $g_1$ be flat, $\psi\geq0$ a bump function in $\inter X$, and $g_2=e^{2b\psi}g_1$. By Proposition \ref{prop:ex}(b) the identity is a $Kb$-coarse-graining of $(X,g_1)$ to $(X,g_2)$. By Theorem C of SP, any $\Phi$ close to the identity has $\|\Phi^*g_2-g_1\|_{C^2}\ge cb$. If (i) held with $o(b)$ and (ii) with $o(b)$ in $C^0$, then $\Phi$ would be $o(b)$-close to the identity and distances of $g_1$ and $g_2$ would agree up to $o(b)$, but they
+differ by $cb$ on a geodesic through $\{\psi>0\}$. For $\Lambda/\rho$ this is Theorem C of SP.\end{proof}
+Together, Theorem \ref{A} and part (a) say that \emph{having a common rough model at accuracy $w$ and being $w$-close as smooth geometries are the same thing}, up to the loss $w^{-\delta}$ and the boundary layer, for maps $\Psi$ with bounded bi-Lipschitz constant.
+
+\section{Numerical checks}
+\texttt{check\_coarse.py} (dimension two, about ten seconds).
+\begin{itemize}
+\item \emph{A.} $\tilde g=-dt^2+a^2dx^2$, $a=1+\delta\sin(kx+1)\sin kt$, light rays integrated numerically. The largest volume error over 4000 pairs, divided by $\delta$, stays between $0.11$ and $0.41$ for $k=5,\dots,320$ and $\delta=0.1,0.03$, while the curvature scale $\delta k^2$ grows from $1$ to $10^4$.
+\item \emph{B.} A sprinkling of the order-one wave metric with $k=\rho^{1/2}$ is compared with \emph{flat} volumes. The largest normalized deviation over the tested intervals is $3.5,3.9,3.3$ for $\rho=1000,4000,16000$, against $3.2,4.4,3.4$ for a flat sprinkling. Proper time along $x=0$ differs by the factor $\sqrt{1.5}\approx1.22$.
+\item \emph{C.} For a hidden circle of length $L$ the volume error is $0.18L$ to $0.03L$ for $L=0.4$ to $0.05$, below the linear bound.
+\item \emph{D.} The extrapolation of Step 4, applied to volumes of a rough metric with fluctuations $0.5$ in $\Omega^2$, returns the coarse $\Omega^2$ within $2\cdot10^{-3}$, $4\cdot10^{-3}$, $8\cdot10^{-5}$ for $k=100,400,1600$.
+\end{itemize}
+These test the ingredients. None of them tests Theorem \ref{A} as a whole.
+
+\section{Relation to other work, and what is not claimed}
+\begin{itemize}
+\item M\"uller \cite[Thm.~6]{Muller} proves a finite-size statement without curvature control for a distance built from volumes of pasts and futures and from the order, in an $L^2$ sense, using counts in all causally convex sets. Theorem \ref{B} is of the same spirit. What it adds is that volume closeness implies closeness of \emph{smooth metrics}, with a rate and the dimension, once coarse-grainings of bounded
+geometry exist. Surya \cite{Surya} defines a closeness function on coarse-grained geometries from interval abundances. We did not find Theorem \ref{A} in the literature, but the search was brief.
+\item \emph{The remaining assumption} is that each spacetime has a coarse-graining in $\G$. This is a form of the word ``manifoldlike''. Some such assumption is needed for the conclusion to make sense. We do not characterize the spaces that have one.
+\item The conclusion holds away from the boundary, for compact regions, and with a loss $w^{-\delta}$. On infinite spacetimes at fixed density uniqueness fails for $d=2$ even for smooth metrics (the paper, Section 11).
+\item If only two derivatives of the coarse metric are bounded, the rate gets worse. This was not worked out here.
+\item The proof relies on SP and on the paper's shifting lemma. These have been checked only by AI readers.
+\item \emph{Check first:} Step 1 (order replaced by \eqref{rel}), Lemma \ref{lem:loc}, and \eqref{order} in Proposition \ref{prop:ex}(a).
+\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{Muller} O. M\"uller, On the Hauptvermutung of causal set theory, arXiv:2503.01719.
+\bibitem{Surya} S. Surya, A closeness function on coarse grained Lorentzian geometries, arXiv:2510.19403.
+\end{thebibliography}
+\end{document}

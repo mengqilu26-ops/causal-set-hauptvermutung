@@ -576,6 +576,30 @@ The full proof is in the companion note \texttt{notes/metric-rate.tex}, Sections
 \end{enumerate}
 The theorem does not say that $\partial X_1$ is mapped near $\partial X_2$, nor where elements in the layer of width $\varepsilon^{\delta'}$ go.
 
+\section{Rough spacetimes}\label{sec:coarse}
+The theorems so far need bounded geometry on scales far above $s$. The spacetimes themselves may be much rougher, if they have a smooth approximation. An \emph{ordered measure space} is a partially ordered set $Y$ with a finite measure for which all intervals are measurable. Let $v_Y(y,y')$ be the measure of the interval between $y$ and $y'$, and $0$ if $y\not\le y'$. Rough spacetime regions are examples, whatever their curvature, and so is a finite causal set with $\rho^{-1}$ times the counting measure.
+A map $\pi:Y\to X$ to a region of $\G$ of dimension $d$ is a \emph{$w$-coarse-graining} if
+\begin{itemize}
+\item[(C1)] $|v_Y(y,y')-\Vol(\pi y,\pi y')|\le w$ for all $y,y'\in Y$;
+\item[(C2)] every ball $B_h(x,w^{1/d})\subset X$ meets $\pi(Y)$.
+\end{itemize}
+$\pi$ need not be continuous or injective, and it may violate the order for pairs with small intervals.
+
+\begin{theorem}[Coarse Hauptvermutung]\label{thm:coarse}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,1)$, and let $\G$ now contain regions of finitely many dimensions. Let $Y_1,Y_2$ be ordered measure spaces with $w$-coarse-grainings $\pi_i:Y_i\to X_i\in\G$, $X_1^\kappa\neq\emptyset$, and let a finite causal set $C$ have $(\rho,\Lambda)$-faithful embeddings $f_i:C\to Y_i$ (Definition~\ref{def:faith} with $v_{Y_i}$ for $\Vol$). There are $C_*,e_*>0$ depending only on $\G,\kappa,m,\delta$ such that if
+$e:=(\Lambda/\rho)^{1/2}+w\le e_*$, then $\dim X_1=\dim X_2$, and there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*e^{1-\delta},\qquad d_{h_2}(\Phi(\pi_1f_1c),\pi_2f_2c)\le C_*e\quad\text{whenever }\pi_1f_1c\in X_1^\kappa .\]
+\end{theorem}
+For $w=0$, $Y_i=X_i$ this is Theorem~\ref{thm:rate}. The theorem says that a causal set has at most one smooth approximation at accuracy $e$. It does not determine the rough spaces, and it does not say when an approximation exists. Examples, with $K$ a constant of the class:
+\begin{itemize}
+\item A continuous metric within $\theta$ of a metric in $\G$ in $C^0$ is $K\theta$-coarse-grained by the identity, whatever its curvature. For two such metrics the theorem gives $C^0$ closeness of the rough metrics themselves.
+\item Any change of the volume element of total mass $w$ costs $w$. This covers the narrow tubes of Section~\ref{sec:lower}.
+\item $X\times S$ with $S$ compact of diameter $L$ and volume normalized to $1$ is $KL$-coarse-grained by the projection. Small hidden dimensions are invisible, and the dimension that is determined is that of $X$.
+\end{itemize}
+Proper time is not determined at this level: in the tube example it changes by any factor while the coarse-graining does not change.
+
+\emph{Proof idea.} $\pi_if_i$ is a $C_*e$-coarse-graining of $C$ itself, so it suffices to show that an ordered measure space has at most one coarse-graining. By (C1), $V_1$ and $V_2$ agree up to $2w$ on corresponding pairs. Exact order is replaced by the remark that $V_1>2w$ implies $V_2>0$. Then volumes serve as charts, and the metric is read off from $V(x,x+R\omega)/R^d$ by polynomial extrapolation to $R=0$. The full proof, a version for sprinklings and further examples are in \texttt{notes/coarse.tex}.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
