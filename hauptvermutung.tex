@@ -136,7 +136,9 @@ Let $X_1,X_2$ be thick, of dimensions at least $2$. If for one density $\rho>0$ 
 The numbers of elements have equal Poisson laws, so the volumes agree. Conditioning on $n$ elements, the orders of $n$ independent uniform points have equal laws for every $n$. Hence the hypothesis holds at every density. Take $m=1$ and $\Lambda=C\log\rho$ in Theorem~\ref{thm:poisson}, valid for both regions, and let
 $A_i$ be the set of finite orders with a $(\rho,\Lambda)$-faithful embedding in $X_i$. The common law gives each $A_i$ probability at least $1-1/\rho$, so for $\rho>2$ large some order lies in $A_1\cap A_2$. Let $\rho\to\infty$ and apply Theorem~\ref{thm:rigid}.
 \end{proof}
-The conjecture is stated in \cite{Bombelli} and \cite[Conj.~1.5]{BS}. Braun \cite{Braun} proves the version for labelled orders. The argument above also shows that if the two laws at one density are at total variation distance less than $1-2/\rho$, then the regions share a faithful causal set, and the theorems above apply at that density.
+The conjecture is stated in \cite{Bombelli} and \cite[Conj.~1.5]{BS}. Braun \cite[Thm.~1.4]{Braun} proves the version for labelled orders, for much more general spacetimes of equal dimension $d\ge3$, and lists the unlabelled version as open. The two versions seem to be equivalent, because the law of the order of
+independent points is invariant under relabelling and is therefore determined by the probabilities of isomorphism classes. If so, only the case $d=2$, the absence of a dimension assumption and the finite-density proof are new in Corollary~\ref{cor:bombelli}. That proof also shows: for $\rho\ge\rho_0$, with $\rho_0,C$ valid for both regions in Theorem~\ref{thm:poisson}, if the two laws at density $\rho$ are at total variation
+distance less than $1-2/\rho$, then the regions share a $(\rho,C\log\rho)$-faithful causal set, and the theorems above apply at that density.
 
 \section{Proof of Theorem~\ref{thm:main}}
 The idea is to cut a longest curve in $X_1$ into mesoscopic steps. Each step is shadowed by an interval of $C$, whose cardinality is the same in both
@@ -371,6 +373,8 @@ continuous, $R$ has distortion $0$: $\tau_1(x,x')=\tau_2(y,y')$ for $(x,y),(x',y
 Let $x\in\operatorname{int}X_1$, $(x,y)\in R$. Choose $x_-\ll x\ll x_+$ in $X_1$ and partners $y_\pm$. Then $y_-\ll y\ll y_+$, so $y$ lies in the open set $I^+(y_-)\cap I^-(y_+)\subset X_2$: $y$ is interior. If also $(x,\tilde y)\in R$, then
 $\tau_2(y,\cdot)=\tau_2(\tilde y,\cdot)$ and $\tau_2(\cdot,y)=\tau_2(\cdot,\tilde y)$ on $X_2$, since every point of $X_2$ has a partner. Points $y_k\ll y$, $y_k\to y$ satisfy $y_k\ll\tilde y$, so $y\le\tilde y$. Using points in the future of $y$, $\tilde y\le y$. So $y=\tilde y$.
 Thus $R$ defines a map $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$, which by symmetry is bijective, and $\tau_2(\phi x,\phi x')=\tau_1(x,x')$. 
+
+The interiors are causally convex: if $p,q\in\operatorname{int}X_i$ then $J(p,q)\subset I^+(p_-)\cap I^-(q_+)\subset X_i$ for some $p_-\ll p$, $q_+\gg q$ in $X_i$. So $\tau_i$ restricted to them is their own Lorentzian distance, and they are strongly causal.
 
 It remains to show that $\phi$ is a smooth isometry. For $d\ge3$ this is the Hawking--King--McCarthy theorem \cite{HKM}, \cite{BEE}. Here is a direct argument for all $d\ge2$. (i) $\phi$ and $\phi^{-1}$ preserve $\ll$, so they map sets $I^+(a)\cap I^-(b)$ to sets of the same kind. These generate the topology, so $\phi$ is a homeomorphism.
 (ii) Let $y=\phi(x)$ and choose $z'_1,\dots,z'_d\ll y$ close to $y$, joined to $y$ by timelike geodesics with independent tangents at $y$. Then $Y=(\tau_2(z'_j,\cdot))_j$ is a smooth chart near $y$. By (i), $z_j=\phi^{-1}(z'_j)\ll x$ is close to $x$, so $\mathsf X=(\tau_1(z_j,\cdot))_j$ is smooth near $x$. As $Y\circ\phi=\mathsf X$, $\phi=Y^{-1}\circ\mathsf X$ is smooth near $x$, and
