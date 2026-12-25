@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Vol}{V}\newcommand{\R}{\mathbb R}
+\newcommand{\pl}{p\le q}
+\title{A finite-density Hauptvermutung for compact regions,\\ from order and number alone}
+\author{Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let one finite causal set $C$ embed into two compact, causally convex spacetime regions $X_1,X_2$ of the
+same dimension $d\ge2$, preserving order exactly and with the number of elements in every causal interval equal to
+$\rho\times$volume up to Poisson-size errors. We prove that the two Lorentzian distances then agree on $C$ up to
+an explicit error of order $(\log\rho/\rho)^{1/(2d)}$, whose constant depends only on the size and curvature
+scale of the regions. For regions without thin parts the two spacetimes are therefore close in Lorentzian Gromov--Hausdorff
+distortion, and in the limit $\rho\to\infty$ their interiors are isometric. Poisson sprinklings satisfy the
+hypothesis with probability tending to one. No assumption about longest chains is used. The
+constants must depend on curvature and size, because known counterexamples show the statement fails without such control.
+\end{abstract}
+
+\section{Statement}
+Spacetimes are smooth, time-oriented, of dimension $d\ge2$, signature $(-,+,\dots,+)$. $M$ is globally hyperbolic,
+$\tau$ is its Lorentzian distance ($\tau(p,q)=0$ if $p\not\le q$), $J(p,q)=J^+(p)\cap J^-(q)$ and
+$\Vol(p,q)=\mathrm{vol}_g(J(p,q))$. A set $X\subset M$ is \emph{causally convex} if $J(p,q)\subset X$ for all
+$p,q\in X$. Let $c_d$ be the volume of a causal diamond of unit proper time in Minkowski space
+($c_2=\frac12$, $c_4=\frac{\pi}{24}$), so a flat diamond has volume $c_d\tau^d$.
+
+\begin{definition}[Controlled region]\label{def:ctrl}
+A compact, causally convex $X\subset M$ with a continuous time function $t$ is \emph{controlled} with constants $H\ge r_0>0$,
+$K\ge0$, $Kr_0^2\le\frac12$, if
+\begin{itemize}
+\item[(G1)] $|t(q)-t(p)|\le H$ for $p,q\in X$;
+\item[(G2)] for $p\le q$ in $X$ with $r:=t(q)-t(p)\le r_0$:\quad $\bigl|\Vol(p,q)-c_d\tau(p,q)^d\bigr|\le K r^2\,c_d\tau(p,q)^d .$
+\end{itemize}
+\end{definition}
+The bound in (G2) is relative, and must hold for nearly null pairs too. Proposition~\ref{prop:G2} shows that \emph{every}
+compact causally convex region is controlled, with $r_0\sim\lambda$ and $K\sim\lambda^{-2}$, where $\lambda$ is the scale on which the
+geometry varies. Thus $H/r_0$ is the duration of the region in units of $\lambda$.
+
+\begin{definition}[Faithful embedding]\label{def:faith}
+Let $\rho>0$, $\Lambda\ge1$. An injective map $f:C\to X$ from a finite poset is \emph{$(\rho,\Lambda)$-faithful} if
+$c\preceq c'\Leftrightarrow f(c)\le f(c')$, and for all $p\le q$ in $X$
+\begin{equation}\label{eq:faith}
+\bigl|\#(f(C)\cap J(p,q))-\rho \Vol(p,q)\bigr|\le\sqrt{\Lambda\rho \Vol(p,q)}+\Lambda .
+\end{equation}
+\end{definition}
+This is the Bombelli--Lee--Meyer--Sorkin notion \cite{BLMS} (order plus number), with ``number'' made precise at the level of
+Poisson fluctuations.
+
+\begin{theorem}[Finite-density Hauptvermutung]\label{thm:main}
+Let $X_1\subset M_1$, $X_2\subset M_2$ be controlled regions of the same dimension $d\ge2$ with common constants $H,r_0,K$, and let
+$D\ge\sup\tau_i|_{X_i\times X_i}$. If a finite causal set $C$ has $(\rho,\Lambda)$-faithful embeddings $f_i:C\to X_i$, $i=1,2$, then
+for all $c,c'\in C$
+\begin{equation}\label{eq:main}
+\bigl|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')\bigr|\le 13\sqrt{\frac{H}{r_0}\,D\,s},\qquad
+s:=\Bigl(\frac{6\Lambda}{c_d\,\rho}\Bigr)^{1/d}.
+\end{equation}
+\end{theorem}
+Up to $\Lambda^{1/d}$, $s$ is the discreteness length $\rho^{-1/d}$. The relative error is thus of order $\sqrt{s/\lambda}$ when
+$D\sim H$: \emph{two spacetimes that vary only on scales far above the discreteness scale and share a faithful causal set are nearly the same.}
+
+\begin{theorem}[Sprinklings are faithful]\label{thm:poisson}
+Let $X$ be compact and causally convex in a globally hyperbolic $M$, and $m>0$. There are $\rho_0$, $C$ depending on $X$, $m$ such that for $\rho\ge\rho_0$ a Poisson
+sprinkling of $X$ at density $\rho$ is, with probability at least $1-\rho^{-m}$, $(\rho,\Lambda)$-faithful with $\Lambda=C\log\rho$.
+\end{theorem}
+
+\begin{corollary}\label{cor:prob}
+With probability at least $1-\rho^{-m}$, a sprinkling $C$ of $X_1$ has this property: for \emph{every} controlled region $X_2$ with
+constants $H,r_0,K,D$ and every $(\rho,\Lambda)$-faithful $f_2:C\to X_2$, $\Lambda=C\log\rho$, the distances agree on $C$ to within
+$O\bigl((\log\rho/\rho)^{1/(2d)}\bigr)$, uniformly in $X_2$.
+\end{corollary}
+
+To speak about all points and not only elements, fix a Riemannian metric $h$ on $M$. Call $X$ \emph{thick} if there are $\kappa,u_0>0$
+such that for $x\in X$, $0<u\le u_0$ there are $p,q\in X$ with $J(p,q)\subset B_h(x,u)$ and $\tau(p,q)\ge\kappa u$. A uniform interior cone
+condition suffices. A \emph{correspondence} is $R\subset X_1\times X_2$ projecting onto both factors, and its
+distortion is $\sup|\tau_1(x,x')-\tau_2(y,y')|$ over $(x,y),(x',y')\in R$.
+
+\begin{theorem}[Closeness of the spacetimes]\label{thm:GH}
+If moreover $X_1,X_2$ are thick, there are $C_*,\varepsilon_*>0$ depending only on the two regions such that if $\Lambda/\rho\le\varepsilon_*$, then
+$X_1,X_2$ admit a correspondence of distortion at most $C_*(\Lambda/\rho)^{1/(2d)}$.
+\end{theorem}
+
+\begin{theorem}[Uniqueness in the limit]\label{thm:rigid}
+Let $X_1,X_2$ be thick with connected interiors. Suppose for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_n,\Lambda_n)$-faithful embeddings in both and
+$\Lambda_n/\rho_n\to0$. Then $\operatorname{int}X_1$ and $\operatorname{int}X_2$ are smoothly isometric.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+The idea is to cut a longest curve in $X_1$ into mesoscopic steps. Each step is shadowed by an interval of $C$, whose cardinality is the same in both
+embeddings. Cardinality gives volume, and volume gives proper time. The reverse triangle inequality adds the steps up in $X_2$. Since only
+order, volume and proper time occur, no reference frame enters, and large boosts do no harm.
+
+By symmetry it is enough to bound $\tau_1-\tau_2$ from above, and we may assume $c\prec c'$ and $\tau:=\tau_1(f_1c,f_1c')>0$. Write $\theta:=H/r_0\ge1$ and
+$\ell_0:=\sqrt{sD/\theta}$. We must show $\tau_2(f_2c,f_2c')\ge\tau-13\sqrt{\theta sD}$.
+
+\emph{Trivial cases.} If $\tau<\ell_0$, then $\tau<\sqrt{sD}\le13\sqrt{\theta sD}$. If $\ell_0<4s$, then $D<16\theta s$, so
+$13\sqrt{\theta sD}>\frac{13}4D>\tau$. So assume $\tau\ge\ell_0\ge4s$. Put $n=\lfloor\tau/\ell_0\rfloor$, $\ell=\tau/n\in[\ell_0,2\ell_0)$.
+
+\emph{Subdivision.} Let $\gamma:[0,\tau]\to M_1$ be a maximizing geodesic from $f_1c$ to $f_1c'$ by proper time. It exists by global hyperbolicity
+and lies in $X_1$ by causal convexity. For $0\le i<n$ let $r_i$ be the $t_1$-height of the segment $\gamma([i\ell,(i+1)\ell])$, and call $i$ \emph{1-good} if $r_i\le r_0$.
+As $\sum r_i\le H$, fewer than $\theta$ indices are not 1-good. Let $i$ be 1-good. The diamonds
+\[
+J(\gamma(i\ell),\gamma(i\ell+s)),\qquad J(\gamma((i+1)\ell-s),\gamma((i+1)\ell))
+\]
+have proper time $s$ and height $\le r_0$, so by (G2) their volumes are at least $\frac12c_ds^d=3\Lambda/\rho$. If $\rho V\ge3\Lambda$, then
+$\rho V-\sqrt{\Lambda\rho V}-\Lambda>0$, so by \eqref{eq:faith} each contains an element. Choose $z_i^-,z_i^+\in C$ mapped by $f_1$ into the first and second. Then
+\begin{equation}\label{eq:chain}
+c\preceq z_i^-\preceq z_i^+\preceq z_j^-\preceq z_j^+\preceq c'\qquad(i<j\text{ both 1-good}),
+\end{equation}
+because the corresponding relations hold between points of $\gamma$ and $f_1$ reflects order.
+
+\emph{Volume in $X_1$.} Since $f_1z_i^-\le\gamma(i\ell+s)\ll\gamma((i+1)\ell-s)\le f_1z_i^+$, (G2) gives
+\[
+V_1:=\Vol_1(f_1z_i^-,f_1z_i^+)\ge c_d(\ell-2s)^d(1-Kr_i^2).
+\]
+
+\emph{Transfer.} As $f_1,f_2$ are injective order embeddings, both intervals contain the same number $N=\#\{z:z_i^-\preceq z\preceq z_i^+\}$ of elements. Put
+$V_2:=\Vol_2(f_2z_i^-,f_2z_i^+)$, $a=\rho V_1/\Lambda$, $b=\rho V_2/\Lambda$. By \eqref{eq:faith} twice, $b+\sqrt b+1\ge a-\sqrt a-1$. Moreover
+$\ell-2s\ge\ell/2$, so $a\ge\frac{\rho c_d}{2\Lambda}(\ell/2)^d=3(\ell/2s)^d\ge1$. If $b\le a$ this gives $b\ge a-2\sqrt a-2\ge a-4\sqrt a$, and if $b>a$ this is trivial. Hence
+\[
+V_2\ge V_1\Bigl(1-\frac4{\sqrt a}\Bigr)\ge V_1\Bigl(1-\frac{5s}\ell\Bigr),
+\]
+using $\frac{4}{\sqrt3}(2s/\ell)^{d/2}\le\frac{4}{\sqrt3}\cdot\frac{2s}\ell\le5s/\ell$, valid as $d\ge2$ and $2s\le\ell$.
+
+\emph{Proper time in $X_2$.} Let $r_i'$ be the $t_2$-height of the pair $f_2z_i^-\le f_2z_i^+$. By \eqref{eq:chain} these pairs follow each other along a causal chain in
+$X_2$, so $\sum r_i'\le H$, and fewer than $\theta$ of the 1-good indices fail to be \emph{2-good}, i.e.\ $r'_i\le r_0$. For $i$ good in both senses, (G2) in $X_2$ gives
+\begin{align*}
+\tau_2(f_2z_i^-,f_2z_i^+)&\ge\Bigl(\frac{V_2}{c_d(1+Kr_i'^2)}\Bigr)^{1/d}
+\ge(\ell-2s)\Bigl(1-Kr_i^2-\frac{5s}\ell-Kr_i'^2\Bigr)\\ &\ge\ell-7s-K\ell(r_i^2+r_i'^2),
+\end{align*}
+where we used $(1-x)^{1/d}\ge1-x$, $(1+x)^{-1/d}\ge1-x$ and $\prod(1-x_j)\ge1-\sum x_j$ on $[0,1]$. (If a right-hand side is negative the bound is trivial.)
+
+\emph{Summation.} By \eqref{eq:chain} and the reverse triangle inequality, $\tau_2(f_2c,f_2c')$ is at least the sum of these over all good $i$. We lose at most
+$2\theta\ell$ from the bad indices, and $\sum r_i^2\le r_0H$, $\sum r_i'^2\le r_0H$, $Kr_0^2\le\frac12$ give $K\ell\sum(r_i^2+r_i'^2)\le2Kr_0H\ell\le\theta\ell$. So
+\[
+\tau_2(f_2c,f_2c')\ge n\ell-3\theta\ell-7sn\ge\tau-6\theta\ell_0-\frac{7sD}{\ell_0}=\tau-13\sqrt{\theta sD}.\qquad\blacksquare
+\]
+
+\section{Every compact region is controlled}
+\begin{proposition}\label{prop:G2}
+Let $X$ be compact and causally convex in a globally hyperbolic $M$, and $t$ a smooth function with past-directed timelike gradient. Then
+(G1), (G2) hold for some $H,r_0,K$. If in the frame given by $\nabla t$ the geometry has scale $\lambda$ (curvature $\lesssim\lambda^{-2}$, convexity radius
+$\gtrsim\lambda$, derivatives of the unit normal $\lesssim\lambda^{-1}$, lapse comparable to $1$), then $r_0\gtrsim\lambda$, $K\lesssim\lambda^{-2}$ with constants depending on $d$ only.
+\end{proposition}
+\begin{proof}
+(G1) is compactness. Fix a Riemannian metric $h$; $C$ denotes constants depending on $X$. For future causal $v$ over $X$, $dt(v)\ge C^{-1}|v|_h$, so for $p\le q$ in $X$ with height $r$
+every causal curve from $p$ to $q$ has $h$-length $\le Cr$. For $r\le r_0$ small, $J(p,q)$ and all these curves lie in a convex normal neighbourhood of $p$. So $\tau(p,q)$ is the
+length of the unique geodesic from $p$ to $q$. If $p\not\ll q$, then $J(p,q)$ lies on one null geodesic and both sides of (G2) vanish.
+Let $p\ll q=\exp_p(w)$, $\tau=\tau(p,q)$, and let $e_0=-\nabla t/|\nabla t|,e_1,\dots$ be an orthonormal frame at $p$. Then $w$ has components $\le Cr$.
+
+\emph{Boosted frame.} Let $e'$ be an orthonormal frame with $e'_0=w/\tau$, obtained from $e$ by a rotation and a boost with $\gamma=w^0/\tau\le Cr/\tau$. Let $z'$ be the normal coordinates of $e'$, so
+$q=(\tau,0)$. Vectors with $|z'|\le2\tau$ have $e$-components $\le C\gamma\tau\le Cr$, so $B':=\{|z'|<2\tau\}$ is inside the normal neighbourhood. Extend $e,e'$ by parallel transport along
+radial geodesics. In the extended $e$ the curvature components are $\le C$ (at scale $\lambda$: $C\lambda^{-2}$). In $e'$ they are $\le C\gamma^2$, not $\gamma^4$: Riemann is antisymmetric in each
+index pair, and $e_0'\wedge e_1'=e_0\wedge e_1$ while $e'_0\wedge e'_j$ and $e_1'\wedge e_j'$ grow only like $\gamma$.
+
+\emph{Metric in the boosted frame.} For $|v|\le2\tau$ in $e'$-components, $d(\exp_p)_v(u)=J(1)$, with $J''=-R(J,v)v$, $J(0)=0$, $J'(0)=u$. So
+$|J''|\le C\gamma^2\tau^2|J|\le Cr^2|J|$ and $|J(1)-u|\le Cr^2|u|$. Hence on $B'$
+\begin{equation}\label{eq:near}
+|g_{z'}-\eta|\le\varepsilon:=Cr^2 .
+\end{equation}
+
+\emph{The diamond stays in $B'$.} By \eqref{eq:near} causal curves in $B'$ satisfy $|d\vec z'|\le(1+C\varepsilon)dz'^0$. Let $q_\sigma=(\sigma\tau,0)$. The sets $J(p,q_\sigma)$ increase with $\sigma$, shrink to $p$ as
+$\sigma\to0$, and are upper semicontinuous in $\sigma$ by global hyperbolicity. Let $\sigma_*$ be the supremum of the $\sigma\le1$ with $J(p,q_\sigma)\subset B'$. For $\sigma<\sigma_*$ the cone bound gives
+$J(p,q_\sigma)\subset\{0\le z'^0\le\sigma\tau,\ |\vec z'|\le(1+C\varepsilon)z'^0\}\subset\{|z'|\le\frac32\tau\}$ for $r_0$ small. As $J(p,q_{\sigma_*})$ is the closure of
+$\bigcup_{\sigma<\sigma_*}J(p,q_\sigma)$, it obeys the same bound. By upper semicontinuity the inclusion in $B'$ persists beyond $\sigma_*$ if $\sigma_*<1$. So $\sigma_*=1$ and $J(p,q)\subset B'$.
+
+\emph{Volume.} Applying the cone bound from $p$ and from $q$, and noting that $\eta$-straight lines of slope $\le1-C\varepsilon$ are $g$-causal,
+\[
+\{|\vec z'|\le(1-C\varepsilon)\min(z'^0,\tau-z'^0)\}\subset J(p,q)\subset\{|\vec z'|\le(1+C\varepsilon)\min(z'^0,\tau-z'^0)\}.
+\]
+Since $\sqrt{|g|}=1+O(\varepsilon)$, $\Vol(p,q)=c_d\tau^d(1+O(\varepsilon))$, which is (G2). Shrink $r_0$ so that $Kr_0^2\le\frac12$. All constants are those of
+the bounds listed in the statement, which gives the last claim by scaling.
+\end{proof}
+(The closure claim: if $x\in J(p,q_{\sigma_*})$, $x\ne q_{\sigma_*}$, take a causal curve $p\to x\to q_{\sigma_*}$. If $x\ll q_{\sigma_*}$ then $x\ll q_\sigma$ for $\sigma$ near $\sigma_*$. If not,
+$x$ lies on a null geodesic to $q_{\sigma_*}$, and points $x'\ll x$ in $J^+(p)$ near $x$ satisfy $x'\ll q_{\sigma_*}$. Such $x'$ exist if $p\ll x$. If $p\not\ll x$ and $x\not\ll q_{\sigma_*}$, take the points of
+$\partial J^+(p)$ slightly before $x$ on the null geodesic from $p$ to $x$. They are $\ll q_{\sigma_*}$, because the path through $x$ is a broken null geodesic, $p\ll q_{\sigma_*}$ being joined by no unbroken one.)
+
+\begin{remark} (G2) agrees with the known expansion of the volume of a small diamond, whose first corrections are $R\tau^2$ and
+$\mathrm{Ric}(w,w)$. The latter is $O(r^2)$ and not $O(\tau^2)$, so for $d\ge3$ the height $r$ in (G2) cannot be replaced by $\tau$.\end{remark}
+
+\section{Shifting lemma}
+Let $\varphi_u$ be the flow of a future timelike field $T$ with $|T|_h=1$. For $u_1$ small, $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$ is compact and causally convex. $C$, $E$ denote constants depending on $X'$.
+\begin{lemma}\label{lem:shift} For small $u\ge0$ and $p,z\in X'$:
+\begin{itemize}
+\item[(a)] if $p\le z$ then $\varphi_u(p)\le\varphi_{Eu}(z)$;
+\item[(b)] $\tau(\varphi_{-u}p,z)\le\tau(p,z)+C\sqrt u$ and $\tau(p,\varphi_uz)\le\tau(p,z)+C\sqrt u$, if $\varphi_{-u}p$, resp.\ $\varphi_uz$, is in $X'$;
+\item[(c)] $|\tau(x,z)-\tau(x',z')|\le C\sqrt{u}$ if $x,x',z,z'\in X$ and $d_h(x,x'),d_h(z,z')\le u$.
+\end{itemize}\end{lemma}
+\begin{proof}
+For a causal curve $\gamma$ with velocity $v$ and $\beta(s)=\varphi_{u(s)}(\gamma(s))$,
+\begin{equation}\label{eq:beta}
+g(\beta',\beta')\le g(v,v)+C|u||v|_h^2+2u'g(T,d\varphi_uv)+u'^2g(T,T).
+\end{equation}
+For $u$ small, $g(T,d\varphi_uv)\le-C^{-1}|v|_h$ for all future causal $v$.
+
+(a) Take $\gamma$ from $p$ to $z$ and $u'=C^2u|v|_h$, $u(0)=u$. Then $g(\beta',\beta')\le0$. As $h$-lengths of causal curves in $X'$ are bounded, $u(1)\le Eu$. So $\varphi_u(p)\le\varphi_{u(1)}(z)\le\varphi_{Eu}(z)$.
+
+(b) Let $L=\tau(\varphi_{-u}p,z)>0$ and let $\gamma:[0,1]\to X'$ be an affinely parametrized maximizer, $g(v,v)=-L^2$. By the geodesic equation $|v|_h$ varies by a bounded factor, so $|v|_h\le C$.
+With $u(s)=u(1-s)$, $\beta$ runs from $p$ to $z$ and \eqref{eq:beta} gives $g(\beta',\beta')\le-L^2+C'u$. If $L^2\le C'u$ there is nothing to prove. Otherwise $\beta$ is future timelike
+(deform $u$ to $0$) with length $\ge\sqrt{L^2-C'u}\ge L-\sqrt{C'u}$. The second claim is the time-reverse.
+
+(c) For a constant $C$, $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'$, and $d_h(z,z')\le u$ implies $z'\le\varphi_{Cu}z$. So $\tau(x',z')\le\tau(\varphi_{-Cu}x,\varphi_{Cu}z)\le\tau(x,z)+C\sqrt u$ by (b) twice. Exchange the roles.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:poisson}}
+Order is preserved by definition. Sprinkle in $X'$ and restrict to $X$. This does not change counts in $J(p,q)\subset X$. Let $\delta=1/\rho$ and take a $\delta$-net of $X$ for $d_h$, with at most $C\rho^d$ points.
+For $p\le q$ in $X$ and net points $\bar p,\bar q$ within $\delta$, put $p^\pm=\varphi_{\pm C\delta}\bar p$, $q^\pm=\varphi_{\pm C\delta}\bar q$, so that $p^-\le p\le p^+$, $q^-\le q\le q^+$ and
+\[J(p^+,q^-)\subset J(p,q)\subset J(p^-,q^+)\subset X'.\]
+\emph{The outer and inner volumes differ by at most $C/\rho$.} Their difference lies in $J^+(p^-)\setminus J^+(p^+)$ or in $J^-(q^+)\setminus J^-(q^-)$, within $X'$. If $z\in J^+(p^-)\cap X'$ then $\varphi_{2EC\delta}(z)\in J^+(p^+)$ by
+Lemma~\ref{lem:shift}(a), as $p^+=\varphi_{2C\delta}p^-$. So each flow line spends parameter time at most $2EC\delta$ in the first set. Integrating over finitely many flow boxes covering $X'$ gives volume $\le C\delta$. The
+second set is the time-reverse.
+
+\emph{Concentration.} For a Poisson variable $N$ of mean $\mu$ and $x>0$, $|N-\mu|\le\sqrt{2\mu x}+x$ with probability $\ge1-2e^{-x}$. Apply this to the at most $C\rho^{2d}$ outer and inner
+diamonds with $x=(2d+m)\log\rho+C$. With probability $\ge1-\rho^{-m}$ all bounds hold. On this event, with $\mu=\rho \Vol(p,q)$ and $\mu^+\le\mu+C$ the outer mean,
+\[
+\#(C\cap J(p,q))\le\mu^++\sqrt{2\mu^+x}+x\le\mu+\sqrt{2\mu x}+2x+2C ,
+\]
+and likewise from below with the inner diamond. This is \eqref{eq:faith} with $\Lambda=2x+2C=O(\log\rho)$. \hfill$\blacksquare$
+
+Corollary~\ref{cor:prob} follows, since Theorem~\ref{thm:main} is deterministic once $f_1$ is faithful.
+
+\section{Proofs of Theorems~\ref{thm:GH} and~\ref{thm:rigid}}
+\begin{proof}[Proof of Theorem~\ref{thm:GH}]
+Let $u=s/\kappa$, small if $\Lambda/\rho$ is. For $x\in X_i$ take $p,q$ from thickness. By (G2), $\rho \Vol(p,q)\ge\frac12\rho c_ds^d=3\Lambda$, so $J(p,q)$ contains an element: every point of $X_i$ is within $h$-distance $u$ of
+$f_i(C)$. Let $R$ be the set of $(x,y)$ for which some $c\in C$ has $d_{h_1}(x,f_1c)\le u$, $d_{h_2}(y,f_2c)\le u$. It is a correspondence, and by Lemma~\ref{lem:shift}(c) and Theorem~\ref{thm:main} its distortion is at most
+$13\sqrt{HDs/r_0}+C\sqrt u\le C_*\sqrt s$, up to renaming $C_*$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+Theorem~\ref{thm:GH} gives correspondences $R_n$ with distortion $\to0$; replace them by their closures. A subsequence converges in the Hausdorff sense in the compact $X_1\times X_2$ to a closed $R$ that projects onto both factors. As $\tau_i$ is
+continuous, $R$ has distortion $0$: $\tau_1(x,x')=\tau_2(y,y')$ for $(x,y),(x',y')\in R$.
+
+Let $x\in\operatorname{int}X_1$, $(x,y)\in R$. Choose $x_-\ll x\ll x_+$ in $X_1$ and partners $y_\pm$. Then $y_-\ll y\ll y_+$, so $y$ lies in the open set $I^+(y_-)\cap I^-(y_+)\subset X_2$: $y$ is interior. If also $(x,\tilde y)\in R$, then
+$\tau_2(y,\cdot)=\tau_2(\tilde y,\cdot)$ and $\tau_2(\cdot,y)=\tau_2(\cdot,\tilde y)$ on $X_2$, since every point of $X_2$ has a partner. Points $y_k\ll y$, $y_k\to y$ satisfy $y_k\ll\tilde y$, so $y\le\tilde y$. Using points in the future of $y$, $\tilde y\le y$. So $y=\tilde y$.
+Thus $R$ defines a map $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$, which by symmetry is bijective, and $\tau_2(\phi x,\phi x')=\tau_1(x,x')$. The interiors are causally convex: if $p,q\in\operatorname{int}X_i$ then $J(p,q)\subset I^+(p_-)\cap I^-(q_+)\subset X_i$ for some
+$p_-\ll p$, $q_+\gg q$ in $X_i$. So $\tau_i$ restricted to them is their own Lorentzian distance, and they are strongly causal. By the Hawking--King--McCarthy theorem
+\cite[Thm.~4.17]{BEE}, \cite{HKM} a distance-preserving bijection of strongly causal spacetimes is a smooth isometry.
+\end{proof}
+
+\section{What this does and does not settle}
+\paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
+region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
+The informal conjecture has the same clause: the geometry must not vary near the discreteness scale.
+
+\paragraph{Relation to other work.} M\"uller \cite{Muller} and Braun \cite{Braun} treat the infinite-density or full-statistics limit. Mondino and S\"amann \cite{MS} prove uniqueness of
+limits, assuming that the chain-length spaces converge. M\"uller \cite{Muller} also proves a finite version for a distance built from volumes of pasts and futures, which does not control proper time uniformly. The closest result is Madsen's preprint \cite{Madsen}. It claims a
+diffeomorphism $\Phi$ with $\Phi^*g_2\approx g_1$, a stronger type of conclusion, but assumes in addition that longest chains approximate proper time (its condition F3) and leaves open whether order and number suffice.
+For the conclusion reached here they do. We also could not follow one step there: Remark~3.5 takes the images in $M_2$ of the anchors chosen in $M_1$ to be close to the same ideal configuration, whereas Lemma~4.1 only provides
+some elements near it in each spacetime separately. The present proof does not use that paper.
+
+\paragraph{What remains open.}
+\begin{enumerate}
+\item The conclusion is closeness of Lorentzian distances. A bound on $\Phi^*g_2-g_1$ in $C^0$ or better, with a rate and order and number only, is not proved here.
+\item The regions are compact and the constants degrade with $H/r_0$. Nothing is said about whole non-compact spacetimes at fixed $\rho$.
+\item Equal dimension and equal $\rho$ are assumed.
+\item The exponent $1/(2d)$ is what the method gives. It is not claimed to be optimal.
+\item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
+\bibitem{HKM} S. Hawking, A. King, P. McCarthy, A new topology for curved space-time which incorporates the causal, differential, and conformal structures, \emph{J. Math. Phys.} 17 (1976).
+\bibitem{BEE} J. Beem, P. Ehrlich, K. Easley, \emph{Global Lorentzian Geometry}, 2nd ed., Marcel Dekker, 1996.
+\bibitem{Muller} O. M\"uller, On the Hauptvermutung of causal set theory, arXiv:2503.01719.
+\bibitem{Braun} M. Braun, Spacetime reconstruction by order and number, arXiv:2507.01907.
+\bibitem{MS} A. Mondino, C. S\"amann, Lorentzian Gromov--Hausdorff convergence and pre-compactness, arXiv:2504.10380.
+\bibitem{Madsen} N. Madsen, On the uniqueness of embeddings of causal sets, arXiv:2607.05840.
+\end{thebibliography}
+\end{document}
