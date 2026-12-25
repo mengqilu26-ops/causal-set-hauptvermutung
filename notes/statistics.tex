@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathcal G}\newcommand{\Vol}{V}\newcommand{\TV}{\mathrm{TV}}\newcommand{\E}{\mathbb E}
+\title{How many points tell two spacetimes apart?\\ A statistical Hauptvermutung}
+\author{Working note for the causal set project, not peer reviewed}\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Sprinkle points at density $\rho$ into a compact spacetime region and keep only their causal order. We show, uniformly over regions of bounded geometry and volume: (A) if the laws of the random orders from two regions are not almost
+perfectly distinguishable, then the metrics agree up to $\rho^{-1/2+\delta}$, in every $C^m$, away from the boundary. So about $\varepsilon^{-2-\delta}$ points suffice to separate regions at distance $\varepsilon$. (B) The exponent $2$ is sharp, but it is not attained: no bound $C\rho^{-1/2}$ holds
+in dimension $d\ge3$, and the $\delta$ in the paper's optimal-rate theorem cannot be dropped either. (C) Light cones are easier to see than volumes, at least against a conformally flat region (this is an upper bound, with no matching lower bound). If one region is conformally flat, the Weyl tensor of the other (Cotton tensor for $d=3$) is at most $\rho^{-2/3+\delta}$, so $\varepsilon^{-3/2-\delta}$ points
+detect a Weyl tensor of size $\varepsilon$.
+\end{abstract}
+
+\section{Setting}
+``The paper'' is version 3 of \emph{A finite-density Hauptvermutung for compact regions}. We use its notation: the class $\G$ of regions of bounded geometry (its Definition 6; $d$ is fixed), $(\rho,\Lambda)$-faithful embeddings (its Definition 2), $X^\kappa$ for the points of $X$ at $h$-distance $\ge\kappa$ from the complement, and its Theorem 9
+(optimal rate). $C$ denotes constants of the class.
+
+\emph{Volume bound.} $\G$ bounds the height of a region but not its spatial extent, so it does not bound volume. Uniform probabilities need this. Let $\G_{\mathcal V}$ be the set of $X\in\G$ with $\mathrm{vol}(X')\le\mathcal V$, $X'$ being the enlarged region in the definition of $\G$. Constants below may also depend on $\mathcal V$.
+
+Let $P^\rho_X$ be the law, on isomorphism classes of finite orders, of a Poisson sprinkling of $X$ at density $\rho$, and $P^{(n)}_X$ that of $n$ independent uniform points. $\TV$ is total variation distance. The best test between two laws has error probabilities adding up to $1-\TV$. For $m\ge0$ put
+\[
+D_{\kappa,m}(X_1,X_2)=\inf_\Phi\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)},
+\]
+the infimum being over smooth open embeddings $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ ($=\infty$ if there is none).
+
+\begin{lemma}[Uniformly faithful sprinklings]\label{lem:unif}
+There are $C_0,c_0>0$ such that for all $X\in\G_{\mathcal V}$, $\rho\ge2$ and $\Lambda\ge C_0\log\rho$, a Poisson sprinkling of $X$ at density $\rho$ is $(\rho,\Lambda)$-faithful with probability at least $1-e^{-c_0\Lambda}$. If $\mathrm{vol}(X)=1$, the same holds for $n=\rho$ independent uniform points.
+\end{lemma}
+\begin{proof}
+We follow the proof of the paper's Theorem 4 and track constants. Let $S$ be a maximal $\rho^{-1}$-separated subset of $X$ for $d_h$ (for $\rho$ below a constant of the class the claim holds after enlarging $C_0$: with $\Lambda$ large, \eqref{F} can fail only if the total number of points exceeds $\Lambda$, a Poisson tail). Points within $cu_1$ of $X$ lie in $X'$, so the disjoint balls of radius
+$\frac1{2\rho}$ about $S$ lie in $X'$ and have volume $\ge c\rho^{-d}$. Hence $|S|\le C\mathcal V\rho^d$. That proof squeezes every $J(p,q)$, $p\le q$ in $X$, between two diamonds from a family of at most $C\rho^{2d}$, whose volumes inside $X$ differ from that of $J(p,q)$ by at most $C/\rho$: this uses the shifting lemma, whose constants are uniform, and at most $C\mathcal V$ flow boxes.
+Bernstein's inequality $P(|N-\mu|>\sqrt{2\mu x}+x)\le2e^{-x}$ holds for Poisson and binomial $N$. Take $x=\Lambda/4$. Outside an event of probability $C\rho^{2d}e^{-\Lambda/4}\le e^{-c_0\Lambda}$ all these diamonds obey it, and then, with $\mu=\rho\Vol(p,q)$,
+\begin{equation}\label{F}
+|\#J(p,q)-\mu|\le\sqrt{2(\mu+C)x}+x+C\le\sqrt{\Lambda\mu}+\Lambda.\qedhere
+\end{equation}
+\end{proof}
+
+\section{Close statistics force close spacetimes}
+\begin{theorem}[A]\label{thm:A}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,\frac12)$. There are $C,c,\rho_0>0$ depending only on $\G,\mathcal V,\kappa,m,\delta$ such that for $X_1,X_2\in\G_{\mathcal V}$:
+\begin{itemize}
+\item[(i)] If $\rho\ge\rho_0$ and $\TV(P^\rho_{X_1},P^\rho_{X_2})<1-2\rho^{-1}$, then $D_{\kappa,m}(X_1,X_2)\le C\rho^{-1/2+\delta}$.
+\item[(ii)] If $D_{\kappa,m}(X_1,X_2)\ge\varepsilon$, $0<\varepsilon\le1$, and $\rho\ge C\varepsilon^{-2-\delta}$, then $1-\TV(P^\rho_{X_1},P^\rho_{X_2})\le2\exp(-c\,\rho\,\varepsilon^{2+\delta})$.
+\item[(iii)] (One sample suffices.) If $\rho\ge\rho_0$, then with probability at least $1-\rho^{-1}$ a sprinkling $\mathcal C$ of $X_1$ has this property: every $X_2\in\G_{\mathcal V}$ in which $\mathcal C$ has a $(\rho,C\log\rho)$-faithful embedding satisfies $D_{\kappa,m}(X_1,X_2)\le C\rho^{-1/2+\delta}$.
+\end{itemize}
+If $X_1,X_2$ have unit volume, the same holds for $P^{(n)}$ with $\rho=n$.
+\end{theorem}
+\begin{proof}
+Let $A_i(\Lambda)$ be the set of finite orders with a $(\rho,\Lambda)$-faithful embedding in $X_i$. If $A_1\cap A_2=\emptyset$, Lemma~\ref{lem:unif} gives $\TV\ge P_1(A_1)-P_2(A_1)\ge P_1(A_1)-(1-P_2(A_2))\ge1-2e^{-c_0\Lambda}$. If $A_1\cap A_2\ne\emptyset$ and $\Lambda/\rho\le\varepsilon_*$, the paper's Theorem 9 gives $D_{\kappa,m}\le C(\Lambda/\rho)^{1/2-\delta'}$
+for any chosen $\delta'>0$. (i) Take $\Lambda=C\log\rho$ with $c_0\Lambda\ge\log\rho$ and $\delta'<\delta$. (ii) Let $(\frac12-\delta')(2+\delta)>1$ and $\Lambda=c_1\rho\varepsilon^{2+\delta}$. For $c_1$ small, sharing would give $D_{\kappa,m}<\varepsilon$, so $A_1\cap A_2=\emptyset$. The condition $\Lambda\ge C_0\log\rho$ holds for $\rho\ge C\varepsilon^{-2-2\delta}$; rename $\delta$.
+(iii) is the same argument for the single event $\mathcal C\in A_1$. For $P^{(n)}$ use the last part of the lemma.
+\end{proof}
+Part (i) is much stronger than ``equal laws imply isometric'' (the exact statement, Bombelli's conjecture): \emph{an overlap of the laws as small as $2/\rho$ already forces closeness}. The test in (ii) is ``does the order embed faithfully in $X_1$?''. By (iii) it does not need to know $X_2$.
+In different dimensions the paper's Proposition 10 plays the same role: if one of the regions is long compared with the discreteness length, no order is faithful in both, and $1-\TV\le2/\rho$.
+
+\section{The exponent 2 is sharp, and is not attained}
+Let $J\subset\R^d$ be the flat causal diamond of unit duration with vertical axis, and for a unit vector $e\in\R^{d-1}$
+\[g_{a,k,e}=(1+a\cos(k\,e\cdot\vec x))^{2/d}\eta .\]
+Assume $\G_{\mathcal V}$ \emph{leaves room for waves}: for each $k$ there is $a(k)>0$ with $(J,g_{a,k,e})\in\G_{\mathcal V}$ for $|a|\le a(k)$. This holds if $B_j\ge(cj)^{j}$ with $c$ large enough, for instance.
+\begin{lemma}\label{lem:sep}
+For $\kappa$ small there are $k_0,c>0$ such that $D_{\kappa,0}((J,\eta),(J,g_{a,k,e}))\ge c\,a$ for all $k\ge k_0$, $0<a\le\frac12$. Here $c$ does not depend on $k$.
+\end{lemma}
+\begin{proof}
+Let $\Phi$ have $\|\Phi^*g_2-\eta\|_{C^0(J^\kappa)}\le e$, where we may assume $e\le e_0$ small. Fix diamonds $J_0=J(p_0,q_0)$ and $J_0^+$, vertical, with $J_0\subset\operatorname{int}J_0^+\subset J^\kappa$.
+
+\emph{Diamonds lift.} Let $p\in J_0$, and let $q'$ run along a timelike segment of bounded boost in $J_0$ from $p$ to $q$. As long as $J_2(\Phi p,\Phi q')\subset\Phi(\operatorname{int}J_0^+)$, causal curves from $\Phi p$ to $\Phi q'$ lift to curves that are causal for a metric within $e$ of $\eta$, so they lie in a slightly widened $J_\eta(p,q')$, inside a fixed compact part of $\operatorname{int}J_0^+$. By upper semicontinuity of
+$J_2$ the inclusion persists for slightly larger $q'$, and it is closed by the uniform bound. So it holds for $q'=q$. Consequently, for $p\le q$ in $J_0$ with $\tau_\eta(p,q)\ge c$, comparison with cones and lengths of $\eta$ gives
+\[|\Vol_2(\Phi p,\Phi q)-\Vol_\eta(p,q)|\le Ce,\qquad|\tau_2(\Phi p,\Phi q)-\tau_\eta(p,q)|\le Ce .\]
+As $\Vol_\eta=c_d\tau_\eta^d$, all pairs $y=\Phi p$, $y'=\Phi q$ of this kind satisfy $|\Vol_2(y,y')-c_d\tau_2(y,y')^d|\le Ce$.
+
+\emph{A bad pair.} $\Phi(\operatorname{int}J_0^+)$ contains $J_2(\Phi p_0,\Phi q_0)$, which is a flat diamond as a set, of duration $\ge c$ inside $J$. So its boost is bounded, it contains a Euclidean ball of fixed radius, and for $k\ge k_0$ it contains $y,y'$ on a vertical line with $k\,e\cdot\vec x\in2\pi\mathbb Z$, at flat distance $\ell\ge c$. (Replace $J_0$ by $J_0^+$ and enlarge once more, so that the first part applies to their preimages $p,q$. We need $\tau_\eta(p,q)\ge c/2$ there. The vertical segment from $y$ to $y'$ lifts to a curve from $p$ to $q$ that is causal for a metric within $e$ of $\eta$ and has length at least $c$ in it. Its Euclidean length is at most $C$, so $\tau_\eta(p,q+Ce\,\partial_t)\ge c-C\sqrt e$, and for $e_0$ small the shifting lemma gives $\tau_\eta(p,q)\ge c/2$.) Then $\tau_2(y,y')\ge(1+a)^{1/d}\ell$, while by the paper's
+wave lemma (Lemma 20) $|\Vol_2(y,y')-c_d\ell^d|\le Cak^{-d/2}$. So $c_d\tau_2^d-\Vol_2\ge a(c_d\ell^d-Ck^{-d/2})\ge ca$ for $k\ge k_0$. Hence $e\ge ca$.
+\end{proof}
+
+\begin{theorem}[B]\label{thm:B}
+Let $\G_{\mathcal V}$ leave room for waves.
+\begin{itemize}
+\item[(i)] For $d\ge2$ there is $c>0$ such that for all small $\varepsilon$ there are $X_1,X_2\in\G_{\mathcal V}$ with $D_{\kappa,0}(X_1,X_2)\ge\varepsilon$ and $\TV(P^\rho_{X_1},P^\rho_{X_2})\le\frac14$ for all $\rho\le c\,\varepsilon^{-2}$.
+\item[(ii)] For $d\ge3$ there are $\rho_j\to\infty$ and pairs with $\rho_j^{1/2}D_{\kappa,0}(X_1,X_2)\to\infty$ but $\TV(P^{\rho_j}_{X_1},P^{\rho_j}_{X_2})\to0$.
+\item[(iii)] For $d\ge2$ there are $\rho_j\to\infty$, $\Lambda_j=C\log\rho_j$ and pairs that share $(\rho_j,\Lambda_j)$-faithful causal sets, with $(\Lambda_j/\rho_j)^{-1/2}D_{\kappa,0}(X_1,X_2)\to\infty$. So $\delta$ cannot be replaced by $0$ in the paper's Theorem 9.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+All metrics $g_{a,k,e}$ have the order of $\eta$. So the order of a sprinkling is the same function of the points in each case, and $\TV$ of the laws of orders is at most $\TV$ of the laws of the point sets in $J$. These are Poisson with intensities $\rho$ and $\rho(1+a\psi_e)$, $\psi_e=\cos(k\,e\cdot\vec x)$. For the likelihood ratios $L_e$ with respect to the flat law $\E_0$,
+\begin{equation}\label{chi}
+\E_0[L_eL_{e'}]=\exp\Bigl(\rho a^2\int_J\psi_e\psi_{e'}\Bigr),\qquad \TV\le\tfrac12\bigl(\E_0[L^2]-1\bigr)^{1/2}.
+\end{equation}
+(i) Fix $k=k_0$ and $a=C\varepsilon$, and use \eqref{chi} with $e=e'$ and Lemma~\ref{lem:sep}.
+
+(ii) Rotations about the axis of $J$ are isometries of $(J,\eta)$ carrying $g_{a,k,e}$ to $g_{a,k,e'}$. So all $e$ give the same law of orders, which is also the law obtained from the mixture $\bar L=\int L_e\,de$ over the unit sphere $S^{d-2}$. By the wave lemma $\int_J\psi_e\psi_{e'}\le C(1+k\theta)^{-d/2}$, $\theta$ being the angle between $e$ and $\pm e'$ (write the product as a sum of two cosines). Let $L:=\rho a^2$.
+Splitting at $k\theta=M:=(CL)^{2/d}+1$,
+\[
+\E_0[\bar L^2]-1\le C e^{CL}\Bigl(\frac Mk\Bigr)^{d-2}+CL\int_0^{\pi/2}(1+k\theta)^{-d/2}\theta^{d-3}\,d\theta .
+\]
+With $L=c\log k$, $c$ small, this tends to $0$ as $k\to\infty$. Now choose $k_j\to\infty$ and then $\rho_j$ so large that $a_j=(c\log k_j/\rho_j)^{1/2}\le a(k_j)$. By Lemma~\ref{lem:sep} $D_{\kappa,0}\ge c'(\log k_j/\rho_j)^{1/2}$.
+
+(iii) By the paper's Section 11, every $(\rho,\Lambda)$-faithful set for $\eta$ is $(\rho,5\Lambda)$-faithful for $g_{a,k,e}$ if $a\le\frac1{2A_d}(\Lambda/\rho)^{1/2}k^{d/2}$. By Lemma~\ref{lem:unif} such sets exist for $\Lambda=C\log\rho$. Take equality, $k_j\to\infty$, and $\rho_j$ so large that $a\le a(k_j)$. Then $D_{\kappa,0}\ge c\,k_j^{d/2}(\Lambda_j/\rho_j)^{1/2}$.
+\end{proof}
+Let $N(\varepsilon)$ be the least number of points (density, for unit-size regions) from which \emph{every} two members of $\G_{\mathcal V}$ at distance $D_{\kappa,0}\ge\varepsilon$ can be told apart with error $\le\frac13$. Theorems \ref{thm:A} and \ref{thm:B} say
+\[
+c\,\varepsilon^{-2}\le N(\varepsilon)\le C_\delta\,\varepsilon^{-2-\delta},\qquad\text{and for }d\ge3\quad \limsup_{\varepsilon\to0}\varepsilon^2N(\varepsilon)=\infty .
+\]
+The effect in (ii) is that one does not know in which direction to look for the wave.
+
+\section{Light cones are easier to see than volumes}
+The hard examples above change only the volume, not the order. Here we show that a change of the light cones shows up at a smaller number of points. The mechanism: an element is located by \emph{counting} only up to $\rho^{-1/2}$, but its light cone passes between other elements at distances about $\rho^{-1}$. Position errors can be cancelled by weighting pairs like a self-stressed framework of light rays.
+
+\begin{theorem}[C]\label{thm:C}
+Let $d\ge3$, $\kappa,\delta>0$. There are $C,\rho_0$ depending only on $\G,\mathcal V,\kappa,\delta$ such that the following holds for $\rho\ge\rho_0$. Let $X_1\in\G_{\mathcal V}$ be conformally flat. With probability at least $1-\rho^{-1}$ a sprinkling $\mathcal C$ of $X_1$ has the property: for every $X_2\in\G_{\mathcal V}$ in which $\mathcal C$ has a $(\rho,C\log\rho)$-faithful embedding,
+\[
+\sup_{X_2^\kappa}|W(g_2)|\le C\rho^{-2/3+\delta},
+\]
+$W$ being the Weyl tensor if $d\ge4$ and the Cotton tensor if $d=3$.
+\end{theorem}
+\begin{corollary}\label{cor:C}
+Let $X_1,X_2\in\G_{\mathcal V}$, $X_1$ conformally flat and $|W(g_2)|\ge\varepsilon$ somewhere in $X_2^\kappa$. If $\rho\ge C\varepsilon^{-3/2-\delta}$, then $\TV(P^\rho_{X_1},P^\rho_{X_2})\ge1-2/\rho$. One test works for all such pairs at once.
+\end{corollary}
+\begin{proof}
+Let $A$ be the set of orders that have, in some conformally flat $X\in\G_{\mathcal V}$, a faithful embedding whose image has property (N) below. By the proof of Theorem~\ref{thm:C}, $P_{X_1}(A)\ge1-1/\rho$, and no order in $A$ embeds faithfully in $X_2$. So $P_{X_2}(A)\le1/\rho$ by Lemma~\ref{lem:unif}.
+\end{proof}
+
+\subsection{Property (N)}
+On a conformally flat $X_1$ there are, around each point of $X_1^{\kappa'}$, charts on balls $B$ of a uniform radius $R$ in which $g_1=\Omega^2\eta$, with uniform bounds. (For vanishing Weyl and Cotton tensor the equation $\nabla_b\omega_c=\omega_b\omega_c-\frac12|\omega|^2g_{bc}+P_{bc}$, $P$ the Schouten tensor up to sign convention, is integrable. Solve it along rays with $\omega=0$ at the centre. Then $\omega=du$, $e^{2u}g_1$ is flat, and its normal coordinates have uniform bounds.) Finitely many such balls, at most $C$,
+cover $X_1^{\kappa'}$. We take $R$ so small that causality between points of $B$ is that of $\eta$, for $g_1$, and that of the normal neighbourhood, for the other metric below. Put $\mu=\Omega^d\,dx$, and for $x,z\in B$ let $w=z-x=(w^0,\vec w)$, $q=\frac12\eta(w,w)$. With
+\[\sigma:=\rho^{-2/3},\]
+let $1_-(x,z)$, $1_+(x,z)$ be the indicators of $w^0>0$, $|\vec w|\in[R/8,R/4]$ and $-\sigma\le q\le0$, respectively $0<q\le\sigma$. Let $M$ be large, depending on $d$ only. Write $x_c$ for the image of $c\in\mathcal C$.
+
+\emph{(N): for all $F\in C^M$ with support in $B$, resp.\ $B\times B$, all $c$ with $x_c\in B$ and both signs,}
+\begin{align*}
+\Bigl|\sum_{c'}F(x_{c'})-\rho\!\int\!F\,d\mu\Bigr|&\le C(\rho\log\rho)^{1/2}\|F\|_{C^M},\\
+\Bigl|\sum_{c'}1_\pm F(x_c,x_{c'})-\rho\!\int1_\pm F(x_c,z)\,d\mu(z)\Bigr|&\le C(\rho\sigma\log\rho)^{1/2}\|F\|_{C^M},
+\end{align*}
+\emph{and the same with the two arguments exchanged.}
+\begin{lemma} (N) holds with probability at least $1-\rho^{-2}$ for $\rho\ge\rho_0$.\end{lemma}
+\begin{proof}
+Expand $F$ in a Fourier series on a cube containing $B$ or $B\times B$. The coefficients are $\le C\|F\|_{C^M}|j|^{-M}$, so it is enough to have the bounds for all characters $e_j$, times a fixed cutoff function, with an extra factor $1+\log(1+|j|)$ on the right. For one $j$ and one point $x_c$, given $x_c$ the other points are again Poisson (Mecke's formula). The integral of $1_\pm$ is of order $\rho\sigma=\rho^{1/3}\gg\log\rho$, so Bernstein's inequality with
+$x=C(\log\rho+\log(1+|j|))$ gives the bound, except with probability $\rho^{-C'}(1+|j|)^{-C'}$. Sum over $j$, over the expected number $\le\rho\mathcal V$ of points and over the balls.
+\end{proof}
+
+\subsection{Balanced weights on light rays}
+\begin{lemma}\label{lem:stress}
+Let $T^{ab}$ be smooth, symmetric, supported in $\frac12B$, with $\eta_{ab}T^{ab}=0$. There is a smooth $\omega(x,\vec w)$, supported in $|\vec w|\in[R/8,R/4]$, $x\in B$, with $\|\omega\|_{C^M}\le C\|T\|_{C^{M+1}}$, such that, with $w=(|\vec w|,\vec w)$, for every symmetric tensor field $h$
+\begin{equation}\label{rep}
+\iint\omega(x,\vec w)\Bigl[\int_0^1h_{x+uw}(w,w)\,du\Bigr]\frac{d\vec w}{|\vec w|}\,dx=\int h_{ab}T^{ab}\,dx .
+\end{equation}
+If moreover $\partial_aT^{ab}=0$, then for every $z$
+\begin{equation}\label{eq:bal}
+\int\bigl[\omega(z-w,\vec w)-\omega(z,\vec w)\bigr]\,w\,\frac{d\vec w}{|\vec w|}=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\vec w=t\hat n$, $n=(1,\hat n)$, so $d\vec w/|\vec w|=t^{d-3}dt\,d\hat n$ and the bracket is $t\int_0^th_{x+\varsigma n}(n,n)d\varsigma$. The map $S\mapsto\int S(n,n)\,n\otimes n\,d\hat n$ on trace-free symmetric tensors takes trace-free values and is injective: pairing the image with $S$ gives $\int S(n,n)^2d\hat n$, and a quadratic form that vanishes on null vectors is a multiple of $\eta$.
+So there is $\psi(y,\hat n)=S_y(n,n)$, depending linearly on $T(y)$, with $\int\psi(y,\hat n)\,n\otimes n\,d\hat n=T(y)$. Let $b\ge0$ be a bump function on $[R/8,R/4]$ with $\int b=1$, and set
+\begin{equation}\label{eq:om}
+\omega(x,t\hat n)\,t^{d-2}:=-\partial_t\bigl[b(t)\,\psi(x+tn,\hat n)\bigr].
+\end{equation}
+Integrating by parts in $t$, the left side of \eqref{rep} is $\iiint b(t)\psi(x+tn,\hat n)h_{x+tn}(n,n)\,dt\,dx\,d\hat n$. Shift $x$ by $tn$ to get $\int h_{ab}T^{ab}$. If $h_{ab}=\partial_a\xi_b+\partial_b\xi_a$, then $\int_0^1h_{x+uw}(w,w)du=2\eta(w,\xi(x+w)-\xi(x))$ and the right side of \eqref{rep} vanishes when $T$ is divergence-free. As $\xi$ is arbitrary, \eqref{eq:bal} follows.
+\end{proof}
+Equation \eqref{eq:bal} says that at each point the ``forces'' $\omega w$ along the light rays balance.
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+We may take $\delta$ small. ``$\delta$'' below may change by fixed factors. Let $f_1$ be the sprinkling, which is faithful and has (N) with probability $\ge1-\rho^{-1}$, and $f_2:\mathcal C\to X_2$ faithful, $\Lambda=C\log\rho$.
+
+\emph{Step 1. A priori bounds.} The paper's Theorem 9 gives $\Phi$ on a neighbourhood of $X_1^{\kappa'}$ with $\|\Phi^*g_2-g_1\|_{C^{m}}\le C\rho^{-1/2+\delta}$ and $|\xi_c|\le C\rho^{-1/2+\delta}$, where $y_c:=\Phi^{-1}(f_2c)=x_c+\xi_c$ in a chart. Its image contains $X_2^\kappa$ if $\kappa'$ is small: let $v\in X_2^\kappa$. There are $a,b,c\in\mathcal C$ with $f_2c$ within $Cs$ of $v$ and $\tau_2(f_2a,f_2c),\tau_2(f_2c,f_2b)\ge c_\kappa$. By the paper's
+Theorem 3 the same holds in $X_1$ with $c_\kappa/2$, and $J(f_1a,f_1b)\subset X_1$, so $f_1c$ has $h$-distance at least $2\kappa'$ from the complement of $X_1$. As $\Phi f_1c$ is near $f_2c$, hence near $v$, and $\Phi$ is a diffeomorphism on balls of uniform radius, $v$ is in the image.
+
+A causal curve between two points of a small ball stays in a slightly larger chart ball, so the local order may be used. In a chart ball $B$ let $\hat g:=\Omega^{-2}\Phi^*g_2=\eta+h$. Then $\|h\|_{C^m}\le C\rho^{-1/2+\delta}$ for any fixed $m$, $\hat g$ has the causal order of $\Phi^*g_2$, and as the Weyl tensor (with one index up) and, for $d=3$, the Cotton tensor are conformally invariant and vanish for $\eta$,
+\begin{equation}\label{eq:W}
+W(g_2)\circ\Phi=W_{\rm lin}(h)+O(\rho^{-1+2\delta}).
+\end{equation}
+
+\emph{Step 2. Shared order gives one-sided inequalities.} Half the squared $\hat g$-interval from $y_c$ to $y_{c'}$ is the critical value of the energy, so evaluating on straight lines costs only a quadratic error:
+\[
+\tfrac12\mathrm{dist}^2_{\hat g}(y_c,y_{c'})=q+\Delta_{cc'}+O(\rho^{-1+2\delta}),\qquad \Delta_{cc'}=\tfrac12\!\int_0^1\!h_{x_c+uw}(w,w)\,du+\eta(w,\xi_{c'}-\xi_c),
+\]
+where $w=x_{c'}-x_c$, $q=\frac12\eta(w,w)$. For the pairs in question $c\preceq c'$ is equivalent to $q\le0$ and also to the left side being $\le0$. As $\rho^{-1+2\delta}\ll\sigma$,
+\[
+\Delta_{cc'}\le2\sigma\ \text{ if }1_-(x_c,x_{c'})=1,\qquad \Delta_{cc'}\ge-2\sigma\ \text{ if }1_+(x_c,x_{c'})=1 .
+\]
+
+\emph{Step 3. A weighted sum.} Let $\Psi$ be a smooth tensor field supported in $\frac12B$ with the symmetries of a Weyl tensor, all traces zero, $\|\Psi\|_{C^{M+4}}\le1$, and $T^{bd}=\partial_a\partial_c\Psi^{abcd}$. $T$ is symmetric, trace-free and divergence-free, and $\int h_{bd}T^{bd}=c_*\int\langle\Psi,W_{\rm lin}(h)\rangle$, $c_*\ne0$. For $d=3$ let instead $T$ be the linearized Cotton--York tensor of a symmetric trace-free $\Psi$. It is again symmetric, trace-free and divergence-free, and
+the operator is formally self-adjoint. Take $\omega$ from Lemma~\ref{lem:stress}, and a smooth cutoff $\theta(x,\vec w)\ge|\omega|$, $\theta\le C$. With $\Omega_{xz}=\Omega(x)^d\Omega(z)^d$ let
+\[
+K=\Omega_{xz}^{-1}\bigl[(\theta+\omega)1_--(\theta-\omega)1_+\bigr],\qquad \mathcal S=\sum_{c,c'}K(x_c,x_{c'})\Delta_{cc'} .
+\]
+The coefficients of $1_-$ and of $1_+$ in brackets are $\ge0$ and $\le C$. By Step 2 and (N), $\mathcal S\le C\sigma\cdot\#\{\text{pairs in the shells}\}\le C\rho^2\sigma^2$.
+
+\emph{Step 4. Mean values.} For fixed $x$ and $w^0>0$, $dz=d\vec w\,dq/w^0$. So for smooth $F$
+\begin{equation}\label{eq:shell}
+\int\bigl[(\theta+\omega)1_--(\theta-\omega)1_+\bigr]F\,dz=2\sigma\int\omega F\big|_{q=0}\frac{d\vec w}{|\vec w|}+O(\sigma^2\|F\|_{C^1}),
+\end{equation}
+because the parts with $\theta$ cancel to first order. The same holds with $z$ fixed.
+
+\emph{The part of $\mathcal S$ containing $h$.} Here $F=\frac12\int_0^1h(w,w)du$, $\|F\|_{C^M}\le C\rho^{-1/2+\delta}$. Apply (N) to the sum over $c'$, then to the sum over $c$ of the resulting smooth function, and use \eqref{rep}. This part is
+\[
+\rho^2\sigma\int h_{ab}T^{ab}dx+O\bigl(\rho^{-1/2+\delta}\bigr)\Bigl[\rho^2\sigma^2+\rho(\rho\sigma\log\rho)^{1/2}+\rho\sigma(\rho\log\rho)^{1/2}\Bigr].
+\]
+
+\emph{The part containing $\xi$.} It equals $\sum_c\xi_c\cdot v_c$ with
+\[v_c=\sum_{c'}\bigl[K(x_{c'},x_c)(x_c-x_{c'})-K(x_c,x_{c'})(x_{c'}-x_c)\bigr]^\flat .\]
+By (N) and \eqref{eq:shell}, $v_c=2\rho\sigma\,\Omega(x_c)^{-d}\,\bar v(x_c)+O(\rho\sigma^2+(\rho\sigma\log\rho)^{1/2})$, where $\bar v$ is the left side of \eqref{eq:bal}, so $\bar v=0$. Nothing is known about how $\xi_c$ varies with $c$, but nothing is needed:
+\[
+\Bigl|\sum_c\xi_c\cdot v_c\Bigr|\le C\rho\cdot\rho^{-1/2+\delta}\bigl(\rho\sigma^2+(\rho\sigma\log\rho)^{1/2}\bigr).
+\]
+
+\emph{Step 5. Conclusion.} Divide by $\rho^2\sigma$. As $\sigma=\rho^{-2/3}$, $(\rho\sigma)^{-1/2}=\rho^{-1/6}$, and
+\[
+\int h_{ab}T^{ab}\,dx\le C\Bigl(\sigma+\rho^{-1/2+\delta}\bigl[\sigma+(\rho\sigma)^{-1/2}(\log\rho)^{1/2}\bigr]\Bigr)\le C\rho^{-2/3+2\delta}.
+\]
+Replacing $\Psi$ by $-\Psi$ bounds the absolute value. So $|\int\langle\Psi,W_{\rm lin}(h)\rangle|\le C\rho^{-2/3+2\delta}\|\Psi\|_{C^{M+4}}$ for all $\Psi$ as above, with fixed $M$. Since $W_{\rm lin}(h)$ is bounded in every $C^k$, testing with bumps of width $r=\rho^{-\delta_1}$ at a point of $\frac14B$ gives $|W_{\rm lin}(h)|\le C(r^{-C}\rho^{-2/3+2\delta}+r)$ at first, and with
+bumps having $k-1$ vanishing moments $C(r^{-C}\rho^{-2/3+2\delta}+r^k)$. Take $\delta_1$ small, then $k$ large. With \eqref{eq:W} this proves the theorem.\hfill$\blacksquare$
+
+\begin{remark}
+Only $f_1$ is assumed to be a typical sprinkling. In $X_2$ faithfulness suffices, and it is used only for the a priori bounds of Step 1. The step from $\rho^{-1/2}$ to $\rho^{-2/3}$ uses the order alone.
+\end{remark}
+
+\section{Numerical checks}
+The script \texttt{numerics/check\_statistics.py} confirms the pieces that are easy to get wrong. (1) For plane waves in $d=3,4$, the weights \eqref{eq:om} reproduce \eqref{rep}, and the forces \eqref{eq:bal} vanish, up to $10^{-11}$, when $T$ is divergence-free. They are of order one when it is not. (2) The force on one element from a random shell
+of thickness $\rho^{-2/3}$ in $d=3$ grows like $\rho^{1/6}$ for $\rho=10^4,\dots,10^9$. (3) The $\chi^2$ bound in Theorem~\ref{thm:B}(ii), evaluated in $d=4$, tends to $0$ for $\rho a^2\int\psi^2=\frac12\log k$. (4) The gap $c_d\tau^d-\Vol$ in Lemma~\ref{lem:sep} is $c_da$ up to a few per cent for $k\ge40$, $d=2,3,4$. These are checks of single steps, not a simulation of the reconstruction.
+
+\section{What is proved, and what is open}
+\begin{itemize}
+\item Everything rests on the paper's Theorem 9, which has been read by an AI referee but by no person.
+\item \emph{General background in (C).} The proof uses that $X_1$ is conformally flat in one place: exactly balanced weights come from divergence-free, trace-free tensors of compact support, which are plentiful for $\eta$. For general $g_1$ we expect that the conformal classes agree up to $\rho^{-2/3+\delta}$, but this is not proved.
+\item \emph{The exponent $\frac32$ in Corollary~\ref{cor:C} is probably not optimal.} If the $\xi_c$ were known up to $\rho^{-\alpha}$ modulo conformal maps, the argument with $\sigma=\rho^{-(2\alpha+1)/3}$ would give $\rho^{-(2\alpha+1)/3}$, and repeating this tends to $\rho^{-1}$. A count of information (about $\rho$ pairs within $\rho^{-1}$ of the cone) even suggests that $\varepsilon^{-2/3}$ points could be enough. Both are heuristics. We have no lower bound for the number of points needed to see a change of the light cones.
+\item (A) and (C) are statements about regions away from the boundary, and constants are not explicit. The densities are far beyond simulation if the constants are large.
+\item Prior work: Braun (arXiv:2507.01907) proves the exact statement, that equal laws imply isometry, in a much more general setting, without rates. Madsen (arXiv:2610.36695) reconstructs the curvature of one spacetime from order and counts with an explicit rate, slower than the rates here. A short web search found no earlier result on the number of points needed to separate two spacetimes. That search was not exhaustive.
+\end{itemize}
+\end{document}

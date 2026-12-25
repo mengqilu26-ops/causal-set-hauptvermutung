@@ -17,6 +17,8 @@ Rough spacetimes: if two arbitrarily rough spaces have smooth approximations and
 
 Imperfect order: the metrics still agree if a small share of the relations is wrong, or if relations are flipped at random with probability below 1/2 (Theorems 26 and 27, full proofs in `notes/stability.tex`).
 
+Statistics: if the random orders sprinkled from two regions are not almost perfectly distinguishable, the metrics agree up to rho^(-1/2+delta) (Theorem 28). The delta in Theorem 9 cannot be dropped (Theorem 29, if the class allows short waves). Proofs in `notes/statistics.tex`.
+
 Not proved: the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
 
 `notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling).

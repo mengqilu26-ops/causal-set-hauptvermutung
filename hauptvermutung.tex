@@ -621,6 +621,23 @@ for \emph{all} $c,c'$. If the two are related only in $X_1$, no element can lie 
 
 The note also shows that a loss linear in $\alpha$ is unavoidable. If only pairs with at most about $\Lambda$ elements between them are wrong, the rate of Theorem~\ref{thm:rate} is unchanged for $d\le4$, and becomes $(\Lambda/\rho)^{2/d}$ up to $\delta$ for $d\ge5$, which is sharp. For $p=\frac12$ in Theorem~\ref{thm:random} nothing is left of the order.
 
+\section{How many points tell two spacetimes apart}\label{sec:stat}
+Let $\G_{\mathcal V}$ be the regions in $\G$, of fixed dimension $d$, whose enlargement $X'$ has volume at most $\mathcal V$, and let $P^\rho_X$ be the law of the causal order of a Poisson sprinkling of $X$ at density $\rho$. Write $D(X_1,X_2)$ for the infimum of $\|\Phi^*g_2-g_1\|_{C^0(X_1^\kappa)}$ over smooth open embeddings $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$. Say that $\G$ \emph{leaves room for waves} if for each $k$ the metrics $(1+a\cos kx^1)^{2/d}\eta$ on a flat diamond of unit duration, and their rotations, are in $\G_{\mathcal V}$ for all small $a$. It is enough that $B_j\ge(cj)^j$ with $c$ large.
+\begin{theorem}[Statistics]\label{thm:stat}
+Let $\kappa,\delta>0$ be small and $\rho\ge\rho_0(\G,\mathcal V,\kappa,\delta)$, $X_1,X_2\in\G_{\mathcal V}$.
+\begin{enumerate}
+\item[(a)] If the total variation distance of $P^\rho_{X_1}$ and $P^\rho_{X_2}$ is less than $1-2/\rho$, then $D(X_1,X_2)\le C\rho^{-1/2+\delta}$. The same holds in $C^m$.
+\item[(b)] If $d\ge3$, $X_1$ is conformally flat, and that distance is less than $1-2/\rho$, then the Weyl tensor of $g_2$ (the Cotton tensor if $d=3$) is at most $C\rho^{-2/3+\delta}$ on $X_2^\kappa$.
+\item[(c)] If $\G$ leaves room for waves, the exponent $\frac12$ in (a) is sharp, and for $d\ge3$ the bound with $\delta=0$ is false.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[The loss $\delta$ is needed]\label{thm:delta}
+If $\G$ leaves room for waves, Theorem~\ref{thm:rate} is false with $\delta=0$, already for $m=0$.
+\end{theorem}
+The proofs are in \texttt{notes/statistics.tex}. So $\varepsilon^{-2-\delta}$ points are enough to separate two regions at distance $\varepsilon$, and $c\,\varepsilon^{-2}$ are not. Part (a) follows from Theorem~\ref{thm:rate}, since two laws that overlap by $2/\rho$ share a faithful causal set. Part (b) uses that light cones pass between elements at distance about $\rho^{-1}$, while counting locates an element only up to $\rho^{-1/2}$. The errors in the positions are cancelled by balanced weights on light rays.
+
+For Theorem~\ref{thm:delta} take the waves above with $a=c(\Lambda/\rho)^{1/2}k^{d/2}$. By Lemma~\ref{lem:wave} and (\ref{eq:transfer}) the two metrics share causal sets that are faithful up to a factor in $\Lambda$. Also $D\ge ca$ with $c$ independent of $k$: on a crest of the wave proper time sees the maximum of the conformal factor, and volume sees its mean. Now let $k\to\infty$, with $\rho$ large depending on $k$. If only $J$ derivatives are bounded, $a\sim k^{-J}$ gives the lower bound $c(\Lambda/\rho)^{J/(2J+d)}$, which for $J=2$ is Proposition~\ref{prop:lower}(b). If $B_j=(cj)^j$, one may take $k\sim\log(\rho/\Lambda)$, and at least a factor $(\log(\rho/\Lambda))^{d/2}$ is lost.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -638,7 +655,7 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 
 \paragraph{What remains open.}
 \begin{enumerate}
-\item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$.
+\item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$. By Theorem~\ref{thm:delta} some loss is unavoidable, but for analytic bounds a power of the logarithm may be enough.
 \item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
 \item For complete spacetimes at fixed density only local or relative statements can hold, at least for $d\le4$ (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
