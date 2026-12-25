@@ -17,10 +17,10 @@ namespace CausalVolume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The causal diamond `J(0, w)` in normal coordinates: all points on future directed causal curves
-from `0` to `w` that stay in the coordinate ball. Curves are continuous, right differentiable
-and of bounded speed, which covers all piecewise `C¹` curves. -/
+from `0` to `w` that stay in the coordinate ball. Curves are continuous and right differentiable,
+which covers all piecewise `C¹` curves. -/
 def Diamond (e : E) (D : E → E →L[ℝ] E) (ρ : ℝ) (w : E) : Set E :=
-  {x | ∃ c c' : ℝ → E, CausalCurve e D c c' 0 1 ∧ (∃ B, ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B) ∧
+  {x | ∃ c c' : ℝ → E, CausalCurve e D c c' 0 1 ∧
     c 0 = 0 ∧ c 1 = w ∧ (∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) ∧ ∃ r ∈ Icc (0:ℝ) 1, c r = x}
 
 theorem norm_sp_le {e : E} (he : ‖e‖ = 1) (u : E) : ‖sp e u‖ ≤ ‖u‖ := by
@@ -69,41 +69,73 @@ theorem norm_le_time {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k 
     nlinarith [sq_nonneg ⟪e, c s⟫]
   linarith
 
-/-- the profile of the perturbation -/
-noncomputable def bump (A s : ℝ) : ℝ := Real.exp (A * s) - 1
+/-- A causal velocity is controlled by its time component. -/
+theorem norm_le_two_time {e : E} (he : ‖e‖ = 1) {u v : E} (h : ‖v - u‖ ≤ 1 / 5 * ‖u‖)
+    (hv : Fut e v) : 0 ≤ ⟪e, u⟫ ∧ ‖u‖ ≤ 2 * ⟪e, u⟫ := by
+  have h1 := slope_upper he zero_le_one le_rfl h hv
+  have h5 := slope_sq_le (ε := 1 / 2) (by norm_num) le_rfl
+  have h6 : 1 ≤ slope (1 / 2) := one_le_slope (by norm_num) le_rfl
+  have h7 := norm_nonneg (sp e u)
+  have h8 : 0 ≤ ⟪e, u⟫ := by
+    by_contra hn
+    push Not at hn
+    nlinarith
+  refine ⟨h8, ?_⟩
+  have h4 : ‖sp e u‖ ^ 2 ≤ slope (1 / 2) ^ 2 * ⟪e, u⟫ ^ 2 := by
+    rw [← mul_pow]; exact pow_le_pow_left₀ (norm_nonneg _) h1 2
+  rw [norm_sp_sq he] at h4
+  refine abs_le_of_sq_le_sq' ?_ (by positivity) |>.2
+  nlinarith [sq_nonneg ⟪e, u⟫]
 
-theorem bump_mem {A : ℝ} (hA0 : 0 < A) : ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ bump A s ∧ bump A s ≤ bump A 1 := by
+/-- the profile of the perturbation of the curve `c` -/
+noncomputable def bump (e : E) (c : ℝ → E) (A s : ℝ) : ℝ := Real.exp (A * (⟪e, c s⟫ + s)) - 1
+
+theorem bump_mem {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ} (C : Chart e D ρ k)
+    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1) (h0 : c 0 = 0)
+    (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) {A : ℝ} (hA0 : 0 < A) :
+    ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ bump e c A s ∧ bump e c A s ≤ bump e c A 1 := by
   intro s hs
+  have h1 := time_mono he C hc hb le_rfl hs.1 hs.2
+  have h2 := time_mono he C hc hb hs.1 hs.2 le_rfl
+  rw [h0, inner_zero_right] at h1
   constructor
-  · simp only [bump]; linarith [Real.one_le_exp (mul_nonneg hA0.le hs.1)]
   · simp only [bump]
-    have : A * s ≤ A * 1 := mul_le_mul_of_nonneg_left hs.2 hA0.le
+    linarith [Real.one_le_exp (mul_nonneg hA0.le (add_nonneg h1 hs.1))]
+  · simp only [bump]
+    have : A * (⟪e, c s⟫ + s) ≤ A * (⟪e, c 1⟫ + 1) :=
+      mul_le_mul_of_nonneg_left (add_le_add h2 hs.2) hA0.le
     linarith [Real.exp_le_exp.2 this]
+
+theorem bump_zero {e : E} {c : ℝ → E} (h0 : c 0 = 0) (A : ℝ) : bump e c A 0 = 0 := by
+  simp [bump, h0]
 
 /-- Pushing a causal curve slightly to the future makes it timelike. -/
 theorem perturb {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ} (C : Chart e D ρ k)
     {Λ : ℝ} (hΛ : ∀ z z', ‖z‖ ≤ ρ / 2 → ‖z'‖ ≤ ρ / 2 → ‖D z - D z'‖ ≤ Λ * ‖z - z'‖)
-    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1) {B : ℝ} (hB : ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B)
+    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1)
     (h0 : c 0 = 0) (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) (hwρ : 4 * ⟪e, c 1⟫ < ρ) (hρ : 0 < ρ) :
-    ∃ A : ℝ, 0 < A ∧ ∀ δ : ℝ, 0 < δ → 2 * ⟪e, c 1⟫ + δ * bump A 1 ≤ ρ / 2 →
-      ∃ c'' : ℝ → E, CausalCurve e D (fun s => c s + (δ * bump A s) • e) c'' 0 1 ∧ FutS e (c'' 0) ∧
-        ∀ s ∈ Icc (0:ℝ) 1, ‖c s + (δ * bump A s) • e‖ < ρ := by
-  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (by simp))
+    ∃ A : ℝ, 0 < A ∧ ∀ δ : ℝ, 0 < δ → 2 * ⟪e, c 1⟫ + δ * bump e c A 1 ≤ ρ / 2 →
+      ∃ c'' : ℝ → E, CausalCurve e D (fun s => c s + (δ * bump e c A s) • e) c'' 0 1 ∧
+        FutS e (c'' 0) ∧ ∀ s ∈ Icc (0:ℝ) 1, ‖c s + (δ * bump e c A s) • e‖ < ρ := by
   set L := max Λ 0 with hL
   have hL0 : 0 ≤ L := le_max_right _ _
   have hΛL : Λ ≤ L := le_max_left _ _
-  set A := 4 * (L * B + 1) with hA
+  set A := 8 * (L + 1) with hA
   have hA0 : 0 < A := by positivity
   -- the perturbed curves
-  set h : ℝ → ℝ := bump A with hh
-  have hhd : ∀ s, HasDerivAt h (A * Real.exp (A * s)) s := by
-    intro s
-    have := ((hasDerivAt_id s).const_mul A).exp.sub_const 1
-    rw [hh]; unfold bump
-    simpa [mul_comm] using this
-  have hhc : Continuous h := by rw [hh]; unfold bump; fun_prop
-  have hh0 : h 0 = 0 := by simp [hh, bump]
-  have hhm : ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ h s ∧ h s ≤ h 1 := bump_mem hA0
+  set h : ℝ → ℝ := bump e c A with hh
+  have hhd : ∀ s ∈ Ico (0:ℝ) 1, HasDerivWithinAt h
+      (A * (⟪e, c' s⟫ + 1) * Real.exp (A * (⟪e, c s⟫ + s))) (Ici s) s := by
+    intro s hs
+    have := (((HasDerivWithinAt.inner_const e (hc.deriv s hs)).add
+      (hasDerivWithinAt_id s (Ici s))).const_mul A).exp.sub_const 1
+    exact this.congr_deriv (mul_comm _ _)
+  have hhc : ContinuousOn h (Icc 0 1) := by
+    have hi : ContinuousOn (fun s => ⟪e, c s⟫) (Icc 0 1) := continuousOn_const.inner hc.cont
+    exact (Real.continuous_exp.comp_continuousOn
+      (continuousOn_const.mul (hi.add continuousOn_id))).sub continuousOn_const
+  have hh0 : h 0 = 0 := bump_zero h0 A
+  have hhm : ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ h s ∧ h s ≤ h 1 := bump_mem he C hc h0 hb hA0
   have hcn : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ ≤ 2 * ⟪e, c 1⟫ := fun s hs => norm_le_time he C hc h0 hb hs
   refine ⟨A, hA0, ?_⟩
   · intro δ hδ hδ1
@@ -113,11 +145,15 @@ theorem perturb {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ
       rw [norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hδ.le (hhm s hs).1)]
       exact mul_le_mul_of_nonneg_left (hhm s hs).2 hδ.le
     have hfut : ∀ s ∈ Ico (0:ℝ) 1, FutS e (D (c s + (δ * h s) • e)
-        (c' s + (δ * (A * Real.exp (A * s))) • e)) := by
+        (c' s + (δ * (A * (⟪e, c' s⟫ + 1) * Real.exp (A * (⟪e, c s⟫ + s)))) • e)) := by
       intro s hs
       have hs' := Ico_subset_Icc_self hs
       set z := c s + (δ * h s) • e with hz
-      set β := δ * (A * Real.exp (A * s)) with hβ
+      obtain ⟨hθ, hcθ⟩ := norm_le_two_time he (C.near _ (hb s hs') (c' s)) (hc.fut s hs)
+      set θ := ⟪e, c' s⟫ with hθd
+      set X := Real.exp (A * (⟪e, c s⟫ + s)) with hX
+      have hX0 : 0 < X := Real.exp_pos _
+      set β := δ * (A * (θ + 1) * X) with hβ
       have hβ0 : 0 < β := by positivity
       have hsplit : D z (c' s + β • e) = D (c s) (c' s) + ((D z - D (c s)) (c' s) + D z (β • e)) := by
         rw [map_add, sub_apply]; abel
@@ -133,41 +169,42 @@ theorem perturb {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ
             abs_of_nonneg (mul_nonneg hδ.le (hhm s hs').1)]
         rw [h4] at h3
         have h5 : 0 ≤ δ * h s := mul_nonneg hδ.le (hhm s hs').1
-        have h6 : δ * h s ≤ δ * Real.exp (A * s) :=
+        have h6 : δ * h s ≤ δ * X :=
           mul_le_mul_of_nonneg_left (by simp only [hh, bump]; linarith) hδ.le
         calc _ ≤ ‖D z - D (c s)‖ * ‖c' s‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ (L * (δ * Real.exp (A * s))) * B := by
-              refine mul_le_mul (h3.trans ?_) (hB s hs) (norm_nonneg _) (by positivity)
+          _ ≤ (L * (δ * X)) * (2 * θ) := by
+              refine mul_le_mul (h3.trans ?_) hcθ (norm_nonneg _) (by positivity)
               exact mul_le_mul hΛL h6 h5 hL0
-          _ ≤ (L * B + 1) * (δ * Real.exp (A * s)) := by
-              nlinarith [mul_pos hδ (Real.exp_pos (A * s))]
+          _ ≤ (L + 1) * (δ * X) * (2 * (θ + 1)) := by
+              have : 0 ≤ δ * X := by positivity
+              gcongr <;> linarith
           _ = β / 4 := by rw [hβ, hA]; ring
       calc ‖(D z - D (c s)) (c' s) + D z (β • e) - β • e‖
           = ‖(D z - D (c s)) (c' s) + (D z (β • e) - β • e)‖ := by rw [add_sub_assoc]
         _ ≤ β / 4 + 1 / 5 * β := (norm_add_le _ _).trans (add_le_add h2 h1)
         _ < β / 2 := by linarith
     have hcc : CausalCurve e D (fun s => c s + (δ * h s) • e)
-        (fun s => c' s + (δ * (A * Real.exp (A * s))) • e) 0 1 := by
-      refine ⟨hc.cont.add (by fun_prop), fun s hs => ?_, fun s hs => (hfut s hs).fut⟩
-      exact (hc.deriv s hs).add
-        ((((hhd s).const_mul δ).hasDerivWithinAt).smul_const e)
-    have hv : FutS e (c' 0 + (δ * (A * Real.exp (A * 0))) • e) := by
+        (fun s => c' s + (δ * (A * (⟪e, c' s⟫ + 1) * Real.exp (A * (⟪e, c s⟫ + s)))) • e) 0 1 := by
+      refine ⟨hc.cont.add ((continuousOn_const.mul hhc).smul continuousOn_const), fun s hs => ?_,
+        fun s hs => (hfut s hs).fut⟩
+      exact (hc.deriv s hs).add (((hhd s hs).const_mul δ).smul_const e)
+    have hv : FutS e (c' 0 + (δ * (A * (⟪e, c' 0⟫ + 1) * Real.exp (A * (⟪e, c 0⟫ + 0)))) • e) := by
       have := hfut 0 (by simp)
-      simpa [h0, hh0, C.at_zero he hρ] using this
+      rwa [h0, hh0, mul_zero, zero_smul, add_zero, C.at_zero he hρ, ← h0] at this
     exact ⟨_, hcc, hv, fun s hs => (hnc s hs).trans_lt (by linarith)⟩
 
 /-- **Step 4.** Every causal curve from `0` to a timelike `w` lies in the boosted ball of `w`,
 including curves that start or run along light cones. -/
 theorem confine {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ} (C : Chart e D ρ k)
     {Λ : ℝ} (hΛ : ∀ z z', ‖z‖ ≤ ρ / 2 → ‖z'‖ ≤ ρ / 2 → ‖D z - D z'‖ ≤ Λ * ‖z - z'‖)
-    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1) {B : ℝ} (hB : ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B)
+    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1)
     (h0 : c 0 = 0) (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) (hw : FutS e (c 1))
     (hwρ : 4 * ⟪e, c 1⟫ < ρ) : ∀ r ∈ Icc (0:ℝ) 1, relsq e (c 1) (c r) ≤ 1 := by
   have hρ : 0 < ρ := by linarith [hw.2]
-  obtain ⟨A, hA0, hper⟩ := perturb he C hΛ hc hB h0 hb hwρ hρ
-  set h : ℝ → ℝ := bump A with hh
-  have hh0 : h 0 = 0 := by simp [hh, bump]
-  have hhm : ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ h s ∧ h s ≤ h 1 := bump_mem hA0
+  obtain ⟨A, hA0, hper⟩ := perturb he C hΛ hc h0 hb hwρ hρ
+  set h : ℝ → ℝ := bump e c A with hh
+  have hh0 : h 0 = 0 := bump_zero h0 A
+  have hhm : ∀ s ∈ Icc (0:ℝ) 1, 0 ≤ h s ∧ h s ≤ h 1 := bump_mem he C hc h0 hb hA0
   have key : ∀ δ : ℝ, 0 < δ → 2 * ⟪e, c 1⟫ + δ * h 1 ≤ ρ / 2 → 4 * (⟪e, c 1⟫ + δ * h 1) ≤ ρ →
       ∀ r ∈ Icc (0:ℝ) 1, relsq e (c 1 + (δ * h 1) • e) (c r + (δ * h r) • e) ≤ 1 := by
     intro δ hδ hδ1 hδ2
@@ -206,8 +243,8 @@ theorem diamond_subset {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ 
     {f : E} (hf : UnitFut e f) {T : ℝ} (hT : 0 < T) (hw : 4 * ⟪e, T • f⟫ < ρ) {x : E}
     (hx : x ∈ Diamond e D ρ (T • f)) :
     lor e f x ∈ dcone e (slope (8 * k * ⟪e, T • f⟫ ^ 2)) T := by
-  obtain ⟨c, c', hc, ⟨B, hB⟩, h0, h1, hb, r, hr, rfl⟩ := hx
-  have hrel := confine he C hΛ hc hB h0 hb (by rw [h1]; exact hf.futS.smul hT) (by rw [h1]; exact hw)
+  obtain ⟨c, c', hc, h0, h1, hb, r, hr, rfl⟩ := hx
+  have hrel := confine he C hΛ hc h0 hb (by rw [h1]; exact hf.futS.smul hT) (by rw [h1]; exact hw)
   have := improve he C hc h0 hb hf hT h1 (by rw [h1]; exact hw.le) (fun r hr => ?_) r hr
   · rwa [h1] at this
   · have h2 := hrel r hr
@@ -352,16 +389,12 @@ theorem subset_diamond {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ 
     · rw [real_inner_smul_right]; linarith [h.2]
   refine ⟨broken x (T • f), fun s => if s < 1 / 2 then (2:ℝ) • x else (2:ℝ) • (T • f - x),
     ⟨(broken_cont _ _).continuousOn, fun s _ => broken_deriv _ _ s, fun s hs => ?_⟩,
-    ⟨‖(2:ℝ) • x‖ + ‖(2:ℝ) • (T • f - x)‖, fun s _ => ?_⟩, by simp [broken], ?_, hbn,
+    by simp [broken], ?_, hbn,
     1 / 2, by constructor <;> norm_num, by simp [broken]⟩
   · have hs' := Ico_subset_Icc_self hs
     split_ifs
     · rw [map_smul]; exact hfs (hcaus s hs' _ hx1)
     · rw [map_smul]; exact hfs (hcaus s hs' _ hx2)
-  · dsimp only
-    split_ifs
-    · linarith [norm_nonneg ((2:ℝ) • (T • f - x))]
-    · linarith [norm_nonneg ((2:ℝ) • x)]
   · norm_num [broken]
 
 end CausalVolume

@@ -23,7 +23,6 @@ coordinate ball of radius `ρ`. -/
 def J (e : E) (g : E → E →L[ℝ] E →L[ℝ] ℝ) (D : E → E →L[ℝ] E) (ρ : ℝ) (w : E) : Set E :=
   {x | ∃ c c' : ℝ → E, ContinuousOn c (Icc 0 1) ∧
     (∀ s ∈ Ico (0:ℝ) 1, HasDerivWithinAt c (c' s) (Ici s) s) ∧
-    (∃ B, ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B) ∧
     (∀ s ∈ Ico (0:ℝ) 1, FutureCausal e g D (c s) (c' s)) ∧
     c 0 = 0 ∧ c 1 = w ∧ (∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) ∧ ∃ r ∈ Icc (0:ℝ) 1, c r = x}
 
@@ -37,11 +36,11 @@ theorem J_eq_diamond (N : NormalCoords e ρ g Γ Γ' D D') (w : E) :
     unfold FutureCausal Fut; rw [g_eq N hz]
   ext x
   constructor
-  · rintro ⟨c, c', h1, h2, h3, h4, h5, h6, h7, h8⟩
+  · rintro ⟨c, c', h1, h2, h4, h5, h6, h7, h8⟩
     exact ⟨c, c', ⟨h1, h2, fun s hs => (key (h7 s (Ico_subset_Icc_self hs))).1 (h4 s hs)⟩,
-      h3, h5, h6, h7, h8⟩
-  · rintro ⟨c, c', ⟨h1, h2, h4⟩, h3, h5, h6, h7, h8⟩
-    exact ⟨c, c', h1, h2, h3, fun s hs => (key (h7 s (Ico_subset_Icc_self hs))).2 (h4 s hs),
+      h5, h6, h7, h8⟩
+  · rintro ⟨c, c', ⟨h1, h2, h4⟩, h5, h6, h7, h8⟩
+    exact ⟨c, c', h1, h2, fun s hs => (key (h7 s (Ico_subset_Icc_self hs))).2 (h4 s hs),
       h5, h6, h7, h8⟩
 
 /-- A `C¹` coframe is Lipschitz on the half ball. -/
@@ -66,7 +65,7 @@ noncomputable def vol {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Orthonorma
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem J_subset_ball (w : E) : J e g D ρ w ⊆ Metric.ball 0 ρ := by
-  rintro x ⟨c, c', -, -, -, -, -, -, h, r, hr, rfl⟩
+  rintro x ⟨c, c', -, -, -, -, -, h, r, hr, rfl⟩
   simpa using h r hr
 
 theorem vol_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (b : OrthonormalBasis ι ℝ E)

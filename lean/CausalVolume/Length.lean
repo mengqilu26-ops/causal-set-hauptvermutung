@@ -61,31 +61,31 @@ theorem Fut.null_of_orth {e u v : E} (he : ‖e‖ = 1) (hu : Fut e u) (hv : Fut
 /-- Every causal curve from `0` stays in the closed future cone of `0`. -/
 theorem fut_along {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ} (C : Chart e D ρ k)
     {Λ : ℝ} (hΛ : ∀ z z', ‖z‖ ≤ ρ / 2 → ‖z'‖ ≤ ρ / 2 → ‖D z - D z'‖ ≤ Λ * ‖z - z'‖)
-    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1) {B : ℝ} (hB : ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B)
+    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1)
     (h0 : c 0 = 0) (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) (hwρ : 4 * ⟪e, c 1⟫ < ρ) (hρ : 0 < ρ) :
     ∀ s ∈ Icc (0:ℝ) 1, Fut e (c s) := by
   intro s hs
   refine ⟨?_, by simpa [h0] using time_mono he C hc hb le_rfl hs.1 hs.2⟩
-  obtain ⟨A, hA0, hper⟩ := perturb he C hΛ hc hB h0 hb hwρ hρ
+  obtain ⟨A, hA0, hper⟩ := perturb he C hΛ hc h0 hb hwρ hρ
   have hcont : Continuous fun δ : ℝ =>
-      mink e (c s + (δ * bump A s) • e) (c s + (δ * bump A s) • e) := by
-    have : Continuous fun δ : ℝ => c s + (δ * bump A s) • e := by fun_prop
+      mink e (c s + (δ * bump e c A s) • e) (c s + (δ * bump e c A s) • e) := by
+    have : Continuous fun δ : ℝ => c s + (δ * bump e c A s) • e := by fun_prop
     exact (continuous_mink e).comp (this.prodMk this)
-  have hlim : Tendsto (fun δ : ℝ => mink e (c s + (δ * bump A s) • e) (c s + (δ * bump A s) • e))
+  have hlim : Tendsto (fun δ : ℝ => mink e (c s + (δ * bump e c A s) • e) (c s + (δ * bump e c A s) • e))
       (𝓝[>] 0) (𝓝 (mink e (c s) (c s))) := by
     have := (hcont.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
     simpa using this
   refine le_of_tendsto hlim ?_
   have hbound : 2 * ⟪e, c 1⟫ < ρ / 2 := by linarith
-  have e1 : ∀ᶠ δ : ℝ in 𝓝[>] 0, 2 * ⟪e, c 1⟫ + δ * bump A 1 < ρ / 2 := by
-    have : Continuous fun δ : ℝ => 2 * ⟪e, c 1⟫ + δ * bump A 1 := by fun_prop
+  have e1 : ∀ᶠ δ : ℝ in 𝓝[>] 0, 2 * ⟪e, c 1⟫ + δ * bump e c A 1 < ρ / 2 := by
+    have : Continuous fun δ : ℝ => 2 * ⟪e, c 1⟫ + δ * bump e c A 1 := by fun_prop
     exact nhdsWithin_le_nhds ((this.tendsto 0).eventually_lt_const (by simp only [zero_mul]; linarith))
   filter_upwards [e1, self_mem_nhdsWithin] with δ h1 h2
   obtain ⟨c'', hcc, hv, hnc⟩ := hper δ h2 h1.le
-  have hz : (fun s => c s + (δ * bump A s) • e) 0 = 0 := by simp [h0, bump]
+  have hz : (fun s => c s + (δ * bump e c A s) • e) 0 = 0 := by simp [h0, bump_zero h0]
   have h3 := futS_along he C hcc hz hnc hv s hs
   rcases hs.1.eq_or_lt with h | h
-  · rw [← h]; simp [h0, bump, mink]
+  · rw [← h]; simp [h0, bump_zero h0, mink]
   · have h4 := h3.smul h
     rw [smul_quot hz s] at h4
     exact h4.1.le
@@ -110,17 +110,18 @@ theorem null_velocity {e v : E} {c : ℝ → E} {s : ℝ} (hd : HasDerivWithinAt
   rw [slope_def_module, hcs, sub_zero, mink_smul_left, mink_smul_right, hx]
   ring
 
-/-- **Length bound.** `ℓ` is the arc length: its right derivative is `√(-g(c', c'))`. -/
+/-- **Length bound.** `ℓ` is the arc length: its right derivative `ℓ'` is
+at most `√(-g(c', c'))`. -/
 theorem length_le {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : ℝ} (C : Chart e D ρ k)
     {Λ : ℝ} (hΛ : ∀ z z', ‖z‖ ≤ ρ / 2 → ‖z'‖ ≤ ρ / 2 → ‖D z - D z'‖ ≤ Λ * ‖z - z'‖)
-    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1) {B : ℝ} (hB : ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B)
-    (h0 : c 0 = 0) (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) (hw : FutS e (c 1))
-    (hwρ : 4 * ⟪e, c 1⟫ < ρ) {ℓ : ℝ → ℝ} (hℓ : ContinuousOn ℓ (Icc 0 1))
-    (hℓ' : ∀ s ∈ Ico (0:ℝ) 1, HasDerivWithinAt ℓ
-      (√(-mink e (D (c s) (c' s)) (D (c s) (c' s)))) (Ici s) s) :
+    {c c' : ℝ → E} (hc : CausalCurve e D c c' 0 1)
+    (h0 : c 0 = 0) (hb : ∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) (hρ : 0 < ρ)
+    (hwρ : 4 * ⟪e, c 1⟫ < ρ) {ℓ ℓ' : ℝ → ℝ} (hℓ : ContinuousOn ℓ (Icc 0 1))
+    (hℓ' : ∀ s ∈ Ico (0:ℝ) 1, HasDerivWithinAt ℓ (ℓ' s) (Ici s) s)
+    (hℓ0 : ∀ s ∈ Ico (0:ℝ) 1, 0 ≤ ℓ' s)
+    (hℓ1 : ∀ s ∈ Ico (0:ℝ) 1, ℓ' s ≤ √(-mink e (D (c s) (c' s)) (D (c s) (c' s)))) :
     ℓ 1 - ℓ 0 ≤ √(-mink e (c 1) (c 1)) := by
-  have hρ : 0 < ρ := by linarith [hw.2]
-  have hfut := fut_along he C hΛ hc hB h0 hb hwρ hρ
+  have hfut := fut_along he C hΛ hc h0 hb hwρ hρ
   set φ : ℝ → ℝ := fun s => mink e (c s) (c s) with hφ
   have hφc : ContinuousOn φ (Icc 0 1) :=
     contOn_mink e hc.cont hc.cont
@@ -146,7 +147,7 @@ theorem length_le {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : �
     have hsub : Icc s 1 ⊆ Icc (0:ℝ) 1 := Icc_subset_Icc hs.1 le_rfl
     have := image_le_of_deriv_right_le_deriv_boundary (a := s) (b := 1) (f := ℓ)
       (B := fun x => √(-φ x) - √(-φ s) + ℓ s)
-      (f' := fun x => √(-mink e (D (c x) (c' x)) (D (c x) (c' x))))
+      (f' := ℓ')
       (B' := fun x => -(2 * mink e (c x) (D (c x) (c' x))) / (2 * √(-φ x)))
       (hℓ.mono hsub) (fun x hx => hℓ' x ⟨hs.1.trans hx.1, hx.2⟩) (by simp)
       ((((hφc.mono hsub).neg.sqrt).sub continuousOn_const).add continuousOn_const)
@@ -160,6 +161,7 @@ theorem length_le {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : �
       have hT : 0 < √(-φ x) := Real.sqrt_pos.2 (by linarith [hneg' x (Ico_subset_Icc_self hx)])
       have h1 := (hfut x (Ico_subset_Icc_self hx')).reversed_cs he (hc.fut x hx')
       rw [le_div_iff₀ (by positivity)]
+      have h2 := mul_le_mul_of_nonneg_left (hℓ1 x hx') hT.le
       linarith
   -- the null part
   set Z : Set ℝ := Icc 0 1 ∩ φ ⁻¹' {0} with hZ
@@ -170,16 +172,12 @@ theorem length_le {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : �
   set s₀ := sSup Z with hs₀
   obtain ⟨hs₀I, hs₀φ⟩ : s₀ ∈ Z := hZc.csSup_mem hZne hZb
   have hs₀φ : φ s₀ = 0 := hs₀φ
-  have hs₀1 : s₀ < 1 := by
-    refine lt_of_le_of_ne hs₀I.2 fun h => ?_
-    rw [h] at hs₀φ
-    exact absurd hs₀φ hw.1.ne
   have hzero : ∀ s ∈ Icc 0 s₀, φ s = 0 := fun s hs =>
     le_antisymm (hφ0 ▸ hanti 0 s le_rfl hs.1 (hs.2.trans hs₀I.2))
       (hs₀φ ▸ hanti s s₀ hs.1 hs.2 hs₀I.2)
   have hnull : ∀ s ∈ Ico 0 s₀, mink e (D (c s) (c' s)) (D (c s) (c' s)) = 0 := by
     intro s hs
-    have hsI : s ∈ Ico (0:ℝ) 1 := ⟨hs.1, hs.2.trans hs₀1⟩
+    have hsI : s ∈ Ico (0:ℝ) 1 := ⟨hs.1, hs.2.trans_le hs₀I.2⟩
     have hsI' := Ico_subset_Icc_self hsI
     have hev : ∀ᶠ x in 𝓝[≥] s, φ x = 0 := by
       filter_upwards [Icc_mem_nhdsGE hs.2] with x hx
@@ -195,17 +193,21 @@ theorem length_le {e : E} (he : ‖e‖ = 1) {D : E → E →L[ℝ] E} {ρ k : �
       have h2 := (uniqueDiffWithinAt_Ici s).eq_deriv _ (hφd s hsI) h1
       exact (hfut s hsI').null_of_orth he (hc.fut s hsI) hcs (hzero s (Ico_subset_Icc_self hs))
         (by linarith)
-  have hℓ0 : ℓ s₀ = ℓ 0 := by
+  have hℓs : ℓ s₀ = ℓ 0 := by
     refine constant_of_has_deriv_right_zero (hℓ.mono (Icc_subset_Icc le_rfl hs₀I.2))
       (fun s hs => ?_) s₀ (right_mem_Icc.2 hs₀I.1)
-    have := hℓ' s ⟨hs.1, hs.2.trans hs₀1⟩
-    rwa [hnull s hs, neg_zero, Real.sqrt_zero] at this
+    have := hℓ' s ⟨hs.1, hs.2.trans_le hs₀I.2⟩
+    have h1 := hℓ1 s ⟨hs.1, hs.2.trans_le hs₀I.2⟩
+    rw [hnull s hs, neg_zero, Real.sqrt_zero] at h1
+    rwa [le_antisymm h1 (hℓ0 s ⟨hs.1, hs.2.trans_le hs₀I.2⟩)] at this
+  rcases hs₀I.2.eq_or_lt with hs₀1 | hs₀1
+  · rw [← hs₀1, hℓs, sub_self]; exact Real.sqrt_nonneg _
   -- let `s` decrease to `s₀`
   have hlim : Tendsto (fun s => ℓ 1 - ℓ s) (𝓝[>] s₀) (𝓝 (ℓ 1 - ℓ s₀)) := by
     have h1 : Tendsto ℓ (𝓝[>] s₀) (𝓝 (ℓ s₀)) :=
       (hℓ s₀ hs₀I).mono_left (nhdsWithin_le_of_mem (Icc_mem_nhdsGT_of_mem ⟨hs₀I.1, hs₀1⟩))
     exact tendsto_const_nhds.sub h1
-  rw [← hℓ0]
+  rw [← hℓs]
   refine le_of_tendsto hlim ?_
   filter_upwards [Ioc_mem_nhdsGT hs₀1] with s hs
   have hsI : s ∈ Icc (0:ℝ) 1 := ⟨hs₀I.1.trans hs.1.le, hs.2⟩
@@ -220,7 +222,6 @@ variable {e : E} {ρ : ℝ} {g : E → E →L[ℝ] E →L[ℝ] ℝ} {Γ : E → 
 def lengths (e : E) (g : E → E →L[ℝ] E →L[ℝ] ℝ) (D : E → E →L[ℝ] E) (ρ : ℝ) (w : E) : Set ℝ :=
   {L | ∃ (c c' : ℝ → E) (ℓ : ℝ → ℝ), ContinuousOn c (Icc 0 1) ∧
     (∀ s ∈ Ico (0:ℝ) 1, HasDerivWithinAt c (c' s) (Ici s) s) ∧
-    (∃ B, ∀ s ∈ Ico (0:ℝ) 1, ‖c' s‖ ≤ B) ∧
     (∀ s ∈ Ico (0:ℝ) 1, FutureCausal e g D (c s) (c' s)) ∧
     c 0 = 0 ∧ c 1 = w ∧ (∀ s ∈ Icc (0:ℝ) 1, ‖c s‖ < ρ) ∧
     ContinuousOn ℓ (Icc 0 1) ∧
@@ -246,22 +247,30 @@ theorem properTime [FiniteDimensional ℝ E] (he : ‖e‖ = 1) (N : NormalCoord
     have hgw : ∀ s ∈ Icc (0:ℝ) 1, g (s • w) w w = g 0 w w := fun s hs => by
       rw [g_eq N (ray_mem hnw hs), hr s hs, N.g_zero]
     refine ⟨fun s => s • w, fun _ => w, fun s => s * √(-g 0 w w), by fun_prop,
-      fun s _ => (ray_deriv w s).hasDerivWithinAt, ⟨‖w‖, fun _ _ => le_rfl⟩, fun s hs => ?_,
+      fun s _ => (ray_deriv w s).hasDerivWithinAt, fun s hs => ?_,
       by simp, by simp, fun s hs => ray_mem hnw hs, by fun_prop, fun s hs => ?_, by simp⟩
     · have hs' := Ico_subset_Icc_self hs
       exact ⟨by rw [hgw s hs']; exact hw.le, by rw [hr s hs']; exact hw0.le⟩
     · dsimp only
       rw [hgw s (Ico_subset_Icc_self hs)]
       simpa using ((hasDerivAt_id s).mul_const (√(-g 0 w w))).hasDerivWithinAt
-  · rintro _ ⟨c, c', ℓ, h1, h2, ⟨B, h3⟩, h4, h5, rfl, h7, h8, h9, rfl⟩
+  · rintro _ ⟨c, c', ℓ, h1, h2, h4, h5, rfl, h7, h8, h9, rfl⟩
     have hgs : ∀ s ∈ Ico (0:ℝ) 1, ∀ u v, g (c s) u v = mink e (D (c s) u) (D (c s) v) :=
       fun s hs => g_eq N (h7 s (Ico_subset_Icc_self hs))
     rw [N.g_zero]
-    refine length_le he C hΛ ⟨h1, h2, fun s hs => ⟨?_, (h4 s hs).2⟩⟩ h3 h5 h7 ⟨hwm, hw0⟩ hwρ h8
-      fun s hs => ?_
+    refine length_le he C hΛ ⟨h1, h2, fun s hs => ⟨?_, (h4 s hs).2⟩⟩ h5 h7 hρ hwρ h8 h9
+      (fun s hs => Real.sqrt_nonneg _) fun s hs => ?_
     · rw [← hgs s hs]; exact (h4 s hs).1
-    · rw [← hgs s hs]; exact h9 s hs
+    · rw [← hgs s hs]
 
 end
+
+/-! ### Null pairs -/
+
+theorem mink_add_smul_e {e : E} (he : ‖e‖ = 1) (w : E) (δ : ℝ) :
+    mink e (w + δ • e) (w + δ • e) = mink e w w - 2 * δ * ⟪e, w⟫ - δ ^ 2 := by
+  simp only [mink_add_left, mink_add_right, mink_smul_left, mink_smul_right, mink_comm e w e,
+    mink_e_left he, real_inner_self_eq_norm_sq, he]
+  ring
 
 end CausalVolume

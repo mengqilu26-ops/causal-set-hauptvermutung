@@ -1,5 +1,5 @@
-name = "causalset"
-defaultTargets = ["CausalSet"]
+name = "causalregion"
+defaultTargets = ["CausalRegion"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -11,4 +11,10 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.37.1"
 
 [[lean_lib]]
+name = "CausalVolume"
+
+[[lean_lib]]
 name = "CausalSet"
+
+[[lean_lib]]
+name = "CausalRegion"
