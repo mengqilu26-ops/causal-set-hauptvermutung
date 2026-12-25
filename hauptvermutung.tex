@@ -86,11 +86,11 @@ Theorem~\ref{thm:rigid} says that they share no faithful causal set at large $\r
 Let $t$ be a smooth function with past-directed timelike gradient, $T=-\nabla t/|\nabla t|$, $h=g+2T^\flat\otimes T^\flat$ the associated Riemannian metric, and $\varphi_u$ the flow of $T$.
 
 \begin{definition}[Bounded geometry]\label{def:class}
-Fix $d$, $H$, $u_1,r_1>0$ and $B_0,B_1,\dots$. The class $\G$ consists of all compact causally convex $X\subset(M,g,t)$, $M$ globally hyperbolic, such that for $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$
+Fix $d$, $H$, $u_1,r_1>0$ and $B_0,B_1,\dots$. The class $\G$ consists of all compact causally convex $X\subset(M,g,t)$, $M$ globally hyperbolic, such that $\varphi_u$ is defined on $X$ for $|u|\le u_1$, and for $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$
 the height of $t$ on $X'$ is at most $H$, and each $p\in X'$ is the centre of a chart $\{|x|<r_1\}\to M$ in which $g(0)=\eta$, $T(0)=\partial_0$, $|g-\eta|\le\frac1{10}$, $|\partial^jg|,|\partial^jt|\le B_j$ for all $j\ge1$, and
 $|\nabla t|\in[B_0^{-1},B_0]$.
 \end{definition}
-These bounds are relative to the chosen $t$, so they limit more than curvature invariants. By compactness every compact causally convex region lies in some such class. All constants below depend only on the class and on the parameters named. In particular, regions in $\G$ are controlled with common $H,r_0,K,D$.
+These bounds are relative to the chosen $t$, so they limit more than curvature invariants. The charts also bound the injectivity radius from below, which excludes thin cylinders. The spatial size of $X$ is not bounded. By compactness every compact causally convex region lies in some such class. All constants below depend only on the class and on the parameters named. In particular, regions in $\G$ are controlled with common $H,r_0,K,D$.
 Write $s=(6\Lambda/c_d\rho)^{1/d}$ as in \eqref{eq:main}, $X^\kappa=\{x\in X:\ B_h(x,\kappa)\subset X\}$ for the deep interior, and
 \[
 \beta=\min\Bigl(1,\frac{2d}{d+4}\Bigr),\qquad\text{that is }\tfrac23,\tfrac67,1\text{ for }d=2,3,\ge4.
@@ -243,6 +243,11 @@ the bounds listed in the statement, which gives the last claim by scaling.
 $x$ lies on a null geodesic to $q_{\sigma_*}$, and points $x'\ll x$ in $J^+(p)$ near $x$ satisfy $x'\ll q_{\sigma_*}$. Such $x'$ exist if $p\ll x$. If $p\not\ll x$ and $x\not\ll q_{\sigma_*}$, take the points of
 $\partial J^+(p)$ slightly before $x$ on the null geodesic from $p$ to $x$. They are $\ll q_{\sigma_*}$, because the path through $x$ is a broken null geodesic, $p\ll q_{\sigma_*}$ being joined by no unbroken one.)
 
+\paragraph{Explicit constants.} The proof gives explicit constants. Let $k$ bound the curvature operator on bivectors in the parallel frame $e$, on the normal ball of $e$-radius $4w^0$ at $p$, and let $a=16k(w^0)^2$. If $a\le1$, then with $\varepsilon=a/2$
+\[(1-\varepsilon)^{d/2}\Bigl(\frac{1-\varepsilon}{1+\varepsilon}\Bigr)^{(d-1)/2}\le\frac{\Vol(p,q)}{c_d\tau^d}\le(1+\varepsilon)^{d/2}\Bigl(\frac{1+\varepsilon}{1-\varepsilon}\Bigr)^{(d-1)/2}.\]
+Indeed, a boost with factor $\gamma$ has norm at most $2\gamma$ on bivectors, so in $e'$ the curvature operator is at most $4\gamma^2k$, and $|J''|\le a|J|$ for $|v|\le2\tau$, as $\gamma\tau=w^0$. Hence $|J(1)-u|\le0.18\,a|u|$ and $|g_{z'}-\eta|\le\varepsilon$ on $B'$. Then causal vectors have slope at most $((1+\varepsilon)/(1-\varepsilon))^{1/2}\le\sqrt3$, the diamond stays in $\{|z'|\le\tau\}$, and
+the two double cones and the bounds on $\sqrt{|g|}$ give the claim. For $d=2$ the only bivector $e_0\wedge e_1$ is boost invariant, so one may take $a=4k\tau^2$: there the height in (G2) can be replaced by $\tau$.
+
 \begin{remark} (G2) agrees with the known expansion of the volume of a small diamond, whose first corrections are $R\tau^2$ and
 $\mathrm{Ric}(w,w)$. The latter is $O(r^2)$ and not $O(\tau^2)$, so for $d\ge3$ the height $r$ in (G2) cannot be replaced by $\tau$. Numerically, for conformally flat test metrics in $d=3,4$ and boosts up to $\gamma\approx300$, the relative error
 divided by $r^2$ stays below $0.15$, while divided by $\tau^2$ it grows like $\gamma^2$ (\texttt{numerics/check\_boost.py}). The same holds for exact products such as
@@ -254,7 +259,7 @@ Let $X\in\G$, with $T,h,\varphi_u,X'$ as in Definition~\ref{def:class}. $X'$ is 
 \begin{itemize}
 \item[(a)] if $p\le z$ then $\varphi_u(p)\le\varphi_{Eu}(z)$;
 \item[(b)] $\tau(\varphi_{-u}p,z)\le\tau(p,z)+C\sqrt u$ and $\tau(p,\varphi_uz)\le\tau(p,z)+C\sqrt u$, if $\varphi_{-u}p$, resp.\ $\varphi_uz$, is in $X'$;
-\item[(c)] $|\tau(x,z)-\tau(x',z')|\le C\sqrt{u}$ if $x,x',z,z'\in X$ and $d_h(x,x'),d_h(z,z')\le u$. If moreover $\tau(x,z)\ge\kappa$ and $u\le u(\kappa)$, the bound improves to $C_\kappa u$.
+\item[(c)] $|\tau(x,z)-\tau(x',z')|\le C\sqrt{u}$ if $x,z\in X$, $x',z'\in M$ and $d_h(x,x'),d_h(z,z')\le u$. If moreover $\tau(x,z)\ge\kappa$ and $u\le u(\kappa)$, the bound improves to $C_\kappa u$.
 \end{itemize}\end{lemma}
 \begin{proof}
 For a causal curve $\gamma$ with velocity $v$ and $\beta(s)=\varphi_{u(s)}(\gamma(s))$,
@@ -269,7 +274,9 @@ For $u$ small, $g(T,d\varphi_uv)\le-C^{-1}|v|_h$ for all future causal $v$.
 With $u(s)=u(1-s)$, $\beta$ runs from $p$ to $z$ and \eqref{eq:beta} gives $g(\beta',\beta')\le-L^2+C'u$. If $L^2\le C'u$ there is nothing to prove. Otherwise $\beta$ is future timelike
 (deform $u$ to $0$) with length $\ge\sqrt{L^2-C'u}\ge L-\sqrt{C'u}$. The second claim is the time-reverse.
 
-(c) For a constant $C$, $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'$, and $d_h(z,z')\le u$ implies $z'\le\varphi_{Cu}z$. So $\tau(x',z')\le\tau(\varphi_{-Cu}x,\varphi_{Cu}z)\le\tau(x,z)+C\sqrt u$ by (b) twice. Exchange the roles. If $L\ge\kappa$ in (b), then $\sqrt{L^2-C'u}\ge L-C'u/\kappa$ for small $u$, which gives the improvement.
+(c) For a constant $C$, $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'\le\varphi_{Cu}x$, and likewise for $z$. So
+\[\tau(\varphi_{Cu}x,\varphi_{-Cu}z)\le\tau(x',z')\le\tau(\varphi_{-Cu}x,\varphi_{Cu}z).\]
+The four shifted points are in $X'$, as $x,z\in X$. By (b) twice, the right side is at most $\tau(x,z)+C\sqrt u$. By (b) twice, starting from $\varphi_{Cu}x$ and $\varphi_{-Cu}z$, the left side is at least $\tau(x,z)-C\sqrt u$. If $L\ge\kappa$ in (b), then $\sqrt{L^2-C'u}\ge L-C'u/\kappa$ for small $u$, which gives the improvement.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:poisson}}
@@ -354,7 +361,7 @@ $-g(U,\sigma'(u))\ge C^{-1}$. So the lower right derivative of $F$ is at least $
 \end{proof}
 
 \emph{Step 0. Density and depth.} Every point of $X_1^{\kappa/4}$ is within $Cs$ of $f_1(C)$, by (G2) and \eqref{eq:faith} applied to a small diamond around it. If $f_1c\in X_1^{\kappa/4}$, choose $p\prec c\prec q$ in $C$ with $\tau_1(f_1p,f_1c),\tau_1(f_1c,f_1q)\ge C^{-1}$. By Theorem~\ref{thm:main} the same holds in $X_2$ with a
-smaller constant, and by Lemma~\ref{lem:shift}(c), applied in $X'_2$, a ball $B_{h_2}(f_2c,\kappa')$ lies in $J(f_2p,f_2q)\subset X_2$. So depth transfers, and Theorem~\ref{thm:sharp} is available near $f_1c$ and $f_2c$ for pairs at a small fixed scale.
+smaller constant, and by Lemma~\ref{lem:shift}(c), which allows points not known to lie in $X_2$, a ball $B_{h_2}(f_2c,\kappa')$ lies in $J(f_2p,f_2q)\subset X_2$. So depth transfers, and Theorem~\ref{thm:sharp} is available near $f_1c$ and $f_2c$ for pairs at a small fixed scale.
 
 \emph{Step 1. Coarse bi-Lipschitz bound.} For $f_1c,f_1\tilde c\in X_1^{\kappa/4}$ close to each other,
 \begin{equation}\label{eq:lip}
@@ -387,7 +394,7 @@ For given covectors these are $N$ linear equations for the $N$ components of $\h
 As $k$ is arbitrary, the local maps $\Phi_{c_*}:=G^{-1}\circ F$ satisfy $\|\Phi_{c_*}^*g_2-g_1\|_{C^m}\le C\varepsilon^{1-\delta}$ on a ball of uniform radius $r_4$ around $f_1c_*$, and $d_{h_2}(\Phi_{c_*}(f_1c),f_2c)\le C\varepsilon$ there.
 
 \emph{Step 4. Gluing.} Take a maximal $r_4/4$-separated set of points $f_1c_\alpha$ in $X_1^{\kappa/2}$, with local maps $\Phi_\alpha$. The balls of radius $r_4/2$ around them cover a neighbourhood of $X_1^\kappa$ with uniformly bounded multiplicity. On overlaps two local maps are both within $C\varepsilon$ of $f_1c\mapsto f_2c$ at a $Cs$-dense set, so they differ by $C\varepsilon$ in
-$C^0$ and by $C\varepsilon^{1-\delta}$ in $C^{m+1}$, by interpolation. Let $\Phi(x)$ be the Riemannian centre of mass for $h_2$ of the points $\Phi_\alpha(x)$, weighted by a partition of unity with uniform bounds. It is smooth and $C\varepsilon^{1-\delta}$-close in $C^{m+1}$ to each $\Phi_\alpha$. So
+$C^0$ and by $C\varepsilon^{1-\delta}$ in $C^{m+1}$, by interpolation. On overlaps of the half-size balls we interpolate on balls of radius $r_4/4$ around their points, which lie in both full-size balls, so the constants are uniform. By Definition~\ref{def:class} $h_2$ is bounded in every $C^k$ in charts of fixed size, so $h_2$-balls of a uniform radius around points of $X_2$ are convex and centres of mass in them depend smoothly on the points and weights, with uniform bounds. Let $\Phi(x)$ be the Riemannian centre of mass for $h_2$ of the points $\Phi_\alpha(x)$, weighted by a partition of unity with uniform bounds. It is smooth and $C\varepsilon^{1-\delta}$-close in $C^{m+1}$ to each $\Phi_\alpha$. So
 $\|\Phi^*g_2-g_1\|_{C^m}\le C\varepsilon^{1-\delta}\le Cs^{\beta-\delta}$ and $d_{h_2}(\Phi(f_1c),f_2c)\le C\varepsilon$.
 
 \emph{Injectivity.} $\Phi$ is $C^1$-close to $\Phi_\alpha$, hence a diffeomorphism onto its image on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, take elements within $Cs$ of $x,\tilde x$. Their $f_2$-images are within $C\varepsilon$ of each other, so by the converse of \eqref{eq:lip} $d_{h_1}(x,\tilde x)\le C\varepsilon$, a contradiction
@@ -423,7 +430,7 @@ Compare $F$ with its Taylor polynomial of degree $<k$ on balls of radius $A\sigm
 
 \emph{Step 1. A better map.} Let $\Phi_0$ be the map of Theorem~\ref{thm:metric} for $\kappa/4$, a large order $m_0$ and $\delta=\beta/2$. Near $f_1c_*\in X_1^{\kappa/2}$ take $r_2$ small and fixed, independent unit timelike $\omega_1,\dots,\omega_d$, and $a_j\in C$ with $f_1a_j$ within $Cs$ of $\exp_{f_1c_*}(-r_2\omega_j)$. Put $W_i=(\Vol_i(f_ia_j,\cdot))_{j\le d}$.
 By Lemma~\ref{lem:volsmooth}, rescaled by $r_2$, the function $\Vol_1(f_1a_j,\cdot)$ is smooth and close to $c_d\tau^d$, whose gradient at $f_1c_*$ is a nonzero multiple of $\omega_j^\flat$. So $W_1$ is a chart with uniform bounds. Since $\Vol_2(\Phi_0p,\Phi_0q)=\Vol_{\Phi_0^*g_2}(p,q)$ for these small diamonds and $\Phi_0f_1a_j$ is close to $f_2a_j$, $W_2\circ\Phi_0$ is close to $W_1$ in any fixed $C^j$ for small $\varepsilon$, so $W_2$
-is a chart too. By \eqref{eq:vol} the local map $W_2^{-1}\circ W_1$ satisfies $d_{h_2}(W_2^{-1}W_1(f_1c),f_2c)\le C\varepsilon$. Two such maps differ by $C\varepsilon$ at elements, which are $Cs$-dense, hence everywhere by Lemma~\ref{lem:sample} with $k>d/2$. Glue them as in Step~4 of the proof of Theorem~\ref{thm:metric}. The result $\Phi$, on a neighbourhood $U_0$ of $X_1^\kappa$, has uniform $C^k$ bounds for all $k$,
+is a chart too. By \eqref{eq:vol} the local map $W_2^{-1}\circ W_1$ satisfies $d_{h_2}(W_2^{-1}W_1(f_1c),f_2c)\le C\varepsilon$. Two such maps differ by $C\varepsilon$ at elements, which are $Cs$-dense, hence on overlaps of slightly smaller balls by Lemma~\ref{lem:sample} with $k>d/2$. Glue them as in Step~4 of the proof of Theorem~\ref{thm:metric}. The result $\Phi$, on a neighbourhood $U_0$ of $X_1^\kappa$, has uniform $C^k$ bounds for all $k$,
 is $C^j$-close to $\Phi_0$ and injective, and
 \begin{equation}\label{eq:pos}
 d_{h_2}(\Phi(f_1c),f_2c)\le C\varepsilon .

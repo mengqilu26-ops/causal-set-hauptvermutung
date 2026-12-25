@@ -6,3 +6,4 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 - `check_weyl.py`: the same estimate for d = 4 plane waves, which have Weyl curvature. The relative deviation is quadratic in (frequency x duration), and quartic in vacuum.
 - `check_counterexamples.py`: the wave lemma, the lower bound for distances, the faithful lattice, and the hidden circle and thin cylinder examples.
 - `check_exponent.py` (about 45 s): an independent lower-bound example with two bounded derivatives in d = 2, 3, 4, and the cancellation of curvature terms between two nearby metrics.
+- `check_2d.py` (about 1 s): the volume estimate in d = 2 up to rapidity factor 1000. The error divided by tau^2 stays below 0.06, and the sqrt(u) loss in the shifting lemma is seen to be sharp.
