@@ -1,13 +1,14 @@
 # A finite-density version of the causal set Hauptvermutung
 
-`hauptvermutung.pdf` (source: `hauptvermutung.tex`) proves one precise version of the conjecture. **Working draft, not peer reviewed.**
+`hauptvermutung.pdf` (source: `hauptvermutung.tex`) proves one precise version of the conjecture. **Working draft, version 2, not peer reviewed.**
 
-If one finite causal set embeds faithfully (order exact, interval counts = density x volume up to Poisson-size errors) in two compact regions of the same dimension d at the same density rho, then:
+If one finite causal set embeds faithfully (order exact, interval counts = density x volume up to Poisson-size errors) in two compact regions of bounded geometry at the same density rho, then, with s the discreteness length up to a logarithm:
 
-1. their Lorentzian distances agree on the causal set up to O((log rho / rho)^(1/(2d))), with explicit dependence on size and curvature scale (Theorem 3);
-2. Poisson sprinklings are faithful in this sense with probability tending to 1 (Theorem 4);
-3. the regions, if they have no thin parts, are close in Lorentzian Gromov-Hausdorff distortion, and isometric in the limit (Theorems 6 and 7).
+1. the dimensions agree (Proposition 9);
+2. Lorentzian distances agree up to O(s^(1/2)) with explicit constants (Theorem 3), and up to O(s) in d >= 4 for macroscopically timelike pairs (Theorem 7; weaker exponents in d = 2, 3);
+3. away from the boundary a diffeomorphism onto its image makes the metric tensors agree up to O(s^(1-delta)) in every C^m, for d >= 4 (Theorem 8);
+4. Poisson sprinklings are faithful with probability tending to 1 (Theorem 4).
 
-Not proved: closeness of the metric tensors with a rate, non-compact spacetimes at fixed density, or embeddings of different dimension. See the last section of the paper.
+Not proved: anything about whole non-compact spacetimes at fixed density, metric closeness up to the boundary, or optimal exponents. See the last section.
 
 `numerics/` holds sanity checks of two inputs.

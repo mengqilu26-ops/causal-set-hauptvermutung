@@ -13,18 +13,18 @@
 \newcommand{\Vol}{V}\newcommand{\R}{\mathbb R}
 \newcommand{\pl}{p\le q}
 \title{A finite-density Hauptvermutung for compact regions,\\ from order and number alone}
-\author{Working draft, not peer reviewed}
+\author{Working draft, version 2, not peer reviewed}
 \date{25 December 2026}
+\newcommand{\G}{\mathcal G}
 \begin{document}\maketitle
 \begin{abstract}
-Let one finite causal set $C$ embed into two compact, causally convex spacetime regions $X_1,X_2$ of the
-same dimension $d\ge2$, preserving order exactly and with the number of elements in every causal interval equal to
-$\rho\times$volume up to Poisson-size errors. We prove that the two Lorentzian distances then agree on $C$ up to
-an explicit error of order $(\log\rho/\rho)^{1/(2d)}$, whose constant depends only on the size and curvature
-scale of the regions. For regions without thin parts the two spacetimes are therefore close in Lorentzian Gromov--Hausdorff
-distortion, and in the limit $\rho\to\infty$ their interiors are isometric. Poisson sprinklings satisfy the
-hypothesis with probability tending to one. No assumption about longest chains is used. The
-constants must depend on curvature and size, because known counterexamples show the statement fails without such control.
+Let one finite causal set $C$ embed into two compact, causally convex spacetime regions $X_1,X_2$, preserving order exactly and with the number of
+elements in every causal interval equal to $\rho\times$volume up to Poisson-size errors. We prove, with constants uniform over regions of bounded geometry:
+(i) the dimensions agree; (ii) the Lorentzian distances agree on $C$ up to $O(s^{1/2})$, where $s\sim(\Lambda/\rho)^{1/d}$ is the discreteness length up to
+a logarithm, and up to $O(s^\beta)$ for macroscopically timelike pairs, with $\beta=1$ for $d\ge4$; (iii) away from the boundary there is a diffeomorphism $\Phi$ onto its image, matching the two embeddings
+up to $O(s^\beta)$, with $\|\Phi^*g_2-g_1\|_{C^m}=O(s^{\beta-\delta})$ for every $m$ and $\delta>0$. Poisson sprinklings satisfy the
+hypothesis with probability tending to one. Only order and interval counts are used. The constants must depend on curvature and size, because known
+counterexamples show that the statement fails without such control.
 \end{abstract}
 
 \section{Statement}
@@ -79,14 +79,50 @@ constants $H,r_0,K,D$ and every $(\rho,\Lambda)$-faithful $f_2:C\to X_2$, $\Lamb
 $O\bigl((\log\rho/\rho)^{1/(2d)}\bigr)$, uniformly in $X_2$.
 \end{corollary}
 
-To speak about all points and not only elements, fix a Riemannian metric $h$ on $M$. Call $X$ \emph{thick} if there are $\kappa,u_0>0$
-such that for $x\in X$, $0<u\le u_0$ there are $p,q\in X$ with $J(p,q)\subset B_h(x,u)$ and $\tau(p,q)\ge\kappa u$. A uniform interior cone
+\paragraph{Uniform classes.} The remaining statements need constants that do not depend on the individual regions. (For two \emph{fixed} non-isometric regions,
+Theorem~\ref{thm:rigid} says that they share no faithful causal set at large $\rho$, so a bound with constants depending on the two regions would say little.)
+Let $t$ be a smooth function with past-directed timelike gradient, $T=-\nabla t/|\nabla t|$, $h=g+2T^\flat\otimes T^\flat$ the associated Riemannian metric, and $\varphi_u$ the flow of $T$.
+
+\begin{definition}[Bounded geometry]\label{def:class}
+Fix $d$, $H$, $u_1,r_1>0$ and $B_0,B_1,\dots$. The class $\G$ consists of all compact causally convex $X\subset(M,g,t)$, $M$ globally hyperbolic, such that for $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$
+the height of $t$ on $X'$ is at most $H$, and each $p\in X'$ is the centre of a chart $\{|x|<r_1\}\to M$ in which $g(0)=\eta$, $T(0)=\partial_0$, $|g-\eta|\le\frac1{10}$, $|\partial^jg|,|\partial^jt|\le B_j$ for all $j\ge1$, and
+$|\nabla t|\in[B_0^{-1},B_0]$.
+\end{definition}
+By compactness every compact causally convex region lies in some such class. All constants below depend only on the class and on the parameters named. In particular, regions in $\G$ are controlled with common $H,r_0,K,D$.
+Write $s=(6\Lambda/c_d\rho)^{1/d}$ as in \eqref{eq:main}, $X^\kappa=\{x\in X:\ B_h(x,\kappa)\subset X\}$ for the deep interior, and
+\[
+\beta=1\ (d\ge4),\qquad \beta=\tfrac67\ (d=3),\qquad\beta=\tfrac23\ (d=2).
+\]
+
+\begin{theorem}[Sharper distances]\label{thm:sharp}
+Let $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, and let $\kappa>0$. There are $C_\kappa,s_\kappa>0$ such that if $s\le s_\kappa$ and $c_-\prec c\prec c'$ satisfy $\tau_1(f_1c_-,f_1c)\ge\kappa$ and
+$\tau_1(f_1c,f_1c')\ge\kappa$, then
+\[|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le C_\kappa s^\beta .\]
+\end{theorem}
+For $d\ge4$ the error is of the order of the discreteness length itself, up to the factor $\Lambda^{1/d}$.
+
+\begin{theorem}[Closeness of the metrics]\label{thm:metric}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,\beta)$. There are $C_*,s_*>0$ such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings and $s\le s_*$, then there is a smooth open embedding $\Phi$ of a neighbourhood
+of $X_1^\kappa$ into $X_2$ with
+\[
+\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*s^{\beta-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*s^\beta\quad\text{whenever }f_1c\in X_1^\kappa .
+\]
+\end{theorem}
+The roles of $X_1$ and $X_2$ can be exchanged. For $\Lambda=O(\log\rho)$ and $d\ge4$ the metrics agree up to $O(\rho^{-1/d+\delta})$ for every $\delta>0$.
+
+\begin{proposition}[Dimension]\label{prop:dim}
+Let $X_1,X_2$ be controlled with common $H,r_0,K$ and dimensions $d_1,d_2\ge2$, sharing a $(\rho,\Lambda)$-faithful $C$. Let $s_i=(6\Lambda/c_{d_i}\rho)^{1/d_i}$. There is $A$ depending only on $d_1,d_2$ such that
+if some pair in $C$ has $\tau_1\ge A\frac{H}{r_0}s_1$ and some pair has $\tau_2\ge A\frac H{r_0}s_2$, then $d_1=d_2$.
+\end{proposition}
+So assuming equal dimension elsewhere costs nothing. If the densities differ, rescale $g_2$ by a constant to equalize them.
+
+Call $X$ \emph{thick} with constants $\kappa_0,u_0$ if for $x\in X$, $0<u\le u_0$ there are $p,q\in X$ with $J(p,q)\subset B_h(x,u)$ and $\tau(p,q)\ge\kappa_0u$. A uniform interior cone
 condition suffices. A \emph{correspondence} is $R\subset X_1\times X_2$ projecting onto both factors, and its
 distortion is $\sup|\tau_1(x,x')-\tau_2(y,y')|$ over $(x,y),(x',y')\in R$.
 
-\begin{theorem}[Closeness of the spacetimes]\label{thm:GH}
-If moreover $X_1,X_2$ are thick, there are $C_*,\varepsilon_*>0$ depending only on the two regions such that if $\Lambda/\rho\le\varepsilon_*$, then
-$X_1,X_2$ admit a correspondence of distortion at most $C_*(\Lambda/\rho)^{1/(2d)}$.
+\begin{theorem}[Closeness up to the boundary]\label{thm:GH}
+There are $C_*,s_*>0$, depending only on $\G,\kappa_0,u_0$, such that if $X_1,X_2\in\G$ are thick with these constants and share a $(\rho,\Lambda)$-faithful causal set with $s\le s_*$, then
+they admit a correspondence of distortion at most $C_*s^{1/2}$.
 \end{theorem}
 
 \begin{theorem}[Uniqueness in the limit]\label{thm:rigid}
@@ -149,7 +185,7 @@ $2\theta\ell$ from the bad indices, and $\sum r_i^2\le r_0H$, $\sum r_i'^2\le r_
 \begin{proposition}\label{prop:G2}
 Let $X$ be compact and causally convex in a globally hyperbolic $M$, and $t$ a smooth function with past-directed timelike gradient. Then
 (G1), (G2) hold for some $H,r_0,K$. If in the frame given by $\nabla t$ the geometry has scale $\lambda$ (curvature $\lesssim\lambda^{-2}$, convexity radius
-$\gtrsim\lambda$, derivatives of the unit normal $\lesssim\lambda^{-1}$, lapse comparable to $1$), then $r_0\gtrsim\lambda$, $K\lesssim\lambda^{-2}$ with constants depending on $d$ only.
+$\gtrsim\lambda$, derivatives of the unit normal $\lesssim\lambda^{-1}$, lapse comparable to $1$), then $r_0\gtrsim\lambda$, $K\lesssim\lambda^{-2}$ with constants depending on $d$ only. Over a class $\G$ (Definition~\ref{def:class}) all constants are uniform.
 \end{proposition}
 \begin{proof}
 (G1) is compactness. Fix a Riemannian metric $h$; $C$ denotes constants depending on $X$. For future causal $v$ over $X$, $dt(v)\ge C^{-1}|v|_h$, so for $p\le q$ in $X$ with height $r$
@@ -185,15 +221,16 @@ $x$ lies on a null geodesic to $q_{\sigma_*}$, and points $x'\ll x$ in $J^+(p)$ 
 $\partial J^+(p)$ slightly before $x$ on the null geodesic from $p$ to $x$. They are $\ll q_{\sigma_*}$, because the path through $x$ is a broken null geodesic, $p\ll q_{\sigma_*}$ being joined by no unbroken one.)
 
 \begin{remark} (G2) agrees with the known expansion of the volume of a small diamond, whose first corrections are $R\tau^2$ and
-$\mathrm{Ric}(w,w)$. The latter is $O(r^2)$ and not $O(\tau^2)$, so for $d\ge3$ the height $r$ in (G2) cannot be replaced by $\tau$.\end{remark}
+$\mathrm{Ric}(w,w)$. The latter is $O(r^2)$ and not $O(\tau^2)$, so for $d\ge3$ the height $r$ in (G2) cannot be replaced by $\tau$. Numerically, for conformally flat test metrics in $d=3,4$ and boosts up to $\gamma\approx300$, the relative error
+divided by $r^2$ stays below $0.15$, while divided by $\tau^2$ it grows like $\gamma^2$ (\texttt{numerics/check\_boost.py}).\end{remark}
 
 \section{Shifting lemma}
-Let $\varphi_u$ be the flow of a future timelike field $T$ with $|T|_h=1$. For $u_1$ small, $X':=J^+(\varphi_{-u_1}X)\cap J^-(\varphi_{u_1}X)$ is compact and causally convex. $C$, $E$ denote constants depending on $X'$.
+Let $X\in\G$, with $T,h,\varphi_u,X'$ as in Definition~\ref{def:class}. $X'$ is compact and causally convex. $C$, $E$ denote constants of the class.
 \begin{lemma}\label{lem:shift} For small $u\ge0$ and $p,z\in X'$:
 \begin{itemize}
 \item[(a)] if $p\le z$ then $\varphi_u(p)\le\varphi_{Eu}(z)$;
 \item[(b)] $\tau(\varphi_{-u}p,z)\le\tau(p,z)+C\sqrt u$ and $\tau(p,\varphi_uz)\le\tau(p,z)+C\sqrt u$, if $\varphi_{-u}p$, resp.\ $\varphi_uz$, is in $X'$;
-\item[(c)] $|\tau(x,z)-\tau(x',z')|\le C\sqrt{u}$ if $x,x',z,z'\in X$ and $d_h(x,x'),d_h(z,z')\le u$.
+\item[(c)] $|\tau(x,z)-\tau(x',z')|\le C\sqrt{u}$ if $x,x',z,z'\in X$ and $d_h(x,x'),d_h(z,z')\le u$. If moreover $\tau(x,z)\ge\kappa$ and $u\le u(\kappa)$, the bound improves to $C_\kappa u$.
 \end{itemize}\end{lemma}
 \begin{proof}
 For a causal curve $\gamma$ with velocity $v$ and $\beta(s)=\varphi_{u(s)}(\gamma(s))$,
@@ -208,7 +245,7 @@ For $u$ small, $g(T,d\varphi_uv)\le-C^{-1}|v|_h$ for all future causal $v$.
 With $u(s)=u(1-s)$, $\beta$ runs from $p$ to $z$ and \eqref{eq:beta} gives $g(\beta',\beta')\le-L^2+C'u$. If $L^2\le C'u$ there is nothing to prove. Otherwise $\beta$ is future timelike
 (deform $u$ to $0$) with length $\ge\sqrt{L^2-C'u}\ge L-\sqrt{C'u}$. The second claim is the time-reverse.
 
-(c) For a constant $C$, $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'$, and $d_h(z,z')\le u$ implies $z'\le\varphi_{Cu}z$. So $\tau(x',z')\le\tau(\varphi_{-Cu}x,\varphi_{Cu}z)\le\tau(x,z)+C\sqrt u$ by (b) twice. Exchange the roles.
+(c) For a constant $C$, $d_h(x,x')\le u$ implies $\varphi_{-Cu}x\le x'$, and $d_h(z,z')\le u$ implies $z'\le\varphi_{Cu}z$. So $\tau(x',z')\le\tau(\varphi_{-Cu}x,\varphi_{Cu}z)\le\tau(x,z)+C\sqrt u$ by (b) twice. Exchange the roles. If $L\ge\kappa$ in (b), then $\sqrt{L^2-C'u}\ge L-C'u/\kappa$ for small $u$, which gives the improvement.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:poisson}}
@@ -228,14 +265,95 @@ and likewise from below with the inner diamond. This is \eqref{eq:faith} with $\
 
 Corollary~\ref{cor:prob} follows, since Theorem~\ref{thm:main} is deterministic once $f_1$ is faithful.
 
+\section{Proof of Theorem~\ref{thm:sharp}}
+$C$ now denotes constants depending on $\G$ and $\kappa$, and $s$ is small. The gain over Theorem~\ref{thm:main} has two sources. Displacements along the curve telescope, and Theorem~\ref{thm:main} itself bounds the boosts in $X_2$.
+
+\begin{lemma}[No large boosts]\label{lem:boost}
+Let $x,p,q\in X\in\G$ with $\tau(x,p)\ge\kappa/4$, $p\le q$. Then $\tau(x,q)-\tau(x,p)\ge C^{-1}d_h(p,q)$, and $d_h(p,q)$ is bounded below by $C^{-1}(t(q)-t(p))$.
+\end{lemma}
+\begin{proof}
+Join $p$ to $q$ by a piecewise smooth causal curve $\sigma$ with $|\sigma'|_h=1$ and set $F(u)=\tau(x,\sigma(u))$, a continuous function. Let $\gamma$ be a maximizer from $x$ to $\sigma(u)$, of length $L\ge\kappa/4$, with final unit tangent $U$. Affinely parametrized on $[0,1]$ it has
+$|\gamma'|_h\le C$, as in Lemma~\ref{lem:shift}(b), so $|U|_h\le C$ and $-g(U,v)\ge C^{-1}$ for all future causal $v$ with $|v|_h=1$. Vary $\gamma$ with the start fixed and the end moving along $\sigma$. By the first variation formula the lengths grow at rate
+$-g(U,\sigma'(u))\ge C^{-1}$. So the lower right derivative of $F$ is at least $C^{-1}$ everywhere, and $F$ grows by at least $C^{-1}$ times the $h$-length of $\sigma$. The second claim holds because $|dt|_h\le C$ on $X'$.
+\end{proof}
+
+By Theorem~\ref{thm:main} the hypotheses hold in $X_2$ with $\kappa/2$ in place of $\kappa$ if $s$ is small. So, exchanging roles, it suffices to assume $\tau_1\ge\kappa/2$ for both pairs and to prove $\tau_2(f_2c,f_2c')\ge\tau-Cs^\beta$ with $\tau:=\tau_1(f_1c,f_1c')$.
+Write $\varepsilon_0=Cs^{1/2}$ for the bound of Theorem~\ref{thm:main}. Let $\gamma$ be a maximizing geodesic from $f_1c$ to $f_1c'$, and $\ell=\tau/n$ small, to be chosen, with $\ell\ge\sqrt s$.
+
+\emph{Chain.} Set $z_0=c$, $z_n=c'$, and for $0<i<n$ choose $z_i\in C$ with $f_1z_i\in J(\gamma(i\ell-s),\gamma(i\ell+s))$, which exists as in Section~2. As $s\ll\ell$, $z_i\prec z_{i+1}$.
+
+\emph{Telescoping in $X_1$.} Since $\tau\ge\kappa/2$, $\gamma$ has uniformly bounded boost. In Fermi coordinates $(\vartheta,y)$ along pieces of $\gamma$, $g=-d\vartheta^2+dy^2+O(|y|^2)$ uniformly, and $f_1z_i=(\vartheta_i,y_i)$ with $|\vartheta_i-i\ell|,|y_i|\le Cs$.
+The coordinate segment from $f_1z_i$ to $f_1z_{i+1}$ has squared length at least $(\Delta_i\vartheta)^2(1-Cs^2)-Cs^2$, where $\Delta_i\vartheta=\vartheta_{i+1}-\vartheta_i\in[\ell/2,2\ell]$. So
+\[
+t_i:=\tau_1(f_1z_i,f_1z_{i+1})\ge\Delta_i\vartheta-C\frac{s^2}\ell,\qquad\sum_it_i\ge\vartheta_n-\vartheta_0-Cn\frac{s^2}\ell\ge\tau-C\frac{s^2}{\ell^2}.
+\]
+
+\emph{Boosts in $X_2$.} We have $d_{h_1}(f_1z_i,f_1z_{i+1})\le C\ell$ and $\tau_1(f_1c_-,f_1z_i)\ge\kappa/2$, so Lemma~\ref{lem:shift}(c) gives $\tau_1(f_1c_-,f_1z_{i+1})-\tau_1(f_1c_-,f_1z_i)\le C\ell$. By Theorem~\ref{thm:main} the same difference in $X_2$ is
+at most $C\ell+2\varepsilon_0$. By Lemma~\ref{lem:boost} the height of $f_2z_i\le f_2z_{i+1}$ is at most $C(\ell+\varepsilon_0)\le C\ell$.
+
+\emph{Transfer.} Now (G2) holds for these pairs in both spaces with relative error $C\ell^2$, and as in Section~2 equality of counts costs a relative volume error $C(s/\ell)^{d/2}$. So $\tau_2(f_2z_i,f_2z_{i+1})\ge t_i\bigl(1-C\ell^2-C(s/\ell)^{d/2}\bigr)$ and
+\[
+\tau_2(f_2c,f_2c')\ge\tau-C\Bigl(\frac{s^2}{\ell^2}+\ell^2+\Bigl(\frac s\ell\Bigr)^{d/2}\Bigr).
+\]
+For $d\ge4$ take $\ell\sim s^{1/2}$: all terms are $O(s)$. For $d=3$ take $\ell\sim s^{3/7}$, for $d=2$ take $\ell\sim s^{1/3}$: the last two terms are $O(s^{6/7})$, resp.\ $O(s^{2/3})$, and the first is smaller. \hfill$\blacksquare$
+
+\section{Proof of Theorem~\ref{thm:metric}}
+Put $\varepsilon=C s^\beta$, the bound of Theorem~\ref{thm:sharp} for a suitable $\kappa'\ll\kappa$. Note $s\le C\varepsilon$. The idea is to use proper times from a few elements as coordinates, as in satellite positioning. The coordinates then nearly agree in both spacetimes, and
+the eikonal equation $g^{-1}(d\tau_a,d\tau_a)=-1$, for enough elements $a$, determines the metric by linear algebra.
+
+\emph{Step 0. Density and depth.} Every point of $X_1^{\kappa/4}$ is within $Cs$ of $f_1(C)$, by (G2) and \eqref{eq:faith} applied to a small diamond around it. If $f_1c\in X_1^{\kappa/4}$, choose $p\prec c\prec q$ in $C$ with $\tau_1(f_1p,f_1c),\tau_1(f_1c,f_1q)\ge C^{-1}$. By Theorem~\ref{thm:main} the same holds in $X_2$ with a
+smaller constant, and by Lemma~\ref{lem:shift}(c), applied in $X'_2$, a ball $B_{h_2}(f_2c,\kappa')$ lies in $J(f_2p,f_2q)\subset X_2$. So depth transfers, and Theorem~\ref{thm:sharp} is available near $f_1c$ and $f_2c$ for pairs at a small fixed scale.
+
+\emph{Step 1. Coarse bi-Lipschitz bound.} For $f_1c,f_1\tilde c\in X_1^{\kappa/4}$ close to each other,
+\begin{equation}\label{eq:lip}
+d_{h_2}(f_2c,f_2\tilde c)\le C\bigl(d_{h_1}(f_1c,f_1\tilde c)+\varepsilon\bigr),
+\end{equation}
+and the same with the roles exchanged. Indeed, let $r=d_{h_1}(f_1c,f_1\tilde c)$. There is $w\in C$ with $c,\tilde c\prec w$ and both $f_1c,f_1\tilde c$ within $C(r+s)$ of $f_1w$. Take $x\in C$ with $x\prec c,\tilde c$ at a fixed macroscopic $\tau_1$, and a further element at macroscopic distance in the past of $x$, to serve as $c_-$ in Theorem~\ref{thm:sharp}. Then
+$\tau_1(f_1x,f_1w)-\tau_1(f_1x,f_1c)\le C(r+s)$, so by Theorem~\ref{thm:sharp} the difference in $X_2$ is at most $C(r+\varepsilon)$, and Lemma~\ref{lem:boost} gives $d_{h_2}(f_2c,f_2w)\le C(r+\varepsilon)$. The same holds for $\tilde c$.
+
+\emph{Step 2. Charts.} Let $f_1c_*\in X_1^{\kappa/2}$ and let $r_2$ be small, depending on $\G,\kappa$. Let $N=d(d+1)/2$. Choose, once and for all, future unit timelike vectors $\omega_1,\dots,\omega_N$ in Minkowski space such that $\omega_1,\dots,\omega_d$ are independent and
+the linear map $S\mapsto(S(\omega_b^\flat,\omega_b^\flat))_{b\le N}$ on quadratic forms is invertible. This is possible because a quadratic form vanishing on an open set of timelike covectors is zero. Pick $a_b\in C$ with $f_1a_b$ within $Cs$ of $\exp_{f_1c_*}(-r_2\omega_b)$. On a ball of radius $r_3\ll r_2$ around $f_1c_*$ the functions
+$P_b:=\tau_1(f_1a_b,\cdot)$ are smooth with $C^k$ bounds for all $k$, since the pairs lie in convex neighbourhoods with bounded boost. Their differentials at $f_1c_*$ are close to $-\omega_b^\flat$. Hence, for $r_3$ small, $F=(P_1,\dots,P_d)$ is a chart with uniform bounds.
+
+In $X_2$ let $Q_b:=\tau_2(f_2a_b,\cdot)$ near $f_2c_*$. By Theorem~\ref{thm:sharp} $Q_b(f_2c_*)\ge r_2/2$, and by \eqref{eq:lip}, applied along a chain of nearby elements, $d_{h_2}(f_2a_b,f_2c_*)\le Cr_2$. So $Q_b$ is also smooth with uniform $C^k$ bounds on a fixed ball. Put $G=(Q_1,\dots,Q_d)$. We claim $|dG(v)|\ge C^{-1}|v|$ at $f_2c_*$. Given a unit vector $v$ there and a small $\mu$, choose
+$c\in C$ with $f_2c$ within $Cs$ of the point at distance $\mu$ in direction $v$. By \eqref{eq:lip} and its converse, $C^{-1}\mu-C\varepsilon\le d_{h_1}(f_1c,f_1c_*)\le C(\mu+\varepsilon)$. So $|F(f_1c)-F(f_1c_*)|\ge C^{-1}\mu-C\varepsilon$, and by Theorem~\ref{thm:sharp}
+$|G(f_2c)-G(f_2c_*)|\ge C^{-1}\mu-C\varepsilon$. The left side is at most $\mu|dG(v)|+C\mu^2+Cs$. Fixing $\mu$ small and then taking $\varepsilon$ small proves the claim. So $G$ is a chart on a fixed ball, with uniform bounds. Both charts cover a common ball $\mathcal B\subset\R^d$ around $F(f_1c_*)$ of uniform radius.
+
+\emph{Step 3. Comparison.} In the charts, $P_b$ and $Q_b$ become functions $\hat P_b=P_b\circ F^{-1}$, $\hat Q_b=Q_b\circ G^{-1}$ on $\mathcal B$ with uniform $C^k$ bounds. For $f_1c$ in the chart,
+$|F(f_1c)-G(f_2c)|\le C\varepsilon$ and $|P_b(f_1c)-Q_b(f_2c)|\le\varepsilon$, so $|\hat P_b-\hat Q_b|\le C\varepsilon$ at $F(f_1c)$. These points are $Cs$-dense and $s\le C\varepsilon$, so $|\hat P_b-\hat Q_b|\le C\varepsilon$ on $\mathcal B$. By interpolation with the $C^k$ bounds,
+\begin{equation}\label{eq:interp}
+\|\hat P_b-\hat Q_b\|_{C^j(\mathcal B)}\le C_k\,\varepsilon^{1-j/k}\qquad(j\le k).
+\end{equation}
+Let $\hat g_1,\hat g_2$ be the metrics in the charts $F,G$. A Lorentzian distance from a point satisfies the eikonal equation, so
+\[
+\hat g_1^{-1}(d\hat P_b,d\hat P_b)=-1,\qquad\hat g_2^{-1}(d\hat Q_b,d\hat Q_b)=-1,\qquad b=1,\dots,N .
+\]
+For given covectors these are $N$ linear equations for the $N$ components of $\hat g_i^{-1}$. By the choice of $\omega_b$ the system for $i=1$ is uniformly invertible, and by \eqref{eq:interp} so is the one for $i=2$. By Cramer's rule both metrics are the \emph{same} smooth function of $(d\hat P_b)_b$, resp.\ $(d\hat Q_b)_b$. Hence
+\[
+\|\hat g_1-\hat g_2\|_{C^m(\mathcal B)}\le C\varepsilon^{1-(m+1)/k}.
+\]
+As $k$ is arbitrary, the local maps $\Phi_{c_*}:=G^{-1}\circ F$ satisfy $\|\Phi_{c_*}^*g_2-g_1\|_{C^m}\le C\varepsilon^{1-\delta}$ on a ball of uniform radius $r_4$ around $f_1c_*$, and $d_{h_2}(\Phi_{c_*}(f_1c),f_2c)\le C\varepsilon$ there.
+
+\emph{Step 4. Gluing.} Take a maximal $r_4/4$-separated set of points $f_1c_\alpha$ in $X_1^{\kappa/2}$, with local maps $\Phi_\alpha$. The balls of radius $r_4/2$ around them cover a neighbourhood of $X_1^\kappa$ with uniformly bounded multiplicity. On overlaps two local maps are both within $C\varepsilon$ of $f_1c\mapsto f_2c$ at a $Cs$-dense set, so they differ by $C\varepsilon$ in
+$C^0$ and by $C\varepsilon^{1-\delta}$ in $C^{m+1}$, by interpolation. Let $\Phi(x)$ be the Riemannian centre of mass for $h_2$ of the points $\Phi_\alpha(x)$, weighted by a partition of unity with uniform bounds. It is smooth and $C\varepsilon^{1-\delta}$-close in $C^{m+1}$ to each $\Phi_\alpha$. So
+$\|\Phi^*g_2-g_1\|_{C^m}\le C\varepsilon^{1-\delta}\le Cs^{\beta-\delta}$ and $d_{h_2}(\Phi(f_1c),f_2c)\le C\varepsilon$.
+
+\emph{Injectivity.} $\Phi$ is $C^1$-close to $\Phi_\alpha$, hence a diffeomorphism onto its image on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, take elements within $Cs$ of $x,\tilde x$. Their $f_2$-images are within $C\varepsilon$ of each other, so by the converse of \eqref{eq:lip} $d_{h_1}(x,\tilde x)\le C\varepsilon$, a contradiction
+for small $s$. \hfill$\blacksquare$
+
+\section{Proof of Proposition~\ref{prop:dim}}
+Let $\tau:=\tau_1(f_1c,f_1c')\ge A\theta s_1$, $\theta=H/r_0\ge1$. Cut the maximizer $\gamma$ into $n=\lceil8\theta\rceil$ steps of length $\ell=\tau/n$, so $\ell/s_1\ge A/9$. Fewer than $4\theta$ steps have $t_1$-height above $r_0/4$. For the others choose $z_i^\pm$ as in Section~2. Fewer than $4\theta$ of them have $t_2$-height above $r_0/4$. So some step is good in both
+senses. On it (G2) has relative error at most $Kr_0^2/16\le\frac1{32}$. Let $z\in C$ have $f_1z\in J(\gamma((i+\frac12)\ell-s_1),\gamma((i+\frac12)\ell+s_1))$. For $A$ large, $\Vol_1(f_1z_i^-,f_1z)$ and $\Vol_1(f_1z,f_1z_i^+)$ are at least $0.92\cdot2^{-d_1}\Vol_1(f_1z_i^-,f_1z_i^+)$. All three volumes are large multiples of $\Lambda/\rho$, so equality of counts gives the same in $X_2$ with $0.92$ replaced by $0.9$.
+In $X_2$ the smaller of $\tau_2(f_2z_i^-,f_2z),\tau_2(f_2z,f_2z_i^+)$ is at most half of $\tau_2(f_2z_i^-,f_2z_i^+)$, so the smaller volume is at most $\frac{33}{31}2^{-d_2}\Vol_2(f_2z_i^-,f_2z_i^+)$. Hence $0.9\cdot2^{-d_1}\le1.07\cdot2^{-d_2}$, so $d_2\le d_1$. Exchange the roles. \hfill$\blacksquare$
+
 \section{Proofs of Theorems~\ref{thm:GH} and~\ref{thm:rigid}}
 \begin{proof}[Proof of Theorem~\ref{thm:GH}]
-Let $u=s/\kappa$, small if $\Lambda/\rho$ is. For $x\in X_i$ take $p,q$ from thickness. By (G2), $\rho \Vol(p,q)\ge\frac12\rho c_ds^d=3\Lambda$, so $J(p,q)$ contains an element: every point of $X_i$ is within $h$-distance $u$ of
+Let $u=s/\kappa_0$, small if $s$ is. For $x\in X_i$ take $p,q$ from thickness. By (G2), $\rho \Vol(p,q)\ge\frac12\rho c_ds^d=3\Lambda$, so $J(p,q)$ contains an element: every point of $X_i$ is within $h$-distance $u$ of
 $f_i(C)$. Let $R$ be the set of $(x,y)$ for which some $c\in C$ has $d_{h_1}(x,f_1c)\le u$, $d_{h_2}(y,f_2c)\le u$. It is a correspondence, and by Lemma~\ref{lem:shift}(c) and Theorem~\ref{thm:main} its distortion is at most
-$13\sqrt{HDs/r_0}+C\sqrt u\le C_*\sqrt s$, up to renaming $C_*$.
+$13\sqrt{HDs/r_0}+C\sqrt u\le C_*\sqrt s$.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:rigid}]
-Theorem~\ref{thm:GH} gives correspondences $R_n$ with distortion $\to0$; replace them by their closures. A subsequence converges in the Hausdorff sense in the compact $X_1\times X_2$ to a closed $R$ that projects onto both factors. As $\tau_i$ is
+$X_1,X_2$ lie in a common class $\G$, so Theorem~\ref{thm:GH} gives correspondences $R_n$ with distortion $\to0$; replace them by their closures. A subsequence converges in the Hausdorff sense in the compact $X_1\times X_2$ to a closed $R$ that projects onto both factors. As $\tau_i$ is
 continuous, $R$ has distortion $0$: $\tau_1(x,x')=\tau_2(y,y')$ for $(x,y),(x',y')\in R$.
 
 Let $x\in\operatorname{int}X_1$, $(x,y)\in R$. Choose $x_-\ll x\ll x_+$ in $X_1$ and partners $y_\pm$. Then $y_-\ll y\ll y_+$, so $y$ lies in the open set $I^+(y_-)\cap I^-(y_+)\subset X_2$: $y$ is interior. If also $(x,\tilde y)\in R$, then
@@ -252,18 +370,19 @@ The informal conjecture has the same clause: the geometry must not vary near the
 
 \paragraph{Relation to other work.} M\"uller \cite{Muller} and Braun \cite{Braun} treat the infinite-density or full-statistics limit. Mondino and S\"amann \cite{MS} prove uniqueness of
 limits, assuming that the chain-length spaces converge. M\"uller \cite{Muller} also proves a finite version for a distance built from volumes of pasts and futures, which does not control proper time uniformly. The closest result is Madsen's preprint \cite{Madsen}. It claims a
-diffeomorphism $\Phi$ with $\Phi^*g_2\approx g_1$, a stronger type of conclusion, but assumes in addition that longest chains approximate proper time (its condition F3) and leaves open whether order and number suffice.
-For the conclusion reached here they do. We also could not follow one step there: Remark~3.5 takes the images in $M_2$ of the anchors chosen in $M_1$ to be close to the same ideal configuration, whereas Lemma~4.1 only provides
-some elements near it in each spacetime separately. The present proof does not use that paper.
+diffeomorphism with $\|\Phi^*g_2-g_1\|=O(\rho^{-2/(5d)})$ up to logarithms, but assumes in addition that longest chains approximate proper time (its condition F3) and leaves open whether order and number suffice.
+Theorem~\ref{thm:metric} needs no such assumption. We also could not follow one step there: Remark~3.5 takes the images in $M_2$ of the anchors chosen in $M_1$ to be close to the same ideal configuration, whereas Lemma~4.1 only provides
+some elements near it in each spacetime separately. The present proof does not use that paper. Here the corresponding facts (no large boosts, independent coordinates in $X_2$) are Lemma~\ref{lem:boost} and Step~2 of the proof of Theorem~\ref{thm:metric}.
 
 \paragraph{What remains open.}
 \begin{enumerate}
-\item The conclusion is closeness of Lorentzian distances. A bound on $\Phi^*g_2-g_1$ in $C^0$ or better, with a rate and order and number only, is not proved here.
-\item The regions are compact and the constants degrade with $H/r_0$. Nothing is said about whole non-compact spacetimes at fixed $\rho$.
-\item Equal dimension and equal $\rho$ are assumed.
-\item The exponent $1/(2d)$ is what the method gives. It is not claimed to be optimal.
+\item The regions are compact and the constants depend on the geometry bounds. They are explicit only in Theorem~\ref{thm:main}. Nothing is said about whole non-compact spacetimes at fixed $\rho$, where a sprinkling of infinite volume almost surely has arbitrarily large voids.
+\item Closeness of the metrics is proved away from the boundary only. Up to the boundary we have Theorem~\ref{thm:GH}.
+\item We do not claim that the exponents are optimal.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
+
+\paragraph{Changes from version 1.} New: Theorems~\ref{thm:sharp} and~\ref{thm:metric}, Proposition~\ref{prop:dim}, and numerical tests for $d=3,4$. Corrected: in version 1 the constant in Theorem~\ref{thm:GH} was allowed to depend on the two regions, which made that statement nearly empty. It is now uniform over a class.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
