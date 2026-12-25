@@ -381,6 +381,31 @@ It remains to show that $\phi$ is a smooth isometry. For $d\ge3$ this is the Haw
 likewise $\phi^{-1}$. (iii) For future timelike $v$ at $x$ and small $\sigma>0$, $-\sigma^2g_1(v,v)=\tau_1(x,\exp_x\sigma v)^2=\tau_2(y,\phi(\exp_x\sigma v))^2=-\sigma^2g_2(d\phi v,d\phi v)+o(\sigma^2)$. So the quadratic forms $\phi^*g_2$ and $g_1$ agree on an open set, hence everywhere.
 \end{proof}
 
+\section{Lower bounds and necessity of the hypotheses}\label{sec:lower}
+\begin{lemma}\label{lem:wave}
+There is $A_d$ such that $\bigl|\int_J\cos(K\cdot x+\varphi)\,dx\bigr|\le A_dk^{-d/2}\Vol(J)^{1/2}$ for every causal diamond $J$ in Minkowski space, every spacelike covector $K$ with $K^2=k^2>0$ and every $\varphi$.
+\end{lemma}
+\begin{proof}
+Both sides are Lorentz invariant, so let $J$ be at rest, centred at $0$ and, by scaling, of proper time $1$. Write $K=(\omega,\vec\kappa)$, so $\kappa^2=\omega^2+k^2\ge k^2$. The slice at time $t$ is a ball of radius $R=\frac12-|t|$ in dimension $n=d-1$, whose Fourier transform is $(2\pi R/\kappa)^{n/2}J_{n/2}(\kappa R)$ with
+$J_{n/2}$ the Bessel function. As $|J_{n/2}(z)|\le Cz^{-1/2}$, this is at most $CR^{(n-1)/2}\kappa^{-d/2}\le Ck^{-d/2}$. Integrate over $t$.
+\end{proof}
+Let $g_\epsilon=(1+\epsilon\cos kx^1)^{2/d}\eta$. It has the causal order of $\eta$ and volume density $1+\epsilon\cos kx^1$. If $\epsilon\le\min\{\frac12,\frac1{2A_d}(\Lambda/\rho)^{1/2}k^{d/2}\}$, Lemma~\ref{lem:wave} shows that all interval volumes change by at most $\frac12\sqrt{\Lambda\Vol/\rho}$, so every $(\rho,\Lambda)$-faithful set for $\eta$ is
+$(\rho,5\Lambda)$-faithful for $g_\epsilon$, \emph{with the same points}. Take a flat diamond of unit duration and two elements within $Cs$ of the points at heights $\frac14,\frac34$ on its axis. If $sk$ is small, then $\cos kx^1\ge\frac12$ between them, so their distances for $\eta$ and $g_\epsilon$ differ by at least $c\,\epsilon$.
+
+\begin{proposition}[Lower bounds]\label{prop:lower}
+(a) In a class $\G$, no bound better than $c\,s^{d/2}$ can hold for the distances of macroscopically timelike pairs, nor for $\|\Phi^*g_2-g_1\|_{C^0}+\sup d_{h_2}(\Phi f_1,f_2)$. (b) If Definition~\ref{def:class} is weakened to bounds $B_0,B_1,B_2$ only, no bound better than $c\,s^{2d/(d+4)}$ can hold.
+\end{proposition}
+\begin{proof}
+(a) Fix $k$ and take $\epsilon\sim s^{d/2}$, the largest value allowed. (b) Take $\epsilon\sim k^{-2}$, which keeps two derivatives bounded, with $k\sim s^{-d/(d+4)}\ll s^{-1}$.
+\end{proof}
+The proof of Theorem~\ref{thm:sharp} uses $g$ only through curvature bounds, first derivatives and the flow of $T$, that is through $B_0,B_1,B_2$. For $d=2,3,4$ its exponents $\frac23,\frac67,1$ equal $2d/(d+4)$. \emph{So for $d\le4$ Theorem~\ref{thm:sharp} is optimal, up to the constant, among results that use two derivatives of the metric.}
+
+\paragraph{Scale separation is needed.} (i) Multiply $\eta$ by $\Omega^2$ with $\Omega=A$ on a tube of radius $w$ around a timelike segment. For $w$ small enough, volumes change by less than $\Lambda/\rho$ and faithfulness survives, for any $A$, while the distance along the tube grows by the factor $A$. This is a deterministic form of an example of M\"uller \cite{Muller}. Here $w\ll s$, so
+$r_0\ll s$. (ii) On flat cylinders whose closed directions are much shorter than $s$, faithful causal sets are essentially chains, and the duration is not determined. (iii) The bound \eqref{eq:faith} must hold for all $p\le q$ in $X$, not only for elements. Otherwise a causal set in a small region also passes in a larger one.
+
+\paragraph{Complete spacetimes at fixed density.} In the plane with null coordinates $u,v$, the lattice $\{(a+b\sqrt2,a-b\sqrt2):a,b\in\mathbb Z\}$ is $(\rho_0,\Lambda_0)$-faithful in all of Minkowski space for $\rho_0=1/\sqrt2$ and some $\Lambda_0$: the boost $(u,v)\mapsto((3+2\sqrt2)u,v/(3+2\sqrt2))$ preserves it, so every diamond can be brought to bounded
+aspect ratio, where counts differ from $\rho_0\Vol$ by at most $C(\sqrt{\Vol}+1)$. By the above it is also faithful for $g_\epsilon$ on the whole plane, for fixed $k$ and small $\epsilon>0$. The two spacetimes are not isometric, and the distance error grows in proportion to the duration. So at fixed density uniqueness fails for complete spacetimes in $d=2$, and at best relative or local bounds can hold.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -396,9 +421,9 @@ The present proofs do not use these papers. Here the corresponding facts (no lar
 
 \paragraph{What remains open.}
 \begin{enumerate}
-\item The regions are compact and the constants depend on the geometry bounds. They are explicit only in Theorem~\ref{thm:main}. Nothing is said about whole non-compact spacetimes at fixed $\rho$, where a sprinkling of infinite volume almost surely has arbitrarily large voids.
+\item The regions are compact and the constants depend on the geometry bounds. They are explicit only in Theorem~\ref{thm:main}. For complete non-compact spacetimes at fixed $\rho$ the statement needs a different form, by the lattice example of Section~\ref{sec:lower}. A sprinkling of infinite volume moreover has arbitrarily large voids almost surely.
 \item Closeness of the metrics is proved away from the boundary only. Up to the boundary we have Theorem~\ref{thm:GH}.
-\item We do not claim that the exponents are optimal.
+\item With all derivatives bounded there is a gap between Theorem~\ref{thm:sharp} and the lower bound $s^{d/2}$ of Proposition~\ref{prop:lower}(a).
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
