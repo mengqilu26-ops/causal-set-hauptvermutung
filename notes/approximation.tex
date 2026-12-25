@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}\newtheorem{proposition}[lemma]{Proposition}\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\cH}{\mathcal H}\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\Yo}{Y^\circ}
+\emergencystretch=3em
+\title{When does a rough spacetime have a smooth approximation?}
+\author{Working note for the causal set project. Not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The coarse Hauptvermutung (the note \emph{A coarse Hauptvermutung}, ``CH'') says that a rough spacetime, or a causal set, has at most one smooth large-scale approximation. It assumes that one exists. Here we ask when it does.
+Answer: \emph{when its intervals of one mesoscopic size $\ell$ look like intervals of Minkowski space up to a relative error $B\ell^2$, and these local pictures fit together.} Theorem \ref{A} says that this is sufficient. The approximation then has curvature bounded in terms of $B$, and its interval volumes are correct up to $K\ell^{2/d}$.
+Theorem \ref{B} says that it is necessary: a space with a $w$-accurate approximation of bounded curvature passes the test at every scale $\ell\ge w^{1/(d+2)}$. The two are not exact converses, since a power of $w$ is lost on the way. The conditions involve only order and interval counts, so they can be checked on a causal set alone, and a one-line necessary test is that a certain matrix of counts has rank $d$ (Section \ref{sec:test}).
+Three kinds of examples have no approximation: almost all finite orders, spaces with polyhedral light cones (such as the product order on $\R^d$, $d\ge3$), and conical singularities.
+A by-product (Theorem \ref{C}) is uniqueness with an optimal rate when only the curvature is bounded, a case that CH left open.
+\end{abstract}
+
+\section{Definitions and results}
+As in CH, an \emph{ordered measure space} $(Y,\le,\mu)$ has a partial order and a finite measure; $J_Y(y,y')=\{z:y\le z\le y'\}$, and $v_Y(y,y')=\mu(J_Y(y,y'))$, which is $0$ if $y\not\le y'$. A finite causal set $C$ with $\mu=\rho^{-1}\#$ is an example, written $C_\rho$. A map $\pi:Y\to X$ to a spacetime region of dimension $d$ is a \emph{$w$-coarse-graining} if (C1) $|v_Y(y,y')-V_X(\pi y,\pi y')|\le w$ for all $y,y'$, and (C2) every $h$-ball of radius $w^{1/d}$ in $X$ meets $\pi(Y)$.
+
+Let $E=\R^{1,d-1}$, $d\ge2$, with product $\ip\cdot\cdot$ of signature $(-,+,\dots,+)$, $e_0=\partial_0$, and $V_0(p,q)=c_d(-\ip{q-p}{q-p})^{d/2}$ for $p\le q$, and $0$ otherwise. $B(r)\subset E$ is the Euclidean ball about $0$.
+
+\begin{definition}[Flat patch]\label{def:patch} An \emph{$(\ell,\theta)$-patch} is a set $U\subset Y$ with a map $\pi:U\to B(\ell)\subset E$. Write $U(r)=\pi^{-1}(B(r\ell))$. We require:
+\begin{itemize}
+\item[(P1)] $|v_Y(y,y')-V_0(\pi y,\pi y')|\le\theta\ell^d$ for $y,y'\in U$;
+\item[(P2)] every ball of radius $\theta^{1/d}\ell$ in $B(\ell)$ meets $\pi(U)$;
+\item[(P3)] if $y,y'\in U(1/4)$, then $J_Y(y,y')\subset U$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Flat atlas]\label{def:atlas} A \emph{$B$-flat atlas} at scale $\ell\le1$ is a finite family of $(\ell,\theta)$-patches $(U_\alpha,\pi_\alpha)$ with $\theta=B\ell^2$ and one $d$, and a function $t:Y\to[0,B]$ (``time''), such that with $\Yo=\bigcup U_\alpha(1/32)$:
+\begin{itemize}
+\item[(A1)] if $U_\alpha(1/5)\cap U_\beta(1/5)\ne\emptyset$, then $U_\alpha(1/2)\subset U_\beta$;
+\item[(A2)] there are $a_\alpha\in[B^{-1},B]$ with $|t(y')-t(y)-a_\alpha(\pi^0_\alpha y'-\pi^0_\alpha y)|\le B\ell^2$ for $y,y'\in U_\alpha$.
+\end{itemize}
+Let $Y^1\subset Y^2\subset\Yo$. The order is \emph{locally generated} over $Y^1$, in $Y^2$, if $J_Y(y,y')\subset Y^2$ for $y,y'\in Y^1$, and
+\begin{itemize}
+\item[(A3)] whenever $y\le z$ with $y$ or $z$ in $Y^1$ and both in some such interval, there is $z^+\in Y^2$ with $t(z^+)\le t(z)+B\theta^{1/d}$ that is reached both from $y$ and from $z$ by chains in $Y^2$ whose consecutive members lie in a common $U_\alpha(1/32)$.
+\end{itemize}
+\end{definition}
+(A3) excludes long-range links that do not come from chains of short ones. The simplest case is $z^+=z$. (A2) excludes local frames that drift: it says that the frames of neighbouring patches have the same time direction up to $O(\ell)$.
+
+\begin{definition}[Bounded curvature]\label{def:H} $\cH=\cH(K_0,r_1)$ is the class of regions $X\subset(M,g)$ as in the class $\mathcal G$ of CH, but with only these bounds on a neighbourhood $X'$: a time function $t$ with $K_0^{-1}\le|\nabla t|\le K_0$, $|\nabla^2t|_h\le K_0$, $|\mathrm{Riem}|_h\le K_0$, height and $h$-diameter at most $K_0$, and normal coordinates on balls of radius $r_1$. As in CH, $T=-\nabla t/|\nabla t|$ has flow $\varphi_u$, and $h=g+2T^\flat\otimes T^\flat$.
+\end{definition}
+
+\begin{theorem}[Sufficient condition]\label{A} Let $Y$ have a $B$-flat atlas at scale $\ell$. If $\ell\le\ell_0(d,B)$, there are a smooth Lorentz manifold $(X,g)$ of dimension $d$ with a time function, and a map $\pi:\Yo\to X$, such that
+\begin{itemize}
+\item[(i)] $|\mathrm{Riem}|_h\le K$, $K^{-1}\le|\nabla t_X|\le K$, $|\nabla^2t_X|_h\le K$, normal coordinates exist on balls of radius $\ell/K$ away from the edge, and $|t_X\circ\pi-t|\le K\ell$;
+\item[(ii)] near each $y$, $\pi$ is $\pi_\alpha$ up to an error $K\theta\ell$, in charts of $X$ in which $|\partial^k(g-\eta)|\le K_k\theta\ell^{-k}$ for all $k\ge0$.
+\item[(iii)] Let the order be locally generated over $Y^1$ in a set $Y^2$ whose image has $h$-distance at least $r$ from the edge of $X$, for some fixed $r>0$, and let $Y^1$ be \emph{deep}: every causal curve of $X$ that starts and ends within $r$ of $\pi(Y^1)$ keeps $h$-distance at least $r$ from the edge of $X$. Then
+\[|v_Y(y,y')-V_X(\pi y,\pi y')|\le K\ell^{2/d}\qquad(y,y'\in Y^1).\]
+\end{itemize}
+Here $K$ depends on $d,B,\mu(Y)$, and in (iii) on $r$; $V_X$ is defined with causal curves in $X$.
+\end{theorem}
+So $\pi$ is a $K\ell^{2/d}$-coarse-graining of $Y^1$ in the sense of (C1). (C2) holds with much room, since $\pi$ has gaps of size $\theta^{1/d}\ell$ only.
+
+\begin{theorem}[Necessary condition]\label{B} Let $\pi:Y\to X\in\cH$ be a $w$-coarse-graining, $\kappa>0$. There are $B,\ell_0$ depending on $\cH,\kappa,d$ such that for \emph{every} $\ell$ with $w^{1/(d+2)}\le\ell\le\ell_0$ there is a $B$-flat atlas at scale $\ell$, with $t\circ\pi$ as time, such that $\pi^{-1}(X^\kappa)\subset\Yo$. The order is locally generated over every $Y^1$ whose image is deep in $X^\kappa$, in a set $Y^2$ whose image keeps a fixed distance from the edge of $X^\kappa$ (the chains follow causal curves that are deep).
+\end{theorem}
+Thus the existence of an approximation of accuracy $w$ gives flatness at scale $\ell=w^{1/(d+2)}$, and this gives back an approximation of accuracy $Kw^{2/d(d+2)}$. We do not know the best power.
+
+\begin{corollary}[Causal sets]\label{cor:cs} Let $f:C\to X\in\cH$ be $(\rho,\Lambda)$-faithful and $\ell=(\Lambda/\rho)^{1/(d+4)}$ small. Then $C_\rho$ has a $B$-flat atlas at scale $\ell$ covering the elements in $X^\kappa$. Conversely, a finite order $C$ for which $C_\rho$ has a $B$-flat, locally generated atlas at some small scale $\ell$ has the approximation of Theorem \ref{A}, with no reference to a spacetime from which it came.
+\end{corollary}
+
+\begin{theorem}[Uniqueness with bounded curvature only]\label{C} Let $\pi_i:Y\to X_i\in\cH$, $i=1,2$, be $w$-coarse-grainings of the same space, $w\le w_0(\cH,\kappa)$, $X_1^\kappa\neq\emptyset$. Then $\dim X_1=\dim X_2=d$, and there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^0(X_1^\kappa)}\le K\,w^{2/(d+2)},\qquad d_{h_2}(\Phi\pi_1y,\pi_2y)\le K\,w^{3/(d+2)} .\]
+If instead $X_1,X_2\in\cH$ share a $(\rho,\Lambda)$-faithful causal set, the first bound is $K(\Lambda/\rho)^{2/(d+4)}$. This power is optimal.
+\end{theorem}
+In the paper's variable $s\sim(\Lambda/\rho)^{1/d}$ the last bound is $s^{2d/(d+4)}$, the rate that the paper proves for distances. CH assumes bounds on all derivatives and gets $w^{1-\delta}$.
+
+\paragraph{Relation to known work.} In Riemannian geometry, Fefferman, Ivanov, Kurylev, Lassas and Narayanan \cite{FIKLN} characterize metric spaces close to manifolds of bounded curvature: at scale $r$ the balls must be Euclidean up to $O(r^3)$, and distances must be generated by short steps. Theorems \ref{A} and \ref{B} are a Lorentzian analogue in which volumes of causal intervals replace distances. (An error $\theta\ell=O(\ell^3)$ in position is the same condition.) The gluing below is a version of theirs. A brief search found no Lorentzian precedent for the theorems. On the causal set side, Henson \cite{Henson} builds coordinates in two-dimensional Minkowski space from interval counts to a few reference elements, and embeddings by multidimensional scaling are in Clough and Evans \cite{CE} and Johnston \cite{Johnston}. The tests of Section \ref{sec:test} are close to these; what we add is the error bound and the link to curved approximations. Glaser and Surya \cite{GS} propose a test of flatness from the abundances of intervals of each size. They argue that it is necessary and conjecture that it is sufficient. We do not address that conjecture.
+
+\section{Rigidity of flat patches}
+In this section $\ell=1$. $K,c$ depend on $d$ only, unless said otherwise.
+\begin{lemma}\label{lem:rig} Let $U'$ be a set with maps $\pi,\tilde\pi:U'\to B(1)$ such that $|V_0(\pi y,\pi y')-V_0(\tilde\pi y,\tilde\pi y')|\le2\theta$ for all $y,y'$, and let $\pi(U')$ meet every ball of radius $\theta^{1/d}$ in a ball $B(z,r)$. If $\theta\le\theta_0(d,r)$, there is a time-oriented Poincar\'e map $A$, with linear part bounded by $K(r)$, such that $|A\pi y-\tilde\pi y|\le K(r)\theta$ whenever $\pi y\in B(z,r/4)$.
+\end{lemma}
+\begin{proof} Choose $y_0,\dots,y_d\in U'$ whose images are within $\theta^{1/d}$ of fixed points $p_0\ll p_1\ll\dots\ll p_d$ of $B(z,r)$ with $p_i-p_0$ linearly independent, all in the past of $B(z,r/4)$, and with $-\ip{p_i-p_j}{p_i-p_j}\ge c$, $-\ip{p_i-p}{p_i-p}\ge c$ for $p\in B(z,r/4)$, $c=c(r)$. Where $V_0\ge c$, the function $(V_0/c_d)^{2/d}=-\ip\cdot\cdot$ is a Lipschitz function of $V_0$. So all squared lengths among $y_0,\dots,y_d$ and $y$, with $\pi y\in B(z,r/4)$, agree for $\pi$ and $\tilde\pi$ up to $K\theta$, and the time orders agree.
+Let $e_i=\pi y_i-\pi y_0$, $\tilde e_i=\tilde\pi y_i-\tilde\pi y_0$. By polarization the Gram matrices $G,\tilde G$ differ by $O(\theta)$. $|\det G|\ge c$, so $|\det\tilde G|\ge c/2$. As $|\tilde e_i|\le2$, the matrix $(\tilde e_i)$ has bounded inverse. The linear map $L_0:e_i\mapsto\tilde e_i$ is therefore bounded with bounded inverse, and $\eta^{-1}L_0^{\mathsf T}\eta L_0=1+S$ with $S=O(\theta)$ self-adjoint for $\eta$. $L=L_0(1+S)^{-1/2}$ is a Lorentz map with $|L-L_0|\le K\theta$. It preserves the time orientation since $e_i$ and $\tilde e_i$ are future timelike.
+Again by polarization $\ip{\pi y-\pi y_0}{e_i}$ and $\ip{\tilde\pi y-\tilde\pi y_0}{\tilde e_i}$ agree up to $K\theta$ for $i=1,\dots,d$, and these products determine the vectors. So $\tilde\pi y-\tilde\pi y_0=L(\pi y-\pi y_0)+O(\theta)$.
+\end{proof}
+
+\begin{lemma}[Order in a patch]\label{lem:order} Let $(U,\pi)$ be a $(1,\theta)$-patch, $b=K\theta^{1/d}$ with $K$ large, $\theta\leq\theta_0$.
+\begin{itemize}
+\item[(a)] If $y\le y'$ in $U$ and $\pi y'\in B(1/2)$, then $\pi y\le\pi y'+be_0$. If $\pi y\in B(1/2)$, then $\pi y-be_0\le\pi y'$.
+\item[(b)] If $y,y'\in U$ and $\pi y+be_0\le\pi y'$, then $y\le y'$.
+\item[(c)] For $p,q\in B(1/4)$ with $q^0-p^0\le1/5$, $\bigl|\mu\{z\in U:\pi z\in J_0(p,q)\}-V_0(p,q)\bigr|\le K\theta^{1/d}$.
+\end{itemize}
+\end{lemma}
+\begin{proof} (a) By (P2) there is $q\in U$ with $\pi q$ within $\theta^{1/d}$ of $\pi y'+\frac b2e_0$. Then $V_0(\pi y',\pi q)\ge c b^d>3\theta$, so $v_Y(y',q)>2\theta$ and $y\le y'\le q$. By transitivity $J_Y(y',q)\subset J_Y(y,q)$, hence $V_0(\pi y,\pi q)\ge v_Y(y',q)-\theta>0$ and $\pi y\le\pi q\le\pi y'+be_0$. The other half is dual.
+
+(b) If $k$ is future causal, then $-\ip{k+be_0}{k+be_0}\ge b^2$. So $V_0(\pi y,\pi y')\ge c_db^d>\theta$, and $v_Y(y,y')>0$.
+
+(c) Take $a,a'\in U$ with $\pi a$, $\pi a'$ within $\theta^{1/d}$ of $p-2be_0$, $q+2be_0$. By (b), every $z\in U$ with $\pi z\in J_0(p,q)$ lies in $J_Y(a,a')$. So the measure is at most $V_0(\pi a,\pi a')+\theta\le V_0(p,q)+Kb$. For the lower bound take $a,a'$ near $p+2be_0$, $q-2be_0$. (If $V_0(p,q)\leq Kb$ there is nothing to prove.) By (P3) (whose radius is not exceeded by more than $O(b)$; shrink $1/4$ slightly) $J_Y(a,a')\subset U$. Let $z\in J_Y(a,a')$. As in (a), using auxiliary elements near $\pi a-\lambda e_0$ and $\pi a'+\lambda e_0$ with a small fixed $\lambda$, $\pi z$ lies in $J_0(\pi a-2\lambda e_0,\pi a'+2\lambda e_0)\subset B(1/2)$. So (a) applies to $a\le z$ and $z\le a'$ and gives $\pi z\in J_0(p,q)$. Hence the measure is at least $V_0(\pi a,\pi a')-\theta\ge V_0(p,q)-Kb$.
+\end{proof}
+
+\begin{lemma}[From intervals to functions]\label{lem:riesz} In the situation of Lemma \ref{lem:order}, let $f\in C_c^\infty(B(1/13))$ with $|\partial^jf|\le1$ for $j\le j_0(d)$. Then $|\int_Uf\circ\pi\,d\mu-\int f\,dx|\le K\theta^{1/d}$.
+\end{lemma}
+\begin{proof} Let $Z_\alpha$ be the Riesz distributions of $\Box$ (with the sign for which $\Box Z_{\alpha}=Z_{\alpha-2}$): $Z_0=\delta$, $Z_\alpha*Z_\beta=Z_{\alpha+\beta}$, all supported in the future cone, $Z_d$ a constant multiple of the indicator function of $J_0^+(0)$, and $Z_\alpha$ locally integrable for $\alpha>d-2$ \cite{Riesz}. If $d$ is even, $f=Z_d*c$ with $c=\Box^{d/2}f$. If $d$ is odd, take an odd $\alpha>d-2$, $m=(d+\alpha)/2$, and $c=Z_\alpha*\Box^mf$. In both cases $c$ is bounded, is supported in $J_0^+(\operatorname{supp}f)$, and $f(x)=\kappa_d\int 1_{J_0^+(p)}(x)c(p)\,dp$. Let $q=\frac{\sqrt2}{13}e_0$, so that $\operatorname{supp}f\subset J_0^-(q)$. The $p\in J_0^+(\operatorname{supp}f)\cap J_0^-(q)$ lie in $B(1/4)$ and have $q^0-p^0\le(1+\sqrt2)/13<1/5$. For any measure $\nu$, multiplying by $1_{J_0^-(q)}$ and integrating gives $\int f\,d\nu=\kappa_d\int c(p)\,\nu(J_0(p,q))\,dp$ over a bounded set of $p$. Apply this to $\nu=\pi_*\mu$ and to Lebesgue measure, and use Lemma \ref{lem:order}(c).
+\end{proof}
+The lemma is needed because diamonds do not tile for $d\ge3$, so the measure of a set that is not a diamond is not obtained by adding up diamonds.
+
+\section{Proof of Theorem \ref{A}}
+\emph{Step 1. Transition maps.} Rescale a patch by $\ell^{-1}$. If $U_\alpha(1/5)\cap U_\beta(1/5)\ne\emptyset$, write $\alpha\sim\beta$. By (A1), $\pi_\alpha$ and $\pi_\beta$ are both defined on $U_\alpha(1/2)$. Lemma \ref{lem:rig}, applied to finitely many balls and with the resulting affine maps compared on overlaps, gives Poincar\'e maps $A_{\beta\alpha}$, bounded in terms of $d$, with
+\begin{equation}\label{tr}|A_{\beta\alpha}\pi_\alpha-\pi_\beta|\le K\theta\ell\quad\text{on }U_\alpha(2/5).\end{equation}
+We may take $A_{\alpha\beta}=A_{\beta\alpha}^{-1}$, $A_{\alpha\alpha}=1$. By (P2), $|A_{\gamma\beta}A_{\beta\alpha}-A_{\gamma\alpha}|\le K\theta\ell$ on $B(\ell)$ when $\alpha,\beta,\gamma$ are pairwise related. Let $L_{\beta\alpha}$ be the linear parts. (A2) in both patches and \eqref{tr} give $a_\beta L_{\beta\alpha}^{\mathsf T}e^0=a_\alpha e^0+O(\ell)$. Both covectors $e^0,L^{\mathsf T}e^0$ are unit, so $a_\beta/a_\alpha=1+O(\ell)$ and $L_{\beta\alpha}e_0=e_0+O(\ell)$. So $L_{\beta\alpha}$ is within $K\ell$ of a rotation.
+
+\emph{Step 2. Few patches.} Choose $y_\alpha$ with $\pi_\alpha y_\alpha$ within $\theta^{1/d}\ell$ of $0$. Go through the patches in some order and keep $\beta$ if $y_\beta\notin U_\alpha(1/64)$ for all kept $\alpha$. As the transition maps are nearly Euclidean isometries, the kept $U_\alpha(1/16)$ cover $\Yo$. For a fixed kept $\alpha$, the points $\pi_\alpha y_\beta$, $\beta\sim\alpha$, are $\ell/100$-separated in $B(\ell/2)$. So each kept patch is related to at most $N(d)$ others. From now on only kept patches are used. By (P1) each has measure at least $c\ell^d$, so there are at most $K\ell^{-d}$ of them.
+
+\emph{Step 3. The manifold.} Put $\ell=1$ again. Let $\chi:E\to[0,1]$ be a radial cut-off, $\chi=1$ on $B(1/8)$, $\chi\le\frac12$ outside $B(4/25)$, with support in $B(3/16)$. For $x\in B(1/6)$ let
+\[E_\alpha(x)=\bigl(\chi(A_{\beta\alpha}x),\ \chi(A_{\beta\alpha}x)A_{\beta\alpha}x\bigr)_{\beta\sim\alpha}\in\bigoplus_\beta(\R\times E),\]
+with zeros in the other slots. If $\alpha\sim\beta$, $x\in B(1/6)$ and $A_{\beta\alpha}x\in B(1/6)$, then $E_\beta(A_{\beta\alpha}x)=E_\alpha(x)+O(\theta)$ in every $C^k$. To see this one must check that the same slots occur: if $A_{\gamma\beta}A_{\beta\alpha}x\in\operatorname{supp}\chi$ then, by (P2) and \eqref{tr}, an element with $\pi_\alpha$-image near $x$ lies in $U_\alpha(1/5)\cap U_\gamma(1/5)$, so $\gamma\sim\alpha$. On the set where the first entry $s_\alpha$ of slot $\alpha$ exceeds $1/2$, let $x_\alpha$ be the second entry
+divided by $s_\alpha$. Then $x_\alpha\circ E_\alpha=\mathrm{id}$, and $R_\alpha=E_\alpha\circ x_\alpha$ is a smooth retraction to the image of $E_\alpha$. Let $\psi_\alpha$ be a partition of unity subordinate to the sets $\{s_\alpha>1/2\}$, made from the $s_\alpha$, and $R=\sum\psi_\alpha R_\alpha$. On $\bigcup_\alpha E_\alpha(B(1/8))$ the $R_\alpha$ with $\psi_\alpha\ne0$ agree up to $K\theta$, so the terms with $d\psi_\alpha$ in $dR$ are $O(\theta)$, and $R\circ E_\alpha=E_\alpha+O(\theta)$ in $C^k$. The $dR_\alpha$ are there projections with different kernels, but with the same range up to $O(\theta)$. An average of projections with one common range is again a projection with that range. So near this set $1-dR$ has spectrum near $0$ and $1$, the eigenvalues near $0$ being $d$ in number. Let $\Pi(z)$ be its spectral projection for
+the eigenvalues near $1$, and $X=\{z:\Pi(z)(z-R(z))=0\}$ in a small neighbourhood of $\bigcup E_\alpha(B(1/8))$. On the image of $E_\alpha$ the function $\Pi(z)(z-R(z))$ is $O(\theta)$, and its derivative is $\Pi+O(\theta)$. By the implicit function theorem $X$ is a smooth $d$-dimensional submanifold that is, over each $E_\alpha(B(1/8))$, a graph $K_k\theta$-close to it in $C^k$. The bounds do not depend on the number of patches, as each point sees at most $N$ slots. So $x_\alpha$ restricts to charts $\xi_\alpha$ of $X$ onto sets containing $B(1/9)$, and
+$\xi_\beta\xi_\alpha^{-1}=A_{\beta\alpha}+O(\theta)$ in $C^k$. The edge of $X$ is measured from the union of the $\xi_\alpha^{-1}(B(1/16))$, so that this union covers the deep points with room to spare in the charts.
+
+\emph{Step 4. Metric, time, and $\pi$.} Let $g=\sum\psi_\alpha\,\xi_\alpha^*\eta$. As $A_{\beta\alpha}$ is an isometry of $\eta$, in each chart $g=\eta+O(\theta)$ in $C^k$. Undoing the scaling gives the bounds in (ii). In particular $|\mathrm{Riem}|\le K\theta\ell^{-2}\le K$ and $|\partial g|\le K\ell$. For $y\in\Yo$ choose $\alpha$ with $y\in U_\alpha(1/16)$ and let $\pi y=\xi_\alpha^{-1}\pi_\alpha y$. Another choice changes $\pi y$ by at most $K\theta\ell$. For the time, (A2) says that $t=a_\alpha x^0+b_\alpha+O(\ell^2)$ on $U_\alpha$ for a constant $b_\alpha$. Let
+$t_X=\sum\psi_\alpha\,(a_\alpha\xi^0_\alpha+b_\alpha)$. The functions being averaged differ by $O(\ell^2)$ on overlaps, with first derivatives differing by $O(\ell)$ and the higher ones, at scale $\ell$, correspondingly. So in each chart $dt_X=a_\alpha dx^0+O(\ell)$ and $|\partial^2t_X|\le K$. This proves (i) and (ii).
+
+\emph{Step 5. Shifts.} $T=-\nabla t_X/|\nabla t_X|$ has $|\nabla T|\le K$, and causal curves in $X$ have $dt_X\geq c\,|\cdot|_h$, so their $h$-length is at most $K$. The deformation argument of the paper's shifting lemma uses only $|\nabla T|\le K$ and gives: if $p\le z$ by a causal curve of $h$-length $\lambda$ and $u\ge0$ is small, then
+\begin{equation}\label{sh}\varphi_up\le\varphi_{e^{K\lambda}u}z,\end{equation}
+as long as the deformed curve stays in $X$. Put $\epsilon=\theta^{1/d}$, so that $\ell\le K\epsilon$ since $d\ge2$. The number $\epsilon\ell$ is the unscaled $b$ of Lemma \ref{lem:order}.
+
+\emph{Step 6. $Y$-order implies $X$-order.} Let $y=y_0\le y_1\le\dots\le y_n$ be a chain in $\Yo$ with consecutive members in common $U_\alpha(1/32)$. We may skip members, by transitivity: from $y_i\in U_\alpha(1/16)$ go to the first later member outside $U_\alpha(1/8)$, which is still in $U_\alpha(1/5)$. By Lemma \ref{lem:order}(a) this step raises $x_\alpha^0$ by at least $c\ell$, so it raises $t$ by at least $c\ell$ by (A2). So after skipping there are at most $K/\ell$ steps. In each, $\pi y_i\le_X\varphi_{K\epsilon\ell}\pi y_{i+1}$, because $g=\eta+O(\theta)$ and $T=e_0+O(\ell)$ change the shift only by
+a factor, and the case of $\pi_\alpha$ against $\pi$ costs $K\theta\ell\le K\epsilon\ell$. The composed curve stays in $X$ because the chain lies in $Y^2$ and $K\epsilon\ll r$. Composing with \eqref{sh}, the shifts add up to at most $e^K\cdot K\ell^{-1}\cdot K\epsilon\ell=K'\epsilon$: thus $\pi y_0\le_X\varphi_{K\epsilon}\pi y_n$. If $y\le z$ is as in (A3), apply this to $y\to z^+$ and to $z\to z^+$. Since $t(z^+)\le t(z)+B\epsilon$, $\pi z^+$ is within $K\epsilon$ of $\pi z$. Therefore $\pi y\le_X\varphi_{K\epsilon}\pi z$.
+
+\emph{Step 7. $X$-order implies $Y$-order.} Let $\gamma$ be a causal curve in $X$, $r/2$-far from the edge, from $\pi y$ to a point $p$, and let $\pi z=\varphi_u p$ with $u\ge K\epsilon$. Divide $\gamma$ into $n\le K/\ell$ pieces of $h$-length about $\ell/100$ with division points $\gamma_i$, and choose $y_i\in\Yo$ with $\pi y_i$ within $K\epsilon\ell$ of $\varphi_{u_i}\gamma_i$, where $u_0=0$ and $u_{i+1}=e^{K\ell}u_i+K''\epsilon\ell$. By \eqref{sh} and Lemma \ref{lem:order}(b), $y_i\le y_{i+1}$. The last $u_n$ is at most $K\epsilon$, and the last element can be taken to be $z$. So $y\le z$.
+
+\emph{Step 8. Volumes.} Let $y,y'\in Y^1$, $p=\pi y$, $q=\pi y'$. By Steps 6 and 7,
+\[\pi^{-1}J_X(\varphi_{K\epsilon}p,\varphi_{-K\epsilon}q)\subset J_Y(y,y')\subset\pi^{-1}J_X(\varphi_{-K\epsilon}p,\varphi_{K\epsilon}q),\]
+where the first inclusion holds if $\varphi_{K\epsilon}p\le\varphi_{-K\epsilon}q$. (Here $\pi$ is extended to $\bigcup U_\alpha(1/8)$ by the same formula.) For $A=J_X(p',q')$ let $f$ be a mollification of its indicator function at scale $\ell$ in the charts, glued with a partition of unity, with $1_A\le f\le1_{A^+}$, $A^+=J_X(\varphi_{-K\ell}p',\varphi_{K\ell}q')$. By Lemma \ref{lem:riesz}, scaled, each of the at most $K\ell^{-d}$ patches contributes an error at most $K\epsilon\ell^d$ to $\int f\circ\pi\,d\mu-\int f\,d\vol_g$. (Replacing $\pi_\alpha$ by $\pi$ changes $f$ by $K\theta$, and $d\vol_g=(1+O(\theta))dx$.) So $\mu(\pi^{-1}A)\le\vol(A^+)+K\epsilon$. Similarly $\mu(\pi^{-1}A)\ge\vol(A^-)-K\epsilon$. Finally, moving the end points of an interval by a shift $u$ changes its volume by at most $Ku$: by \eqref{sh} each flow line of $T$
+meets the difference in a set of parameters of length at most $Ku$. The flow lines concerned stay in $X$ for a parameter time at least $cr$, so their total cross-section is at most $K\vol(X)/r$. Together, $|v_Y(y,y')-V_X(p,q)|\le K(\epsilon+\ell)\le K\epsilon$. If $\varphi_{K\epsilon}p\not\le\varphi_{-K\epsilon}q$, then $V_X(p,q)\le K\epsilon$ by the same flow-line argument, and the upper bound alone suffices. As $\epsilon=(B\ell^2)^{1/d}$, (iii) is proved.\hfill$\blacksquare$
+
+\begin{remark} The loss from $\theta$ to $\theta^{1/d}$ comes from the order: volumes with error $\theta\ell^d$ do not see intervals smaller than that, so the light cone in a patch is located up to $\theta^{1/d}\ell$ only, or $\theta^{2/d}\ell$ if thin boosted intervals are also known to be non-empty. We did not try to use that errors of the single steps might average out.
+\end{remark}
+
+\section{Proofs of Theorem \ref{B}, Corollary \ref{cor:cs} and Theorem \ref{C}}
+\begin{proof}[Proof of Theorem \ref{B}] For $x\in X^\kappa$ take normal coordinates $n_x$ with $\partial_0=T$ at $x$. The curvature bound gives $|g-\eta|\le K|n|^2$ (Jacobi fields). On the ball of radius $K\ell$ rescale by $\ell^{-1}$. The rescaled metric is within $K\ell^2$ of $\eta$ in $C^0$, so CH, Proposition 3(a), whose constants for a flat background are absolute, gives $|V_X-V_0|\le K\ell^2\ell^d$ for pairs in the coordinate ball $B(\ell)$. Let $U_x=\pi^{-1}(n_x^{-1}B(\ell))$ and $\pi_x=n_x\pi$.
+(P1) holds with $\theta=K(\ell^2+w\ell^{-d})\le2K\ell^2$, because $w\le\ell^{d+2}$. (P2) follows from (C2), since $w^{1/d}\le\ell^{1+2/d}$. (P3): if $z\in J_Y(y,y')$, compare with elements $y_0,y_1$ whose images are near $\varphi_{\mp\lambda\ell}$ of those of $y,y'$. By transitivity and (C1), as in Lemma \ref{lem:order}(a), $\pi y_0\le\pi z\le\pi y_1$, so $\pi z$ is in the coordinate ball. (A1): since $|\nabla T|\le K$, the normal charts of points at distance $\le\ell$ differ by a rotation and translation up to $O(\ell^2)$, and
+$\frac12+\frac15+\frac15<1$. (A2): $|\nabla^2t|\le K$ and $\partial_0=T$ at $x$, so $dt=a_xdx^0+O(\ell)$ on the patch.
+
+(A3): let $y\le z$, and $q\in Y$ with $\pi q$ near $\varphi_{b}\pi z$, $b=Kw^{1/d}$. Then $V_X(\pi z,\pi q)>3w$, so $V_X(\pi y,\pi q)\ge v_Y(y,q)-w\ge v_Y(z,q)-w>0$. So $\pi y\le_X\varphi_{2b}\pi z$. As $b\le K\theta^{1/d}\ell$, the marching argument of Step 7, which uses only Lemma \ref{lem:order}(b) in the patches and \eqref{sh}, gives a chain with short steps from $y$ to an element $z^+$ with $\pi z^+$ near $\varphi_{K\theta^{1/d}}\pi z$, and also one along the flow line from $z$ to $z^+$. The interval condition $J_Y(y,y')\subset\Yo$ holds since images of such $z$ stay near $J_X(\pi y,\pi y')$.\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:cs}] In a normal chart of size $\ell$, $V_X\le K\ell^d$, so faithfulness gives $|\rho^{-1}\#[c,c']-V_X|\le K(\Lambda\ell^d/\rho)^{1/2}+K\Lambda/\rho\le K\ell^d(\Lambda/\rho\ell^d)^{1/2}=K\ell^{d+2}$ for the chosen $\ell$. Intervals of volume $4\Lambda/\rho$ contain elements, so gaps are at most $K(\Lambda/\rho)^{1/d}\leq K\ell^{1+4/d}$, less than needed in (P2). The rest is as in Theorem \ref{B}. The converse is Theorem \ref{A} for $Y=C_\rho$.\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{C}] Steps 0 to 2 in the proof of CH, Theorem A, use the class only through these facts: a point deep in an interval has a ball around it, upper and lower linear bounds for the growth of $V$, and the size of small diamonds. Their proofs (SP, Lemmas 2 to 4) use normal balls, the bound on $\nabla T$ and the second-order expansion of the squared geodesic distance, so they hold in $\cH$. Hence $\dim X_1=\dim X_2$, and for $\sigma=w^{1/d}$
+\[d_{h_2}(\pi_2y,\pi_2\tilde y)\le K(d_{h_1}(\pi_1y,\pi_1\tilde y)+\sigma)\]
+for nearby points in the deep interior, and conversely. Let $\ell=w^{1/(d+2)}\ge\sigma$. Around $x\in X_1^{\kappa/2}$ the elements $y$ with $\pi_1y$ in the normal ball of radius $\ell$ have $\pi_2y$ in a normal ball of radius $K\ell$ of $X_2$. By the proof of Theorem \ref{B}, both normal charts satisfy (P1) with error $K\ell^{d+2}$. Lemma \ref{lem:rig}, at scale $K\ell$ and with $r=1/K$, gives a Poincar\'e map $A$ with $|A\,n^1\pi_1-n^2\pi_2|\le K\ell^3$. The local maps $\Phi_x=(n^2)^{-1}A\,n^1$ satisfy $|\Phi_x^*g_2-g_1|\le K\ell^2$, because both
+metrics are $\eta+O(\ell^2)$ in these charts. On overlaps, two of them agree up to $K\ell^3$ on a set with gaps $\sigma$. In normal charts of $X_1$ and $X_2$ each $\Phi_{x}$ is affine up to $O(\ell^2)$ in $C^1$, and up to $O(\ell^3)$ in $C^0$ (the differential of $\exp_x$ at $\xi$ is parallel transport times $1+O(|\xi|^2)$, and the holonomy of a triangle of size $\ell$ is $1+O(\ell^2)$), so the affine parts agree up to $K\ell^3$ in $C^0$ and $K\ell^2$ in $C^1$. Averaging them with a partition of unity at scale $\ell$ and $h_2$-centres of mass gives $\Phi$ with the stated bounds. $\Phi$ is smooth because the metrics are. For injectivity, points with the same image have distance at most $K(\sigma+\ell^3)\ll\ell$ by the coarse Lipschitz bound, and $\Phi$ is injective on balls of radius $c\ell$.
+
+For a shared causal set, (P1) holds for both embeddings with the error of Corollary \ref{cor:cs}, $\ell^{d+2}$ with $\ell=(\Lambda/\rho)^{1/(d+4)}$. So the bound is $K\ell^2$. It is optimal: the paper's wave metrics $e^{2\epsilon\cos kx^1}\eta$ (or their analogue there), with $\epsilon\sim k^{-2}$, have bounded curvature and bounded $\nabla^2t$ and share causal sets with $\eta$ for $\epsilon\sim s^{2d/(d+4)}$, and by Lemma 4.3 of \texttt{paper/paper.tex} then no $\Phi$ at all can do better.\end{proof}
+
+\section{Reading the condition off a causal set}\label{sec:test}
+Given $C$, $\rho$ and a candidate dimension $d$, put $S(x,y)=(\#[x,y]/\rho c_d)^{2/d}$ for $x\preceq y$. In a flat patch this is the squared proper time up to $K\theta\ell^2$, for pairs with $S\ge c\ell^2$.
+
+\begin{proposition}[Rank test]\label{prop:rank} Let $\mathcal A,\mathcal B$ be finite sets of elements of one $(\ell,\theta)$-patch with $a\preceq b$ and $S(a,b)\ge c\ell^2$ for all $a\in\mathcal A$, $b\in\mathcal B$. Let $\mathring S$ be the matrix $(S(a,b))$ with its row and column means removed. Then $\mathring S$ is within $K\theta\ell^2\sqrt{\#\mathcal A\,\#\mathcal B}$, in Frobenius norm, of a matrix of rank at most $d$. In particular its singular values from the $(d+1)$-st on are at most this large.
+\end{proposition}
+\begin{proof} $-\ip{b-a}{b-a}=-\ip aa-\ip bb+2\ip ab$. Removing the means kills the first two terms, and the last has rank at most $d$. The entries of $S$ carry errors $K\theta\ell^2$, and removing means does not increase the Frobenius norm.\end{proof}
+This needs no embedding, no search and no knowledge of $\rho$. It averages the Poisson noise over many pairs. It is necessary but not sufficient.
+
+\begin{proposition}[Full test]\label{prop:full} Let $a_0\prec\dots\prec a_d$ be a chain in a patch, with Gram matrix $G_{ij}=\frac12(S(a_i,a_j)-S(a_0,a_i)-S(a_0,a_j))$, $1\le i,j\le d$, of signature $(-,+,\dots,+)$ and with $\ell^2\|G^{-1}\|\le K_1$, and all $S(a_i,a_j)\ge\ell^2/K_1$. For $x$ with $S(a_i,x)\ge\ell^2/K_1$ for all $i$ put $b_i(x)=\frac12(S(a_i,x)-S(a_0,x)-S(a_0,a_i))$ and
+$\hat S(x,y)=-(b(y)-b(x))^{\mathsf T}G^{-1}(b(y)-b(x))$. If the elements lie in an $(\ell,\theta)$-patch, then for all such $x,y$
+\[\Bigl|\rho^{-1}\#[x,y]-c_d\hat S(x,y)_+^{d/2}\Bigr|\le K(K_1)\,\theta\,\ell^d ,\]
+where the second term is replaced by $0$ if $b(y)-b(x)$ is not future directed. Conversely, writing $G=M^{\mathsf T}\eta M$, the map $x\mapsto\eta(M^{-1})^{\mathsf T}b(x)$ satisfies \textup{(P1)} with $K\theta$ if this inequality holds.\end{proposition}
+\begin{proof} This is the proof of Lemma \ref{lem:rig}: $b_i(x)$ is $\ip{a_i-a_0}{x-a_0}$ up to $K\theta\ell^2$. For the converse note that $\hat S$ is minus the squared length of the difference of the images.\end{proof}
+So whether an atlas exists can be decided from counts, up to constants: \emph{any one} well-conditioned chain decides, since if one flat chart exists, all such chains produce it. The time function in (A2) selects the frames $M$. The remaining conditions (P2), (P3), (A1), (A3) are finite checks.
+
+\section{Spaces with no smooth approximation}
+\begin{proposition}[Almost all finite orders]\label{prop:KR} Let $X\in\cH$ with $X^\kappa\ne\emptyset$, and $2\le d\le d_0$. There is $w_0(\cH,\kappa,d_0)>0$ such that an order $C$ for which $C_\rho$ has a $w$-coarse-graining to $X$ with $w\le w_0$, for any $\rho$, contains a chain of $4$ elements. Hence the proportion of (labelled or unlabelled) orders on $n$ elements that have such a coarse-graining for some $\rho$ tends to $0$ as $n\to\infty$.
+\end{proposition}
+\begin{proof} Take four points on a flow line in $X^\kappa$, $c$ apart, and elements with images within $w^{1/d}$. Consecutive ones have $V_X\ge c'>w$, so they are related. By Kleitman and Rothschild \cite{KR}, almost all orders have longest chains of $3$ elements.\end{proof}
+
+\begin{theorem}[Polyhedral light cones]\label{thm:poly} Let $\Gamma\subset\R^n$ be a closed convex cone with interior, containing no line, with finitely many faces, and not linearly equivalent to a Lorentz cone, i.e.\ $n\ge3$. Order $\R^n$ by $x\le y\Leftrightarrow y-x\in\Gamma$, with Lebesgue measure (times any constant). There is $\theta_0=\theta_0(d,m)>0$, depending only on the patch dimension $d$ and the number $m$ of facets (and on $n$), such that no subset of $\R^n$ is an $(\ell,\theta)$-patch with $\theta\le\theta_0$, at any scale $\ell$, in any frame, of any dimension $d$.
+\end{theorem}
+The product order on $\R^n$, $n\ge3$, is the case of the orthant. Its interval volumes $\prod(y_i-x_i)$ have the same scaling as those of Minkowski space, so scaling dimensions do not detect the failure.
+\begin{proof} Let $U_k$ be $(\ell_k,\theta_k)$-patches of dimension $d$ with $\theta_k\to0$, for cones $\Gamma_k$ with at most $m$ facets. Scale so that $\ell_k=1$. Take $y_k,y_k'\in U_k$ with $\pi_ky_k,\pi_ky'_k\to\mp\frac18e_0$. The interval $D_k=J(y_k,y'_k)=(y_k+\Gamma_k)\cap(y_k'-\Gamma_k)$ is a centrally symmetric convex body, of volume converging to $v_0:=V_0(-\frac18e_0,\frac18e_0)$, contained in $U_k$ by (P3). By John's theorem there are affine maps, chosen so that the measure becomes Lebesgue measure, after which $D_k$ lies between two fixed balls about $0$. Apply them; the order becomes that of the image cones, again called $\Gamma_k$. Pass to a subsequence with $D_k\to D$ and $\Gamma_k\to\Gamma$. $\Gamma$ is generated by $D$ at its lowest point, contains no line, has interior, and is polyhedral with at most $m$ facets.
+Its volume function $v(z,z')=F(z'-z)$, $F(k)=\vol(\Gamma\cap(k-\Gamma))$, is the uniform limit on compact sets of those of $\Gamma_k$.
+
+\emph{A limit map.} Let $D_0=J_0(-\frac18e_0,\frac18e_0)$. For $z$ in the interior of $D$ choose $z_k\in D_k$, $z_k\to z$, and let $\varpi(z)$ be a limit of $\pi_kz_k$ along a fixed ultrafilter. By Lemma \ref{lem:order}(a) it lies in $D_0$. By (P1), $V_0(\varpi z,\varpi z')=v(z,z')$. The limit does not depend on the choice of $z_k$: if $p,p'$ are two limits for the same $z$, then $V_0(p,\cdot)=V_0(p',\cdot)$ and $V_0(\cdot,p)=V_0(\cdot,p')$ on the set of limits of all sequences in $D_k$, which by (P2) and Lemma \ref{lem:order}(b) contains the interior of $D_0$. So $p=p'$. (For interior $p$ this is clear, and one of $p,p'$ is interior if $V_0(-\frac18e_0,p)=v>0$ and $V_0(p,\frac18e_0)>0$, which holds for $z$ in the interior of $D$.) It follows that $\varpi$ is continuous. For $p$ in the interior of $D_0$ choose elements of $U_k$ with images tending to $p$. They lie in $D_k$ and have a limit point $z\in D$, with $v$-distances
+to the ends positive, so $z\in\operatorname{int}D$ and $\varpi(z)=p$. So $\varpi:\operatorname{int}D\to\operatorname{int}D_0$ is onto.
+
+\emph{It is $C^1$.} $F$ is $C^1$ in the interior of $\Gamma$: its gradient is the integral of the unit normal over $\partial\Gamma\cap(k-\Gamma)$, up to sign, and this is continuous unless a piece of $\partial\Gamma$ of positive area lies in $\partial(k-\Gamma)$. Then a common supporting hyperplane of $\Gamma$ at $0$ and of $k-\Gamma$ at $k$ would contain $k$, which is impossible for interior $k$. Let $z_0\in\operatorname{int}D$, $p=\varpi(z_0)$. Choose $p_1,\dots,p_d\ll p$ close to $p$ such that $(V_0(p_j,\cdot))_j$ is a chart near $p$, and $a_j$ with $\varpi(a_j)=p_j$. Then $V_0(p_j,\varpi(z))=F(z-a_j)$ near $z_0$, with
+$z_0-a_j\in\operatorname{int}\Gamma$ since $V_0(p_j,p)>0$. So $\varpi$ is $C^1$ near $z_0$.
+
+\emph{Its derivative.} The $C^1$ map $\varpi$ is onto an open set of $\R^d$, so $d\le n$. Let $z_0\in\operatorname{int}D$ and $L=d\varpi(z_0)$. The gradients $\nabla F(k)$, $k\in\operatorname{int}\Gamma$, span $\R^n$: otherwise $F$ would be constant along a line until the line leaves $\Gamma$, where $F=0$. By homogeneity of $F$ these $k$ can be taken arbitrarily small. So there are $a_1,\dots,a_n\ll z_0$ in $\operatorname{int}D$ for which $z\mapsto(F(z-a_j))_{j\le n}=(V_0(\varpi a_j,\varpi z))_{j\le n}$ has invertible derivative at $z_0$. This map factors through
+$\varpi$, so $L$ is injective and $n\le d$. Hence $d=n$ and $L$ is invertible. If $k\in\operatorname{int}\Gamma$ then $V_0(\varpi z_0,\varpi(z_0+sk))>0$ for small $s>0$, so $Lk$ is in the closed Lorentz cone. If $k\notin\Gamma$ then this volume is $0$, so $Lk$ is not in the open one. So $L\Gamma$ is the Lorentz cone. For $n\ge3$ the Lorentz cone is not polyhedral, a contradiction.
+\end{proof}
+For a general non-ellipsoidal $\Gamma$ the frame matters. Near a boundary ray where $\partial\Gamma$ is smooth and strictly convex, very boosted intervals of $\Gamma$ do look Minkowskian (Benz\'ecri's zooming argument). The same proof excludes patches with a bounded frame, but not all patches.
+
+\begin{proposition}[Conical singularities]\label{prop:cone} Let $Y=\R^{1,d-3}\times\mathrm{Cone}_\alpha$, $d\ge3$, where $\mathrm{Cone}_\alpha$ is the flat cone of angle $2\pi-\alpha$, $0<\alpha\le\pi$ (a cosmic string). Let $U$ be an $(\ell,\theta)$-patch that contains the ball of radius $c_1\ell$ about a point of the singular set, in the product Riemannian metric. Then $\theta\ge c\,\alpha$, with $c=c(c_1,d)>0$. So $Y$ has no $B$-flat atlas by such patches at any scale $\ell<(c\alpha/B)^{1/2}$.
+\end{proposition}
+\begin{proof} Scale to $\ell=1$. Cover the circle of radius $c_1/2$ around the singular set by $N(c_1,d)$ balls $D_i$ of a radius $c_2$, that do not meet the singular set and have flat isometric charts $j_i:D_i\to E$. For pairs in a concentric smaller ball the intervals lie in $D_i$, so $v_Y=V_0(j_i,j_i)$. By Lemma \ref{lem:rig}, if $\theta\le\theta_0(c_1,d)$, there are bounded Poincar\'e maps $A_i$ with $|\pi-A_ij_i|\le K\theta$ on $D_i$. (We may assume this bound on $\theta$, as $\alpha\le\pi$.) So on overlaps $j_{i+1}j_i^{-1}=A_{i+1}^{-1}A_i+O(\theta)$. Composing around the circle, the right side gives the identity up to $K\theta$, and the left side gives the holonomy, a rotation by the angle
+$\alpha$. So $K\theta\ge c\,\alpha$.\end{proof}
+The string shows how the constants work. Smoothing the tip on a radius $r$ gives curvature $\alpha/r^2$ and moves light cones by $O(\alpha r)$. So if curvature $\alpha/r^2$ is acceptable, an approximation of accuracy $K\alpha r$ exists, consistent with Theorem \ref{B}. A fixed curvature bound and $w\to0$ are not compatible. The same argument measures the curvature of any space that is flat away from a small set.
+
+\section{Numerical check}
+\texttt{check\_rank.py} (about 20 seconds) applies the rank test to sprinklings of $n$ points into a diamond of $\R^{1,d-1}$ and into cubes with the product order. $\mathcal A$ and $\mathcal B$ are $200$ elements each, below $p$ and above $q$, for some $p\prec q$. It prints the fraction $r_d$ of the Frobenius norm of $\mathring S$ outside the best approximation of rank $d$, the median over six choices of $p,q$.
+\begin{center}\begin{tabular}{l|cccc}
+ & $n=4000$ & $16000$ & $64000$ & exact volumes\\\hline
+Minkowski, $d=2$: $r_2$ & 0.029 & 0.019 & 0.007 & 0\\
+Minkowski, $d=3$: $r_3$ & 0.045 & 0.022 & 0.010 & 0\\
+Minkowski, $d=4$: $r_4$ & 0.058 & 0.032 & 0.016 & 0\\
+product order $\R^3$: $r_3$ & 0.073 & 0.055 & 0.050 & 0.052\\
+product order $\R^4$: $r_4$ & 0.104 & 0.067 & 0.066 & 0.052
+\end{tabular}\end{center}
+For Minkowski space the residual falls with $n$, for the product order it does not. With exponent and rank $k$ smaller than $d$, the residual is $0.17$ to $0.39$. With $k>d$ it is small as well ($0.01$ to $0.05$ for Minkowski space) and does not single out $d$, so the dimension is the \emph{smallest} $k$ that passes, or that of an independent estimator. At $n=4000$ the two families in dimension three are not clearly separated.
+The full test of Proposition \ref{prop:full} with a single random chain was also tried on sprinklings in dimension three (\texttt{check\_frame.py}). With exact volumes it separates the two cases, but with counts its noise is still $0.5$ (relative) at $n=64000$, so in practice one should use many reference elements. No curved example and no atlas was tested. Theorems \ref{A}, \ref{B}, \ref{C} themselves have not been tested numerically.
+
+\section{What is not claimed, and what to check first}
+\begin{itemize}
+\item Theorem \ref{A} assumes that the local pictures fit: matched frames (A2), locally generated order (A3), and depth, which is a condition on the constructed $X$. We do not derive these from (P1) to (P3). (A2) is a matching of frames like the one that the paper assumes for infinite spacetimes.
+\item $X$ has normal coordinates at scale $\ell/K$ only. It lies in $\cH$ (radius $r_1$) if in addition it has no closed geodesic loops shorter than $r_1$ in the sense of $h$; a thin flat cylinder of circumference $100\ell$ passes the local test. Without this, Theorem \ref{C} does not apply to $X$.
+\item $X$ has bounded curvature, not bounds on all derivatives. For uniqueness use Theorem \ref{C}, not CH, Theorem A.
+\item The accuracy $\ell^{2/d}$ is probably not optimal.
+\item Everything concerns the deep interior. $K$, $\ell_0$ are not explicit.
+\item Used from other notes: the shifting lemma, CH Proposition 3(a) and Steps 0 to 2 of CH Theorem A, SP Lemmas 2 to 4, the paper's Proposition 21.
+\item \emph{Check first:} Step 3 (gluing), Lemma \ref{lem:riesz}, Steps 6 and 7 (accumulated shifts), the claim that SP Lemmas 2 to 4 need only bounded curvature, and the smoothness of $\Phi$ in Theorem \ref{C}.
+\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{FIKLN} C. Fefferman, S. Ivanov, Y. Kurylev, M. Lassas, H. Narayanan, Reconstruction and interpolation of manifolds I: the geometric Whitney problem, Found. Comput. Math. 20 (2020), arXiv:1508.00674.
+\bibitem{KR} D. J. Kleitman, B. L. Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans. Amer. Math. Soc. 205 (1975), 205--220.
+\bibitem{Riesz} M. Riesz, L'int\'egrale de Riemann--Liouville et le probl\`eme de Cauchy, Acta Math. 81 (1949), 1--223.
+\bibitem{Henson} J. Henson, Constructing an interval of Minkowski space from a causal set, arXiv:gr-qc/0601069.
+\bibitem{CE} J. R. Clough, T. S. Evans, Embedding graphs in Lorentzian spacetime, arXiv:1602.03103.
+\bibitem{Johnston} S. Johnston, Embedding causal sets into Minkowski spacetime, arXiv:2111.09331.
+\bibitem{GS} L. Glaser, S. Surya, Towards a definition of locality in a manifoldlike causal set, arXiv:1309.3403.
+\end{thebibliography}
+\end{document}

@@ -27,6 +27,8 @@ Infinite spacetimes at fixed density: one global map with the same error at ever
 
 That condition cannot be dropped: in every dimension one infinite causal set passes the local counting tests both in flat space and in a fixed curved spacetime, whose curvature is hidden by a huge boost between the frames (Theorem 33, `notes/frames-counterexample.tex`). Theorem 34 lists what suffices instead (`notes/frames-proof.tex`).
 
+Bounded curvature only: the exact C^0 rate is (Lambda/rho)^(2/(d+4)) (Theorem 35). Theorem 36 says when a rough space or a causal set has a smooth approximation at all. Both in `notes/approximation.tex`.
+
 Not proved: uniqueness for infinite spacetimes that both satisfy the null energy condition (for example vacuum); the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
 
 `notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling), `statistics.tex` (Theorems 28 and 29), `fixed-density.tex` (Theorems 30 and 31), `frames-counterexample.tex` and `frames-proof.tex` (Theorems 33 and 34, reviewed in `frames-review.md`), and `independent-proof.md` (a third proof of Theorem 9, from Theorem 3 only; `independent-proof-findings.md` reports the check).

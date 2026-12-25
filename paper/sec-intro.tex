@@ -41,7 +41,7 @@ For $d\ge3$ the two embeddings match much better than the discreteness length $\
 \begin{theorem}[Sharpness]\label{thm:sharp}
 \begin{itemize}
 \item[(a)] If $\G$ contains, for each $k$, the metrics $(1+a\cos kx^1)^{2/d}\eta$ on a flat diamond for all small $a$, then Theorem~\ref{thm:main}(ii) is false with $\delta=0$, already for $m=0$. For a fixed $k\ge k_0(d)$ this gives the lower bound $c\,\eps$ in every class with room for this wave.
-\item[(b)] If only the bounds $B_0,\dots,B_J$ are kept, no bound better than $c\,\eps^{2J/(2J+d)}$ holds in $C^0$.
+\item[(b)] If only the bounds $B_0,\dots,B_J$ are kept, no bound better than $c\,\eps^{2J/(2J+d)}$ holds in $C^0$. For $J=2$ this rate, $\eps^{4/(d+4)}$, is attained, also if only the curvature, $\nabla t$ and $\nabla^2t$ are bounded.
 \item[(c)] Let $\G_K$ be a class with $|\dd^jg|\le K^{j+1}j!$ in the charts, large enough to contain the metrics near a flat diamond in these norms. In $\G_K$, Theorem~\ref{thm:main}(ii) holds with $C_*\,\eps\,(\log\frac1\eps)^{m+d/2}$ in place of $C_*\eps^{1-\delta}$, and for no $m\ge0$ is a better function of $\eps$ possible.
 \end{itemize}
 \end{theorem}
@@ -53,7 +53,7 @@ All lower bounds are for the infimum over \emph{all} smooth embeddings $\Phi$, a
 \item[(b)] Let $w>0$, let $Y_1,Y_2$ be ordered measure spaces, $v_Y$ the measure of their intervals ($0$ for unrelated pairs), and $\pi_i:Y_i\to X_i\in\G$ maps such that (C1) $|v_{Y_i}(y,y')-V_i(\pi_iy,\pi_iy')|\le w$ for all $y,y'$, and (C2) $\pi_i(Y_i)$ meets every ball $B_h(x,w^{1/d_i})\subset X_i$. If one causal set has $(\rho,\Lambda)$-faithful embeddings in $Y_1$ and $Y_2$ and $\eps+w$ is small, then $X_1,X_2$ are as in Theorem~\ref{thm:main}, with $\eps+w$ in place of $\eps$ and $\pi_if_i$ in place of $f_i$.
 \end{itemize}
 \end{theorem}
-In (b) nothing is assumed about the curvature or even the dimension of $Y_i$. The theorem says that a causal set has at most one smooth approximation at a given accuracy. It does not determine the rough spaces $Y_i$, and it does not say when an approximation exists. If a fixed proportion $p<\frac12$ of all relations is flipped at random, the best-fitting region of the same dimension is still close to the true one, with error $\rho^{-2/(d+2)+\delta}$ (\cite{EV}, note S4). A loss linear in $\alpha$ is unavoidable (same note).
+In (b) nothing is assumed about the curvature or even the dimension of $Y_i$. The theorem says that a causal set has at most one smooth approximation at a given accuracy. It does not determine the rough spaces $Y_i$, and it does not say when an approximation exists. Conditions on order and counts for that are in the supplement (\cite{EV}, Theorem~36): roughly, small intervals must look Minkowskian up to a curvature-size error, and the local pictures must fit together. Almost all finite orders fail this. If a fixed proportion $p<\frac12$ of all relations is flipped at random, the best-fitting region of the same dimension is still close to the true one, with error $\rho^{-2/(d+2)+\delta}$ (\cite{EV}, note S4). A loss linear in $\alpha$ is unavoidable (same note).
 
 \begin{theorem}[Sprinklings are faithful]\label{thm:poisson}
 Let $X\in\G$ with $\vol(X')\le\mathcal V$, and $m>0$. There are $\rho_0,C$ depending only on $\G,\mathcal V,m$ such that for $\rho\ge\rho_0$ a Poisson sprinkling of $X$ at density $\rho$ is $(\rho,C\log\rho)$-faithful with probability at least $1-\rho^{-m}$.
