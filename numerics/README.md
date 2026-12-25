@@ -8,3 +8,5 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 - `check_exponent.py` (about 45 s): an independent lower-bound example with two bounded derivatives in d = 2, 3, 4, and the cancellation of curvature terms between two nearby metrics.
 - `check_2d.py` (about 1 s): the volume estimate in d = 2 up to rapidity factor 1000. The error divided by tau^2 stays below 0.06, and the sqrt(u) loss in the shifting lemma is seen to be sharp.
 - `check_coarse.py` (about 10 s): ingredients of the rough-geometry theorem in d = 2.
+- `check_lattice.py` with `count.c`, and `check_process.py`: exact point counts for the lattices in d = 3, 4, and the number variance of the random lattice process.
+- `check_stability.py`: ingredients of the theorems on imperfect order.

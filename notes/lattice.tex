@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\vol}{\operatorname{vol}}\newcommand{\Var}{\operatorname{Var}}
+\emergencystretch=1.5em
+\hypersetup{pdftitle={Lattices faithful in every causal diamond}}\title{Lattices that are faithful in every causal diamond\\ of 3- and 4-dimensional Minkowski space}
+\author{Supplement to the finite-density Hauptvermutung draft. Not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The report on counterexamples showed that a lattice in 2D Minkowski space has count errors $O(\sqrt V)$ in every causal diamond, at every boost, and that this makes the
+infinite-volume Hauptvermutung fail at fixed density if ``close'' means isometric or additively close. We extend this to dimensions 3 and 4. A lattice has this property exactly when
+the Minkowski form stays away from zero on the dual lattice. In dimensions 3 and 4 this means that the form is a multiple of a rational anisotropic one, for example
+$x^2+y^2-3t^2$ or $x^2+y^2+z^2-7t^2$. In dimension 5 and above no lattice has it. As a by-product, a randomly placed lattice of this kind is a Poincar\'e-invariant
+point process in $3+1$ dimensions whose number variance is $O(\sqrt V\log V)$, against $\rho V$ for a Poisson sprinkling. This contradicts a conjecture of Saravani and Aslanbeigi (2014).
+\end{abstract}
+
+\section{Results}
+$\R^{1,d-1}$ has coordinates $(t,x)$, form $Q(t,x)=|x|^2-t^2$ and $G=SO_0(1,d-1)$. $J(p,q)$ is the closed causal diamond, $V=c_d\tau^d$ its volume, $N$ the number of points of the set in it.
+As in the paper, a set is $(\rho,\Lambda)$-faithful if $|N-\rho V|\le\sqrt{\Lambda\rho V}+\Lambda$ for \emph{all} $p\le q$, not only for points of the set. For a lattice $L$ of density $\rho$ let
+$M=\{\zeta:\zeta\cdot m\in2\pi\Z\ \forall m\in L\}$ be the dual lattice ($\zeta\cdot m$ is the Euclidean pairing) and
+\[\sigma=\inf\{|Q(\zeta)|:\zeta\in M\setminus0\}.\]
+
+\begin{theorem}\label{main}
+Let $d\in\{3,4\}$ and $\sigma>0$. There is $C$, depending only on $\sigma$ and $\rho$, with
+$|N-\rho V|\le C(1+\sqrt V)$ for every causal diamond in $\R^{1,d-1}$. So $L$ is $(\rho,\Lambda)$-faithful for some constant $\Lambda$.
+\end{theorem}
+
+\begin{theorem}\label{char}
+Let $L$ be a lattice in $\R^{1,d-1}$, $d\ge2$. It is $(\rho,\Lambda)$-faithful for some $\Lambda$ if and only if $\sigma>0$. For $d\ge3$ this holds if and only if $Q|_M$ is a multiple of a
+rational form without non-trivial zeros. Such forms exist for $d=3,4$ and not for $d\ge5$.
+\end{theorem}
+
+\emph{Examples.} $L_3=\{(\sqrt3\,t,x,y)\}$ and $L_4=\{(\sqrt7\,t,x,y,z)\}$ with integers $t,x,y,z$. On $M/2\pi$ the form is $x^2+y^2-t^2/3$ and $x^2+y^2+z^2-t^2/7$. A zero of the first gives, with $t=3s$, $x^2+y^2=3s^2$,
+impossible for $s\ne0$ since $3$ divides $3s^2$ to an odd power. A zero of the second gives $x^2+y^2+z^2=7s^2$, impossible because $7s^2$ has the form $4^a(8b+7)$. So $\sigma=4\pi^2/3$ and $4\pi^2/7$ at least.
+
+\begin{corollary}[Non-uniqueness at fixed density]\label{hv}
+For $d=2,3,4$ and every $\rho$ there is an infinite set $L$, $(\rho,\Lambda)$-faithful in all of $\R^{1,d-1}$, that is also $(\rho,5\Lambda)$-faithful for $g_2=(1+\varepsilon\cos kx^1)^{2/d}\eta$, with the same causal order, whenever
+$0<\varepsilon\le\min(\frac12,\frac1{2A_d}(\Lambda/\rho)^{1/2}k^{d/2})$. The metric $g_2$ is globally hyperbolic and geodesically complete (its conformal factor lies between positive constants and depends on $x^1$ only, so the conserved momenta and the norm bound all velocities). It is not flat, its derivatives may be as small as we like, and $\tau_2-\tau_1\ge c\,\varepsilon T$ for elements near the axis $x^1=0$ at separation $T$ ($k$ small), which is unbounded.
+\end{corollary}
+\begin{proof} Theorem~\ref{main} (and the 2D lattice of the report) gives $L$; scaling gives any $\rho$. The rest is the wave-metric corollary of the report, whose proof was rechecked in Section~\ref{check} and does not depend on $d$.\end{proof}
+The \emph{relative} error of $g_2$ is $O(\varepsilon)$, so as in 2D a version of the conjecture with relative or local closeness is not contradicted.
+
+\begin{theorem}[Lower variance than Poisson]\label{var}
+Let $d=4$, $L$ as in Theorem~\ref{main} with $Q|_M$ a multiple of a rational form, and $\Gamma\subset G$ the stabiliser of $L$. Let $\xi=gL+u$ with $g$ random in $G/\Gamma$ (invariant probability measure) and, given $g$, $u$ uniform in $\R^4/gL$.
+Then $\xi$ is a point process invariant under translations and $G$, $\langle N\rangle=\rho V$ for every diamond, and for $V\ge2$
+\[\langle(N-\rho V)^2\rangle\le C\sqrt V\,\log V .\]
+\end{theorem}
+Saravani and Aslanbeigi \cite{SA} conjectured that no point process in $3+1$ dimensions with $\langle N\rangle=V$ (their $\rho=1$) has $\langle(N-V)^2\rangle\le\alpha V$ with some $\alpha<1$ for all causal intervals with $V>V_*$. By Theorem~\ref{var} (after scaling to $\rho=1$) every $\alpha>0$ is reached. Averaging over frames is essential here: in a fixed frame the variance of a randomly translated lattice can exceed that of a sprinkling (Remark~\ref{opt}). Numerical evidence against the conjecture, and the opposite conjecture, were given earlier by Mygdalas \cite{Myg}.
+They argued that the good behaviour of 2D lattices should not persist in higher dimension. Their test case was the integer lattice, whose form represents zero, so that it falls under the failing side of Theorem~\ref{char}.
+
+\begin{remark}[Optimality in $d=4$]\label{opt}
+$\sqrt V$ in Theorem~\ref{main} cannot be improved for any 4D lattice. $M$ contains a timelike vector; choose the boost that makes it $(\omega,0)$, $\omega$ fixed. For a rest-frame diamond of half-height $a$, $\widehat{1_J}(\omega,0)=8\pi a^2/\omega^2+O(1)$.
+By Parseval the mean square of $N-\rho V$ over translations is at least $2\rho^2|\widehat{1_J}(\omega,0)|^2\ge ca^4$. For $L_4$ and the lattice time axis the sum over multiples of this vector predicts
+$\text{rms}(N-\rho V)/\sqrt{\rho V}\to2.79$. The observed values are $2.6$--$2.8$ (Section~\ref{num}). So single frames can be worse than Poisson by a constant factor. The gain in Theorem~\ref{var} comes from typical frames.
+\end{remark}
+
+\section{Counting dual vectors}
+$|\cdot|$ is the Euclidean norm. Let $\sigma>0$. For $h\in G$ the dual of $hL$ is $M_h=h^{-T}M$, and $h^{-T}\in G$ preserves $Q$. Hence \emph{every} $M_h$ satisfies $|\zeta|^2\ge|Q(\zeta)|\ge\sigma$ for $\zeta\ne0$, with the same covolume. This replaces the use of units in 2D.
+A set of points with mutual distances $\ge\sqrt\sigma$ has at most $C\vol(B)$ members in a box $B$ with sides $\ge c>0$. Constants depend on $\sigma,\rho,c,d$ only.
+
+\begin{lemma}\label{count}
+For all $h$, $P>0$ and $\sigma\le A\le P^2$: $\#\{\zeta\in M_h: P\le|\zeta|\le2P,\ A\le|Q(\zeta)|\le2A\}\le C P^{d-2}A$.
+\end{lemma}
+\begin{proof} Write $\zeta=(\omega,\kappa\theta)$, $|\theta|=1$, say $\omega\ge0$. If $A\ge cP^2$ the box bound suffices. Otherwise $\omega\sim\kappa\sim P$ and $|\omega-\kappa|\le CA/P$. Choose a $\sqrt A/P$-net on $S^{d-2}$; it has $\le C(P/\sqrt A)^{d-2}$ points. If $\theta'$ in the net is nearest to $\theta$, then
+$\omega+\kappa\,\theta\cdot\theta'\le CP$, $|\omega-\kappa\,\theta\cdot\theta'|\le CA/P$, and the part of $\zeta$ orthogonal to $\theta'$ is $\le C\sqrt A$. The boost along $\theta'$ that multiplies the first by $\sqrt A/P$ and the second by $P/\sqrt A$ moves $\zeta$ into a ball of radius $C\sqrt A$.
+The image of $M_h$ is another $M_{h'}$, so it has $\le CA^{d/2}$ points there. The product is $CP^{d-2}A$.\end{proof}
+
+\noindent\textbf{Reduction.} Boost the diamond to rest; $L$ becomes some $hL$. So let $J=\{|t|+|x|\le a\}+x_0$, $V=c_d(2a)^d$. For $a\le2$ both $N$ and $V$ are bounded, so let $a\ge2$. For smooth compactly supported $f$, Poisson summation gives
+\begin{equation}\label{ps}\Bigl|\sum_{m\in hL}f(m-x_0)-\rho\!\int\! f\Bigr|\le\rho\sum_{\zeta\in M_h\setminus0}|\hat f(\zeta)| .\end{equation}
+If $f_-\le1_J\le f_+$ (centred at $0$) and $\int(f_+-f_-)\le Ca^{d/2}$, it is enough to bound the right side of \eqref{ps} for $f_\pm$ by $Ca^{d/2}$, because $\sqrt V\sim a^{d/2}$. $\hat f$ depends on $\omega$ and $\kappa$ only, for rotation-symmetric $f$; it is even in $\omega$ for $f$ even in $t$, and we take $\omega\ge0$.
+``Dyadic'' sums run over powers of 2. $D$ is a large fixed number, which may change from line to line.
+
+\section{Proof of Theorem~\ref{main}, $d=3$}
+Let $\phi_\delta$ be a rotation-symmetric mollifier, even in $t$, supported in $|\cdot|\le\delta=1/a$, and $f_\pm=1_{J_{a\pm2\delta}}*\phi_\delta$. Then $f_-\le1_{J_a}\le f_+$, $\int(f_+-f_-)\le Ca^2\delta=Ca$, and $|\hat f_\pm|\le C(1+\delta|\zeta|)^{-D}|\widehat{1_{J_{a'}}}|$ with $a'=a\pm2\delta$. With $R=a-|t|$ (writing $a$ for $a'$),
+\[\widehat{1_J}(\omega,\kappa)=\int_{-a}^a e^{-i\omega t}h(t)\,dt,\qquad h=\frac{2\pi R}{\kappa}J_1(\kappa R)=\frac{2\pi}{\kappa^2}\,\mathrm{Re}\bigl(e^{i\kappa R}b(\kappa R)\bigr),\quad b(z)=ze^{-iz}H^{(1)}_1(z).\]
+$b$ is bounded by $C(1+z)^{1/2}$ on $z\ge0$ and has total variation $\le C(1+Z)^{1/2}$ on $[0,Z]$. Integration by parts against $e^{i(\pm\omega\pm\kappa)R}$ gives, for $\kappa\ge1/a$,
+\begin{equation}\label{d3a}|\widehat{1_J}|\le C a^{1/2}\kappa^{-3/2}\,\bigl|\omega-\kappa\bigr|^{-1}.\end{equation}
+Also $h(\pm a)=0$ and $h'=\mp2\pi RJ_0(\kappa R)$, which is bounded by $Ca$ and has total variation $\le C(a+\kappa^{1/2}a^{3/2})$, including the jump at $t=0$. Two integrations by parts give
+\begin{equation}\label{d3b}|\widehat{1_J}|\le C(a+\kappa^{1/2}a^{3/2})\,\omega^{-2}.\end{equation}
+Split $M_h\setminus0$ as follows, with $\kappa_0=\frac12\sqrt\sigma$ (for $a\ge2$ and $\kappa\ge\kappa_0$, \eqref{d3a} holds after changing $C$).
+\begin{itemize}
+\item[(i)] $\omega\le2\kappa$. For $|\zeta|\sim P$, $|Q|\sim A$ we have $|\omega-\kappa|\sim A/P$. By Lemma~\ref{count} the contribution is $\le Ca^{1/2}P^{-3/2}(P/A)\,PA=C(aP)^{1/2}$ for each of the $O(\log(2+P))$ values of $A$.
+\item[(ii)] $\omega\ge2\kappa$, $\kappa\ge\kappa_0$. For $\omega\sim P$, $\kappa\sim K$ there are $\le CK^2P$ vectors, contributing $\le Ca^{1/2}K^{-3/2}P^{-1}K^2P=C(aK)^{1/2}$. The sum over $K\le P$ is $\le C(aP)^{1/2}$.
+\item[(iii)] $\kappa<\kappa_0$. Then $\omega\ge\sqrt\sigma\ge2\kappa$, there are $\le CP$ vectors with $\omega\sim P$, and \eqref{d3b} gives $\sum_PCa^{3/2}P^{-2}P\le Ca^{3/2}$.
+\end{itemize}
+With the factor $(1+P/a)^{-D}$ the sum of (i) and (ii) over $P$ is $\le Ca\log a$. The total is $\le Ca^{3/2}$. \qed
+
+\section{Proof of Theorem~\ref{main}, $d=4$}
+Here uniform smoothing gives only $O(a^2\log a)$. The logarithm comes from the edge $t=0,|x|=a$, and disappears if the smoothing is coarser near the edge and the tips.
+
+\paragraph{Test functions.} Use $r=|x|$, $X=t+r$, $Y=t-r$. For $r$ of either sign, $J$ is the square $|X|,|Y|\le a$; its corners are the tips and (twice) the edge. Let
+\[v_j=2^{-j}a,\qquad\delta_j=2^{j/2}/a,\qquad 0\le j\le n,\]
+$n$ being the largest integer with $2^{3n/2}\le a^2/4$. Thus $\delta_j\le v_j/4$ for all $j\le n$, and $v_n,\delta_n\sim a^{-1/3}$. Let $\eta_j^+$ be smooth, even, $=1$ on $[-a,a]$, $=0$ off $[-a-\delta_j,a+\delta_j]$, and $\eta_j^-$ likewise with $a$ replaced by $a-\delta_j$. Let $\theta_0=1$ and for $j\ge1$ $\theta_j(X)=\vartheta(\frac{X-a}{v_j})+\vartheta(\frac{X+a}{v_j})$
+with $\vartheta$ smooth, even, values in $[0,1]$, $=1$ on $[-\frac12,\frac12]$, $=0$ off $[-1,1]$. Then $\theta_{j+1}\le\theta_j\le1$. Dropping $\pm$, put
+\begin{equation}\label{F}
+F(X,Y)=\sum_{j<n}\eta_j(X)\eta_j(Y)\bigl[\theta_j(X)\theta_j(Y)-\theta_{j+1}(X)\theta_{j+1}(Y)\bigr]+\eta_n(X)\eta_n(Y)\theta_n(X)\theta_n(Y).
+\end{equation}
+The brackets are $\ge0$ and with the last weight add up to $1$, so $F^-\le1_J\le F^+$. $F$ is symmetric in $X,Y$, that is, even in $r$, so $f(t,x)=F(t+|x|,t-|x|)$ is smooth. (It is also even in $t$.)
+
+\emph{Volume.} The $j$-th term of $F^\pm$ differs from its weight times $1_J$ only where one variable is within $\delta_j$ of $\pm a$ and, if $j\ge1$, both are within $v_j$ of $\pm a$: area $\le Cv_j\delta_j=C2^{-j/2}$. As $d^4x=4\pi r^2dr\,dt$ with $r\le2a$, $\int(f_+-f_-)\le Ca^2\sum_j2^{-j/2}\le Ca^2$.
+
+\paragraph{Fourier transform.} With $\mu=\frac{\omega+\kappa}2$, $\nu=\frac{\omega-\kappa}2$ one has $Q(\zeta)=\kappa^2-\omega^2=-4\mu\nu$. Using $\int_{S^2}e^{-ir\kappa\cdot\theta}d\theta=4\pi\sin(\kappa r)/(\kappa r)$ and evenness in $r$,
+\begin{equation}\label{ft}
+\hat f(\zeta)=-\frac{2\pi}\kappa\,\partial_\kappa\mathcal G,\qquad \mathcal G(\omega,\kappa)=\iint_{\R^2}F\,e^{-i(\omega t+\kappa r)}dr\,dt=\tfrac12\tilde F(\mu,\nu),
+\end{equation}
+$\tilde F$ being the 2D transform in $(X,Y)$. $\mathcal G$ is even in $\kappa$, so also $|\hat f|\le2\pi\sup_{0\le\kappa'\le\kappa}|\partial_\kappa^2\mathcal G(\omega,\kappa')|$.
+
+Set $g_j=\theta_j\eta_j$, $h_j=\theta_{j+1}\eta_j$. The $j$-th term of \eqref{F} is $g_j\otimes g_j-h_j\otimes h_j=(g_j-h_j)\otimes g_j+h_j\otimes(g_j-h_j)$, the last is $g_n\otimes g_n$. For $m=0,1,2$,
+\begin{align}
+|\partial^m\tilde g_j(\mu)|,\ |\partial^m\tilde h_j(\mu)|&\le Ca^m\min(v_j,|\mu|^{-1})(1+\delta_j|\mu|)^{-D},\label{g}\\
+|\partial^m(\tilde g_j-\tilde h_j)(\mu)|&\le Ca^mv_j(1+v_j|\mu|)^{-D}.\label{gh}
+\end{align}
+For \eqref{g}: the functions live on $O(1)$ intervals of length $\le Cv_j$, and for $l\ge1$ their $l$-th derivatives have $L^1$ norm $\le C\delta_j^{1-l}$. For \eqref{gh}: $\theta_j-\theta_{j+1}$ vanishes within $v_{j+1}/2=v_j/4\ge\delta_j$ of $\pm a$, so the edge of $\eta_j$ is not seen and
+$g_j-h_j$ is smooth on the scale $v_j$. The factors $X^m$ from $\partial^m$ are $\le Ca^m$ and vary on the scale $a\ge v_j$.
+
+For $\omega\ge0$ we have $\mu\ge|\nu|$, $\mu\sim|\zeta|$. In both products the bounds \eqref{g}, \eqref{gh} are dominated by
+\begin{equation}\label{E}
+E_j(\mu,\nu)=\frac{v_j}\mu(1+v_j|\nu|)^{-D}(1+\delta_j\mu)^{-D}.
+\end{equation}
+Indeed, if the smooth factor is evaluated at $\mu$, then $v_j(1+v_j\mu)^{-2D-1}v_j\le\frac{v_j}\mu(1+v_j\mu)^{-2D}$, and $|\nu|\le\mu$, $\delta_j\le v_j$. The term $g_n\otimes g_n$ is also $\le CE_n$, because $v_n\le C\delta_n$. So with $f=\sum_jf_j$,
+\begin{equation}\label{fj}
+|\hat f_j(\zeta)|\le C\min\bigl(a/\kappa,\ a^2\bigr)E_j(\mu,\nu),
+\end{equation}
+where $a^2$ is used only for $\kappa\le\omega/2$; then $\mu$ and $|\nu|$ stay between $\omega/4$ and $\omega$ for $0\le\kappa'\le\kappa$, and the $\sup$ is harmless.
+
+\paragraph{Summation.} Fix $j$ and split $M_h\setminus0$, with $\kappa_0=\frac12\sqrt\sigma$.
+\begin{itemize}
+\item[(i)] $\kappa\ge\omega/2$. Then $\kappa\sim\mu$. For $\mu\sim P$, $|\nu|\sim s$ we have $|Q|\sim Ps\ge c$, so by Lemma~\ref{count} there are $\le CP^2\cdot Ps$ vectors. The contribution is at most
+\[\sum_{P}\frac aP\,\frac{v_j}P\,(1+\delta_jP)^{-D}\,P^3\sum_ss(1+v_js)^{-D}\le C\sum_PaP(1+\delta_jP)^{-D}\le\frac{Ca}{\delta_j}=Ca^2\,2^{-j/2}.\]
+\item[(ii)] $\kappa_0\le\kappa\le\omega/2$. Then $|\nu|\sim\mu\sim P$. For $\kappa\sim K$ there are $\le CK^3P$ vectors, contributing $\le C\frac aK\frac{v_j}P(1+v_jP)^{-D}K^3P$. Summing over $K\le P$ and then $P$ gives $\le Ca/v_j=C2^j$.
+\item[(iii)] $\kappa<\kappa_0$. Since $|\kappa^2-\omega^2|\ge\sigma$, we have $\omega\ge\sqrt\sigma\ge2\kappa$, so $|\nu|\sim\mu$, and there are $\le CP$ vectors with $\mu\sim P\ge c$, contributing $\le Ca^2\frac{v_j}P(1+v_jP)^{-D}P$. The sum over $P$ is $\le Ca^2v_j\log(2+v_j^{-1})$ if $v_j\le1$ and $\le Ca^2v_j^{-1}$ if $v_j\ge1$.
+\end{itemize}
+Now sum over $j\le n$: (i) gives $Ca^2$, (ii) gives $C2^n\le Ca^{4/3}$, (iii) gives $Ca^2$ because $v_j=2^{-j}a$ is geometric. The total is $\le Ca^2$. \qed
+
+\smallskip
+The bound also covers $V=0$: a null segment lies in closed diamonds of arbitrarily small volume, so it holds at most $C$ points.
+
+\section{Proof of Theorem~\ref{char}}
+\emph{$\sigma>0$ is sufficient.} For $d=3,4$ this is Theorem~\ref{main}. For $d=2$, the lattices $hL$ have fixed covolume and duals with shortest vector $\ge\sqrt\sigma$, hence bases of bounded length, and the count in a rest-frame diamond of height $2a$ has error $\le C(a+1)$, the boundary term. For $d\ge5$ nothing is needed, since we show below that $\sigma=0$.
+
+\emph{It is necessary.} Let $\zeta\in M\setminus0$ with $|Q(\zeta)|=q^2$ small. If $\zeta$ is timelike, a boost makes it $(q,0)$, and $hL$ lies in the planes $t\in\frac{2\pi}q\Z$. A diamond of height just under $2\pi/q$ between two planes is empty and has volume $\ge cq^{-d}$. If $\zeta$ is spacelike, use $(0,q,0,\dots)$, the planes $x^1\in\frac{2\pi}q\Z$ and
+the same argument. If $\zeta$ is null, boosts make it as short as we like, with the same conclusion. So $\sigma=0$ gives empty diamonds of unbounded volume, while faithfulness bounds the volume of an empty diamond by a multiple of $\Lambda/\rho$.
+
+\emph{Arithmetic.} If $Q|_M$ is a multiple of a rational form without zeros, its values lie in $c\Z\setminus0$, so $\sigma>0$. Conversely let $d\ge3$ and $\sigma>0$. By Margulis' theorem (the Oppenheim conjecture \cite{Mar}) an indefinite non-degenerate form in $d\ge3$ variables that is not a multiple of a rational form takes non-zero integer vectors to values arbitrarily near $0$.
+So $Q|_M$ is a multiple of a rational form, and it has no zero because $\sigma>0$. By Meyer's theorem \cite{Serre} an indefinite rational form in at least 5 variables has a non-trivial zero. The examples of Section 1 settle $d=3,4$. \qed
+
+For $d\ge5$ this excludes lattices only. Whether some other infinite faithful set exists there is open.
+
+\section{Proof of Theorem~\ref{var}}
+$\Gamma$ is commensurable with the integer points of the orthogonal group of a rational form, so $G/\Gamma$ has finite volume (Borel--Harish-Chandra \cite{BHC}; it is even compact here) and carries an invariant probability measure. Invariance of $\xi$ is clear. Given $g$, averaging over $u$ gives $\langle N\,|\,g\rangle=\rho V$ and, by Parseval,
+$\langle(N-\rho V)^2\,|\,g\rangle=\rho^2\sum_{\zeta\in M_g\setminus0}|\widehat{1_J}(\zeta)|^2$. As the conditional mean does not depend on $g$,
+\[\Var N=\rho^2\int|\widehat{1_J}|^2\,dm,\qquad m(B)=\Bigl\langle\#\bigl(M_g\cap B\setminus0\bigr)\Bigr\rangle_g .\]
+The measure $m$ is $G$-invariant and lives on $|Q|\ge\sigma$. By invariance take $J$ at rest, half-height $a\ge2$. Two bounds hold for dyadic $P$, $A$, $K$:
+\[m\{|\zeta|\sim P,\,|Q|\sim A\}\le CP^2A,\qquad m\{\omega\sim P,\ \kappa\le K\}\le CK^3P\quad(0<K\le P/2).\]
+The first is Lemma~\ref{count}. For the second, the directions of these $\zeta$ fill a ball of radius $\sim K/P$ in hyperbolic 3-space. About $(P/K)^3$ disjoint copies of it under $G$ fit in a fixed ball, and the $\zeta$ with $\omega\sim P$ and directions there have total measure $\le CP^4$.
+
+By \eqref{ft} with $F=1_J$, $\tilde F=s(\mu)s(\nu)$, $s(\mu)=2\sin(a\mu)/\mu$ and $|s^{(l)}(\mu)|\le Ca^l\min(a,|\mu|^{-1})$, we get
+\[|\widehat{1_J}|\le\frac{Ca}{\kappa\mu}\min\bigl(a,|\nu|^{-1}\bigr)\ \ (\kappa\ge\omega/2),\qquad|\widehat{1_J}|\le C\min\bigl(a^2,a/\kappa\bigr)\,\omega^{-2}\ \ (\kappa\le\omega/2).\]
+\emph{Region $\kappa\ge\omega/2$.} With $|\nu|\sim A/P$: for $A\ge P/a$ the contribution is $\le C\bigl(\frac{a}{PA}\bigr)^2P^2A=Ca^2/A$; for $A\le P/a$ it is $\le C\bigl(\frac{a^2}{P^2}\bigr)^2P^2A$. As $A\ge c$, the sum over $A$ is $\le Ca^2$ for $P\le a$ and $\le Ca^3/P$ for $P\ge a$. The sum over $P$ is $\le Ca^2\log a$.
+\emph{Region $\kappa\le\omega/2$.} For $K\ge1/a$: $\le C\frac{a^2}{K^2P^4}K^3P=Ca^2KP^{-3}$, with sum over $K\le P$ at most $Ca^2P^{-2}$. The part $\kappa\le1/a$ gives $\le Ca^4P^{-4}a^{-3}P$. Summing over $P\ge c$ gives $\le Ca^2$. Since $a^2\sim\sqrt V$, the theorem follows. \qed
+
+\section{Independent check of the 2D argument}\label{check}
+\begin{itemize}
+\item $L=\{(a+b\sqrt2,a-b\sqrt2)\}$ has covolume $2\sqrt2$ in $(u,v)$, so $\sqrt2$ in $\frac12du\,dv$, and density $1/\sqrt2$. The boost with factor $3+2\sqrt2$ preserves $L$, and rectangles of bounded aspect ratio have count error $O(\sqrt V+1)$. Correct.
+\item Wave lemma: the slice transform is $(2\pi R/\kappa)^{n/2}J_{n/2}(\kappa R)=O(R^{(n-1)/2}\kappa^{-d/2})$, $n=d-1$, and $\kappa\ge k$ in every frame. Correct for all $d\ge2$.
+\item Corollary: $\rho|V_2-V|\le\frac12\sqrt{\Lambda\rho V}$ and $V\le2V_2$ give $|N-\rho V_2|\le\sqrt{4.5\,\Lambda\rho V_2}+\Lambda$. Correct for all $d$.
+\item $g_2=e^{2\varphi}\eta$ with $\varphi$ a non-constant periodic function of $x^1$ is not flat, and the straight segment $x^1=0$ gives $\tau_2\ge(1+\varepsilon)^{1/d}\tau_1$ there. For lattice elements within a fixed distance of the axis take $k$ small. Correct.
+\end{itemize}
+The claim in the report that anisotropic lattices have uniformly bounded voids is confirmed, and its open question on their count errors is answered by Theorem~\ref{main}.
+
+\section{Numerical checks}\label{num}
+\texttt{check\_lattice.py} counts points exactly in 40 randomly placed diamonds per entry. Shown is the root mean square of $(N-\rho V)/\sqrt{\rho V}$ in $d=4$ for boosts along a coordinate axis (first block, height 8) and in random directions (second block, rapidity 2).
+\begin{center}\begin{tabular}{lcccc@{\qquad}cccc}\toprule
+&\multicolumn4c{height 8, rapidity}&\multicolumn4c{rapidity 2, height}\\
+$d=4$&0&2&4&6&4&8&16&32\\\midrule
+$x^2+y^2+z^2-7t^2$&2.49&0.54&0.69&0.71&0.52&0.32&0.17&0.11\\
+$x^2+y^2+z^2-t^2$ (has zeros)&0.79&8.39&53.3&330&0.87&1.25&1.28&0.88\\\bottomrule\end{tabular}\end{center}
+At rapidity 0 the first lattice stays between $2.5$ and $2.8$ for heights 4 to 64, as Remark~\ref{opt} predicts. The largest $\Lambda$ needed in any test was $31.4$ for $x^2+y^2+z^2-7t^2$ and $0.8$ for $x^2+y^2-3t^2$. These are sample maxima, not bounds.
+
+\texttt{check\_process.py} estimates the variance ratio of Theorem~\ref{var}, drawing the frame from the invariant measure on a ball of rapidity 3 as an approximation to $G/\Gamma$ (4000 to 6000 samples, 1500 in the last column).
+\begin{center}\begin{tabular}{lccccccc}\toprule
+$\rho V$ ($d=4$)&4.0&12.7&64&203&1026&3242&16415\\\midrule
+$\langle(N-\rho V)^2\rangle/\rho V$&0.51&0.40&0.23&0.140&0.071&0.043&0.022\\\bottomrule\end{tabular}\end{center}
+A Poisson sprinkling has ratio 1.
+
+\section{Relation to earlier work and limits}
+\begin{itemize}
+\item The 2014 paper \cite{SA} treats 2D lattices and states the conjecture. Mygdalas' thesis \cite{Myg} (2026) reports numerical evidence that a 4D spacetime quasicrystal beats Poisson, and conjectures this for sets with boost symmetry and no regular null directions. It tests three 3D lattices, all of which fail generically, and proves no bound that I found in searching its text. I found no earlier proof of
+Theorems~\ref{main}--\ref{var}, but the search was short, and the lattice-point methods used here are standard.
+\item These lattices are special sets, not typical sprinklings. Corollary~\ref{hv} says nothing against a version of the Hauptvermutung for random sprinklings.
+\item $g_2$ is conformally flat and not a vacuum solution. A vacuum example is open.
+\item The step that most deserves a referee is the $d=4$ summation, in particular \eqref{g}--\eqref{fj}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{SA} M. Saravani, S. Aslanbeigi, \emph{On the causal set--continuum correspondence}, arXiv:1403.6429 (2014).
+\bibitem{Myg} S. Mygdalas, \emph{Spacetime Quasicrystals and Computational Complexity Theory in the Road Towards Quantum Gravity}, arXiv:2610.09855 (2026).
+\bibitem{Mar} G. A. Margulis, \emph{Discrete subgroups and ergodic theory}, in: Number Theory, Trace Formulas and Discrete Groups, 1989.
+\bibitem{Serre} J.-P. Serre, \emph{A Course in Arithmetic}, Springer, 1973, Ch. IV.
+\bibitem{BHC} A. Borel, Harish-Chandra, \emph{Arithmetic subgroups of algebraic groups}, Ann. of Math. 75 (1962).
+\end{thebibliography}
+\end{document}

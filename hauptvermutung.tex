@@ -519,7 +519,10 @@ As $s^{d/2}\sim(\Lambda/\rho)^{1/2}$, part (a) shows that the exponent in Theore
 $r_0\ll s$. (ii) On flat cylinders whose closed directions are much shorter than $s$, faithful causal sets are essentially chains, and the duration is not determined. (iii) The bound \eqref{eq:faith} must hold for all $p\le q$ in $X$, not only for elements. Otherwise a causal set in a small region also passes in a larger one.
 
 \paragraph{Complete spacetimes at fixed density.} In the plane with null coordinates $u,v$, the lattice $\{(a+b\sqrt2,a-b\sqrt2):a,b\in\mathbb Z\}$ is $(\rho_0,\Lambda_0)$-faithful in all of Minkowski space (Definition~\ref{def:faith} extended to locally finite posets) for $\rho_0=1/\sqrt2$ and some $\Lambda_0$: the boost $(u,v)\mapsto((3+2\sqrt2)u,v/(3+2\sqrt2))$ preserves it, so every diamond can be brought to bounded
-aspect ratio, where counts differ from $\rho_0\Vol$ by at most $C(\sqrt{\Vol}+1)$. By the above it is also faithful for $g_\epsilon$ on the whole plane, for fixed $k$ and small $\epsilon>0$. The two spacetimes are not isometric, and the distance error grows in proportion to the duration. So at fixed density uniqueness fails for complete spacetimes in $d=2$, and at best relative or local bounds can hold.
+aspect ratio, where counts differ from $\rho_0\Vol$ by at most $C(\sqrt{\Vol}+1)$. By the above it is also faithful for $g_\epsilon$ on the whole plane, for fixed $k$ and small $\epsilon>0$. The two spacetimes are not isometric, and the distance error grows in proportion to the duration. The metric $g_\epsilon$ is geodesically complete, because its conformal factor is bounded and depends on $x^1$ only.
+
+The same happens in dimensions $3$ and $4$. Let $L$ be a lattice in $\R^{1,d-1}$ on whose dual lattice $|\eta(\zeta,\zeta)|$ is bounded below for $\zeta\ne0$, for instance $\{(\sqrt3\,t,x,y)\}$ or $\{(\sqrt7\,t,x,y,z)\}$ with integers $t,x,y,z$. \emph{Then $|N-\rho\Vol|\le C(1+\sqrt\Vol)$ for all causal diamonds, at every boost.} The proof, by Poisson summation with a frame-independent count of dual vectors, is in \texttt{notes/lattice.tex}. So $L$ is faithful for $\eta$ and for $g_\epsilon$.
+Hence at fixed density uniqueness fails for complete spacetimes in $d=2,3,4$, if ``close'' means isometric or that proper times agree up to a bounded error. The relative error is $O(\epsilon)$, so relative or local bounds are not contradicted, and these lattices are not typical sprinklings. For $d\ge5$ no \emph{lattice} is faithful at every boost, by the theorems of Margulis and Meyer. Whether other infinite sets are is open.
 
 \section{Non-compact spacetimes}\label{sec:noncompact}
 \begin{theorem}[Rigidity without drift]\label{thm:nc}
@@ -600,6 +603,24 @@ Proper time is not determined at this level: in the tube example it changes by a
 
 \emph{Proof idea.} $\pi_if_i$ is a $C_*e$-coarse-graining of $C$ itself, so it suffices to show that an ordered measure space has at most one coarse-graining. By (C1), $V_1$ and $V_2$ agree up to $2w$ on corresponding pairs. Exact order is replaced by the remark that $V_1>2w$ implies $V_2>0$. Then volumes serve as charts, and the metric is read off from $V(x,x+R\omega)/R^d$ by polynomial extrapolation to $R=0$. The full proof, a version for sprinklings and further examples are in \texttt{notes/coarse.tex}.
 
+\section{Errors in the order and in the counts}\label{sec:errors}
+The order need not be exact either. Let $X_1,X_2\in\G$ have the same dimension, let $C_1,C_2$ be finite sets with common part $C$, and $f_i:C_i\to X_i$ any maps. Let $\nu$ be the largest error $|\frac1\rho\#f_i^{-1}(J(p,q))-\Vol_i(p,q)|$ over $p\le q$ in $X_i$, $i=1,2$. Let $\beta\rho$ be the number of missing or extra elements, $\beta=\max_i\#(C_i\setminus C)/\rho$, and let $\alpha\rho^2$ be the number of ordered pairs in $C$ that are related in just one of the two regions.
+For $(\rho,\Lambda)$-faithful embeddings of one causal set, $\alpha=\beta=0$ and $\nu\le C(\Lambda/\rho)^{1/2}$.
+
+\begin{theorem}[Imperfect order]\label{thm:errors}
+Let $\kappa>0$, $\delta\in(0,\frac12)$, $m\in\mathbb N$. There are $C_*,e_*>0$ depending only on $\G,\kappa,\delta,m$ such that if $\nu+\alpha+\beta\le e_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*(\nu+\alpha+\beta)^{1-2\delta},\]
+and $d_{h_2}(\Phi(f_1c),f_2c)\le C_*(\nu+\beta+\alpha^{1-\delta})$ for all $c\in C$ with $f_1c\in X_1^\kappa$, except at most $2\rho\alpha^\delta$ of them.
+\end{theorem}
+\begin{theorem}[Random errors]\label{thm:random}
+Let $0\le p<\frac12$. Sprinkle $X_1\in\G$ at density $\rho$, and flip each relation or non-relation between distinct elements independently with probability $p$. Then with probability tending to $1$ as $\rho\to\infty$, every $X_2\in\G$ of the same dimension with a map $f_2$ of the elements to $X_2$ that has faithful counts and disagrees with the corrupted relation on no more pairs than the original order does, satisfies $\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le\rho^{-2/(d+2)+\delta}$ for some $\Phi$ as above, for any fixed $\delta>0$.
+\end{theorem}
+Precise hypotheses and full proofs are in \texttt{notes/stability.tex}, Theorems~3 and~6. In Theorem~\ref{thm:random}, ``faithful counts'' includes intervals that stick slightly out of the region. The step that replaces exact order is short. For $c,c'\in C$ let $\Delta(c)\rho$ be the number of elements related differently to $c$ in the two regions. Then
+\[|\Vol_1(f_1c,f_1c')-\Vol_2(f_2c,f_2c')|\le2\nu+\beta+\Delta(c)+\Delta(c')\]
+for \emph{all} $c,c'$. If the two are related only in $X_1$, no element can lie between them in $X_2$, by transitivity there, so every element between them in $X_1$ contributes to $\Delta(c)$ or $\Delta(c')$, and $\Vol_1$ is small. After that, volumes agree approximately and the argument of Theorem~\ref{thm:coarse} applies.
+
+The note also shows that a loss linear in $\alpha$ is unavoidable. If only pairs with at most about $\Lambda$ elements between them are wrong, the rate of Theorem~\ref{thm:rate} is unchanged for $d\le4$, and becomes $(\Lambda/\rho)^{2/d}$ up to $\delta$ for $d\ge5$, which is sharp. For $p=\frac12$ in Theorem~\ref{thm:random} nothing is left of the order.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -619,7 +640,7 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \begin{enumerate}
 \item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$.
 \item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
-\item For complete spacetimes at fixed density only local or relative statements can hold (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
+\item For complete spacetimes at fixed density only local or relative statements can hold, at least for $d\le4$ (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 

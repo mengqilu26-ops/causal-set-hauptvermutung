@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\G}{\mathcal G}\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\vol}{vol}
+\title{The finite-density Hauptvermutung with imperfect order}
+\author{Working note for the causal set project, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The project's theorem says that two compact spacetime regions of bounded geometry that share a faithful causal set are nearly isometric. It assumes that both embeddings preserve the causal order exactly. Here the order may be wrong for some pairs, and
+elements may be missing or added. Let $\alpha$ be the share of wrong relations, $\beta$ the share of missing or extra elements, and $\nu$ the error in the counts. We show: (1) the metrics agree up to $(\nu+\alpha+\beta)^{1-\delta}$ in every $C^m$ away from the boundary, wherever the errors sit; (2) this is sharp up to $\delta$ in $\alpha$, by examples in which the errors all lie near the light cones;
+(3) if only pairs with at most about $\Lambda$ elements between them are wrong, which is an error at the discreteness scale, nothing is lost for $d\le4$ (up to $\delta$), and for $d\ge5$ the metric error becomes $(\Lambda/\rho)^{2/d}$ up to $\delta$, which is again sharp; (4) if relations are flipped at random with any probability $p<\frac12$, the best-fitting region of the same dimension is still close to the true one, with an error that tends to zero as $\rho\to\infty$. For $p=\frac12$ nothing can be recovered.
+\end{abstract}
+
+\section{Setting}
+Notation is that of the paper (version 3): $\G$ is its class of regions of bounded geometry, of fixed dimension $d\ge2$, with $t,T,h$, the flow $\varphi_u$ of $T$ and $X'\supset X$; $V$ is the volume of a causal interval $J(p,q)$, and $V(p,q)=0$ if $p\not\le q$; $X^\kappa$ is the set of points of depth $\kappa$. $C,c>0$ are constants depending on $\G$, $\kappa$ and named parameters. All shares below are \emph{normalized by $\rho$}, which up to a constant is the number of elements when the volume of $X$ is of order one.
+
+\begin{definition}\label{def:data} Let $X_1,X_2\in\G$, $C_1,C_2$ finite sets, $C\subset C_1\cap C_2$ their common part, and $f_i:C_i\to X_i$ any maps. Write $c\le_ic'$ for $f_ic\le f_ic'$. Put
+\begin{align*}
+\nu&=\max_i\ \sup_{p\le q\text{ in }X_i}\bigl|\tfrac1\rho\#f_i^{-1}(J(p,q))-V_i(p,q)\bigr| &&\text{(counting error)}\\
+\beta&=\max_i\#(C_i\setminus C)/\rho &&\text{(missing or extra elements)}\\
+\Delta(c)&=\tfrac1\rho\#\{z\in C:\ z\text{ and }c\text{ related differently by }\le_1,\le_2\} &&\text{(wrong relations at $c\in C$)}\\
+\alpha&=\rho^{-2}\#\{(c,c')\in C^2:\ \text{just one of }c\le_1c',\,c\le_2c'\text{ holds}\} &&\text{(wrong relations in total).}
+\end{align*}
+\end{definition}
+If a causal set carries its own relation $\preceq$, and $f_i$ gets it wrong on a share $\alpha_i$ of pairs, then $\alpha\le\alpha_1+\alpha_2$, and likewise for $\Delta$. The relation $\preceq$ need not even be transitive. If each $f_i$ is $(\rho,\Lambda)$-faithful in the paper's sense, then $\nu\le C\eps$ with
+\[\eps:=(\Lambda/\rho)^{1/2}\le1 ,\]
+$\alpha=\beta=0$, and Theorem~\ref{thm:mean} below is the paper's Theorem~9.
+
+\section{Results}
+\begin{theorem}[Uniform errors]\label{thm:max}
+Let $\kappa,\delta>0$, $m\in\mathbb N$. There are $C_*,\eta_*$ depending only on $\G,\kappa,\delta,m$ such that if
+$\eta:=\nu+\beta+\max_c\Delta(c)\le\eta_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\eta^{1-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\eta\quad(c\in C,\ f_1c\in X_1^\kappa).\]
+\end{theorem}
+
+\begin{theorem}[Errors on average]\label{thm:mean}
+Let $\kappa>0$, $0<\delta<\frac12$, $m\in\mathbb N$. There are $C_*,\eta_*$ depending only on $\G,\kappa,\delta,m$ such that if $\nu+\beta+\alpha\le\eta_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*(\nu+\beta+\alpha)^{1-2\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*(\nu+\beta+\alpha^{1-\delta})\]
+for all $c\in C$ with $f_1c\in X_1^\kappa$, except at most $2\rho\,\alpha^\delta$ of them.
+\end{theorem}
+Exceptions must be allowed: a few elements may have all their relations wrong, and then $f_2c$ is arbitrary. They do not disturb the metric.
+
+\begin{theorem}[Linear loss is necessary]\label{thm:low}
+Let $X\subset\R^{1,d-1}$ be a flat diamond of unit duration. There are $c_0,C_0>0$ and metrics $g_w$, $0\le w\le c_0$, $g_0=\eta$, on $X$, in a common class $\G$ and with the volume element of $\eta$, such that a sprinkling of $X$ at density $\rho$, embedded in $(X,\eta)$ and $(X,g_w)$ by the same map, has with probability tending to one $\nu\le C_0(\log\rho/\rho)^{1/2}$, $\beta=0$ and
+\[\alpha,\ \max_c\Delta(c)\le C_0\bigl(w+(\log\rho/\rho)^{1/2}\bigr),\]
+while $\tau_{g_w}-\tau_\eta\ge c_0w$ for some pairs of elements at macroscopic distance. All wrong pairs have interval volume at most $C_0w^{d/2}$, and lie within $h$-distance $C_0w$ of each other's light cones.
+\end{theorem}
+So if a fixed share $\alpha$ of the relations may be wrong, the geometry is determined up to an error of order $\alpha$ and no better, however large the density. In particular errors within a distance $w$ of the light cone, measured in a frame, can cost an amount $w$. For $w\sim\rho^{-1/d}$ this is a real loss when $d\ge3$. The next statement measures nearness to the light cone invariantly, by the number of elements in between, and the loss is then much smaller.
+
+For it we need counts also for intervals that stick out of $X$. Call $f$ \emph{strongly $(\rho,\Lambda)$-faithful} if $|\#f^{-1}(J)-\rho\vol(J)|\le\sqrt{\Lambda\rho\vol(J)}+\Lambda$ for all $J=J(p,q)\cap X$ with $p\le q$ in $J^+(\varphi_{-u_1/2}X)\cap J^-(\varphi_{u_1/2}X)$. No order is assumed here. The proof of the paper's Theorem~4 applies to these sets as well, so sprinklings have this property with $\Lambda=C\log\rho$ with probability $\ge1-\rho^{-m}$, with $C$ uniform over $\G$.
+
+\begin{theorem}[Errors at the discreteness scale]\label{thm:near}
+Let $C_1=C_2=C$, $f_1,f_2$ strongly $(\rho,\Lambda)$-faithful. Suppose that whenever $c\le_ic'$ holds for exactly one $i$, at most $L$ elements $z\in C$ satisfy $c\le_iz\le_ic'$, where $L\ge\Lambda$. Then
+\[\max_c\Delta(c)\le C\Bigl[\Bigl(\frac L\rho\Bigr)^{2/d}\ell_d+\eps\Bigr],\qquad \ell_2=1+\log(\rho/L),\ \ \ell_d=1\ (d\ge3),\]
+if $L/\rho$ is small, and Theorem~\ref{thm:max} applies. For $L\le C\Lambda$ the metric error is at most $C\eps^{1-\delta}$ for $d\le4$, the same as with exact order, and at most $C(\Lambda/\rho)^{(1-\delta)2/d}$ for $d\ge5$.
+\end{theorem}
+For $d\ge5$ the exponent $2/d$ cannot be improved: take $w=c(\Lambda/\rho)^{2/d}$ in Theorem~\ref{thm:low}. Then the wrong pairs have interval volume $\le C\Lambda/\rho$, so at most $C\Lambda$ elements between them, and distances differ by $\ge cw$.
+
+\begin{theorem}[Random errors]\label{thm:random}
+Let $0\le p<\frac12$, $\kappa,\delta>0$, $m\in\mathbb N$, and $\Lambda=C\log\rho$. Let $f_1:C\to X_1\in\G$ be a strongly $(\rho,\Lambda)$-faithful map of a finite set with $v_0\rho\le\#C\le\rho/v_0$, $v_0>0$. Let the relation $R$ on $C$ arise from $\le_1$ by flipping, for each ordered pair of distinct elements independently, the truth value of $c\le_1c'$ with probability $p$ (or with a probability depending on the pair and at most $p$). For $\rho\ge\rho_*(\G,v_0,p,\kappa,\delta,m)$ the following holds with probability at least $1-e^{-\rho}$: for \emph{every} $X_2\in\G$ and
+every strongly $(\rho,\Lambda)$-faithful $f_2:C\to X_2$ whose order disagrees with $R$ on at most as many pairs as $\le_1$ does,
+\[\alpha\le\frac{C\,(\log\rho)^{3}}{(1-2p)^2}\,\rho^{-2/(d+2)},\]
+and so there is $\Phi$ as in Theorem~\ref{thm:mean} with $\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le\rho^{-2/(d+2)+\delta}$.
+\end{theorem}
+So one may corrupt, say, 40\% of all relations at random, and the region that fits the corrupted relation best is still the right one, up to an error that vanishes as $\rho\to\infty$. The difference from Theorem~\ref{thm:low} is that random errors do not conspire to imitate another geometry. For $p=\frac12$, $R$ is pure noise and contains no information, so the threshold is sharp for flips of equal probability. The exponent is not sharp for $p=0$, $d\ge3$. For $d=2$ the exponent $\frac12$ is that of exact order.
+
+\section{The core: no order, only approximate volumes}
+\begin{lemma}\label{lem:trans} In the setting of Definition~\ref{def:data}, for all $c,c'\in C$, related or not,
+\[|V_1(f_1c,f_1c')-V_2(f_2c,f_2c')|\le2\nu+\beta+\Delta(c)+\Delta(c').\]
+\end{lemma}
+\begin{proof} Let $I_i=\{z\in C:c\le_iz\le_ic'\}$. If $c\le_ic'$ then $\bigl|\#I_i/\rho-V_i\bigr|\le\nu+\beta$, the count of $C_i$ exceeding that of $C$ by a number in $[0,\beta\rho]$. An element of $I_1\setminus I_2$ is related differently to $c$ or to $c'$, so $\#(I_1\triangle I_2)\le\rho(\Delta(c)+\Delta(c'))$.
+If $c\le_ic'$ for both $i$: $V_1\le\#f_1^{-1}(J)/\rho+\nu\le\#I_1/\rho+\beta+\nu\le\#I_2/\rho+\Delta(c)+\Delta(c')+\beta+\nu\le V_2+2\nu+\beta+\Delta(c)+\Delta(c')$, and symmetrically. If $c\le_1c'$ but not $c\le_2c'$, then $I_2=\emptyset$ because $\le_2$ is transitive. So $V_1\le\nu+\beta+\Delta(c)+\Delta(c')$, and $V_2=0$. If neither holds, both volumes vanish.
+\end{proof}
+The transitivity of $\le_2$ does the work here: a wrong relation between macroscopically related elements forces many others.
+
+\begin{theorem}[Core]\label{thm:core} Let $X_1,X_2\in\G$, $A$ a finite set, $f_i:A\to X_i$ maps, $\eta,\sigma>0$ with
+\begin{itemize}
+\item[(V)] $|V_1(f_1a,f_1a')-V_2(f_2a,f_2a')|\le\eta$ for all $a,a'\in A$;
+\item[(D)] every $J(p,q)$ with $p,q\in X_i$ and $V_i(p,q)\ge\sigma^d$ contains a point of $f_i(A)$, $i=1,2$.
+\end{itemize}
+Let $\kappa,\delta>0$, $m,N\in\mathbb N$, $E:=\eta+\sigma^N$. There are $C_*,\eta_*$ depending only on $\G,\kappa,\delta,m,N$ such that if $\eta,\sigma\le\eta_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+$\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*E^{1-\delta}$ and $d_{h_2}(\Phi(f_1a),f_2a)\le C_*E$ whenever $f_1a\in X_1^\kappa$.
+\end{theorem}
+Order is not mentioned. What makes the theorem useful is that the density scale $\sigma$ enters only through $\sigma^N$ with $N$ arbitrary, so we can afford to throw away many elements.
+
+\begin{proof} We adapt the proof of Theorem~B in the project note \texttt{second-proof} (its Lemmas on volume functions concern one region at a time and are used unchanged). We quote them: \emph{Depth}: if $V(x,p)\ge\kappa$ then $B_h(p,c)\subset J^+(x)$. \emph{Upper}: $|V(x,p)-V(x,q)|\le Cd_h(p,q)$. \emph{Lower}: if $p\le q$ and $V(x,p)\ge\kappa$ then $V(x,q)-V(x,p)\ge c\,d_h(p,q)$.
+\emph{Smooth}: $V(x,x+Rw)=R^dv(x,w,R)$ with $v$ smooth down to $R=0$, for $w$ in a compact set of timelike vectors, and $v(x,w,0)=c_d(-g_x(w,w))^{d/2}$. \emph{Boost}: $d_h(x,p)\le R$ and $V(x,p)\ge\kappa_1R^d$ bound the boost of $\exp_x^{-1}(p)/R$. \emph{Interpolation}: if $\|e\|_{C^k}\le A_0$ and $|e|\le a$ on a $\varsigma$-dense set, then $|e|\le C_k(a+A_0\varsigma^k)$, and Landau--Kolmogorov. All have duals. Put $\sigma_*:=\sigma+\eta^{1/d}$.
+
+\emph{Order at one's disposal.} Order was used in that proof only for pairs that we may choose. By (V), if $V_1(f_1a,f_1a')>\eta$ then $V_2(f_2a,f_2a')>0$, so $f_2a\le f_2a'$. So we choose pairs with $V_1>\eta$.
+
+\emph{Step 0.} By (D), $f_i(A)$ meets every ball $B_h(x,C\sigma)$ contained in $X_i$. If $f_1a\in X_1^\kappa$, take $b,b'\in A$ with $V_1(f_1b,f_1a),V_1(f_1a,f_1b')\ge c$. Then $V_2(f_2b,f_2a),V_2(f_2a,f_2b')\ge c-\eta\ge c/2$, and by Depth a ball of radius $\kappa'(\G,\kappa)$ around $f_2a$ lies in $X_2$.
+
+\emph{Step 1. Lipschitz bound:} if $f_1a,f_1\tilde a\in X_1^{\kappa/4}$ and $r=d_{h_1}(f_1a,f_1\tilde a)\le c$, then $d_{h_2}(f_2a,f_2\tilde a)\le C(r+\sigma_*)$, and conversely. Let $C'$ be large and take $w\in A$ with $f_1w$ within $C\sigma$ of $\varphi_{C'(r+\sigma_*)}(f_1a)$. For $C'$ large
+$V_1(f_1a,f_1w)$ and $V_1(f_1\tilde a,f_1w)$ are at least $c\,(C'\sigma_*)^d\ge2\eta$, so $f_2a\le f_2w$ and $f_2\tilde a\le f_2w$. Take $x\in A$ with $V_1(f_1x,f_1a),V_1(f_1x,f_1\tilde a)\ge c$. By (V) and Upper,
+$V_2(f_2x,f_2w)-V_2(f_2x,f_2a)\le C(r+\sigma_*)+2\eta$. By Lower in $X_2$, $d_{h_2}(f_2a,f_2w)\le C(r+\sigma_*)$, and the same holds for $\tilde a$.
+
+\emph{Step 2. Charts.} Near $f_1a_*\in X_1^{\kappa/2}$ take fixed independent unit timelike $\omega_b$, a small fixed $r_2$, and $a_b\in A$ with $f_1a_b$ within $C\sigma$ of $\exp_{f_1a_*}(-r_2\omega_b)$, $b\le d$. Let $F=(V_1(f_1a_b,\cdot))_b$, $G=(V_2(f_2a_b,\cdot))_b$. By Smooth, $F$ is a chart on a ball of uniform radius. By Step~1 and (V), $d_{h_2}(f_2a_b,f_2a_*)\le Cr_2$ and
+$V_2(f_2a_b,f_2a_*)\ge cr_2^d-\eta$, so by Boost and Smooth $G$ is smooth with uniform bounds. It is a chart: for a unit vector $v$ at $f_2a_*$ and small fixed $\mu$ take $a\in A$ with $f_2a$ within $C\sigma$ of $\exp(\mu v)$. The converse in Step~1 gives $d_{h_1}(f_1a,f_1a_*)\ge c\mu-C\sigma_*$, hence $|F(f_1a)-F(f_1a_*)|\ge c\mu-C\sigma_*$, hence $|G(f_2a)-G(f_2a_*)|\ge c\mu-C\sigma_*-C\eta$.
+The left side is at most $\mu|dG(v)|+C\mu^2+C\sigma$. With $\mu$ fixed and then $\sigma_*$ small, $|dG(v)|\ge c$. By (V)
+\begin{equation}\label{match}|F(f_1a)-G(f_2a)|\le C\eta\qquad(f_1a\text{ near }f_1a_*).\end{equation}
+
+\emph{Step 3. The metric.} Let $\hat V_i$ be the volume functions of $\hat g_1=F_*g_1$, $\hat g_2=G_*g_2$ on a common ball $\B$. As in \texttt{second-proof} there is a ball $W$ of vectors of uniform size that are uniformly timelike for both metrics on $\B$ (take pairs at a small fixed separation $R$ with $V_1\ge c_3R^d$, so that $V_2\ge\frac{c_3}2R^d$ for $\eta$ small, and use Boost). Let $\hat V_i(x,x+Rw)=R^dv_i(x,w,R)$ and $e=v_1-v_2$, with all $C^k$ norms bounded.
+If $x=F(f_1a)$, $x+Rw=F(f_1a')$, then (V), \eqref{match} and Upper give $|e(x,w,R)|\le C\eta R^{-d}$. Such $(x,w)$ are $C\sigma/R$-dense in $\B\times W$. By Interpolation in $(x,w)$, and by polynomial extrapolation in $R$ from $k$ nodes in $[R,2R]$ to $0$,
+\[\sup_{\B\times W}|e(\cdot,\cdot,0)|\le C_k\bigl(\eta R^{-d}+(\sigma/R)^k+R^k\bigr).\]
+Take $R=E^{\delta'}$ with $\delta'\le1/(2N)$. As $\sigma\le E^{1/N}$, $\sigma/R\le E^{1/(2N)}$, and for $k\ge\max(2N,1/\delta')$ the right side is at most $CE^{1-d\delta'}$. So $|\hat g_1(w,w)-\hat g_2(w,w)|\le CE^{1-d\delta'}$ on $\B\times W$, and $|\hat g_1-\hat g_2|\le CE^{1-d\delta'}$. Landau--Kolmogorov gives $C^m$ closeness $CE^{1-\delta}$ for $\delta'$ small.
+
+\emph{Step 4. Gluing.} Two local maps $G^{-1}\circ F$ differ on overlaps by $C\eta$ on the $C\sigma$-dense set $f_1(A)$, by \eqref{match}. The local maps are defined on balls of a uniform radius $r_4$, and we use them for gluing on balls of radius $r_4/2$ only. So if two of the smaller balls meet at $x$, both maps are defined on $B(x,r_4/4)$, and Interpolation on that ball (not on the possibly thin overlap) with $k\ge N$ shows that near $x$ they differ by $CE$ in $C^0$ and by $CE^{1-\delta}$ in $C^{m+1}$. The $h_2$-centre of mass with a partition of unity gives $\Phi$ with the stated bounds. It is injective on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, then elements within $C\sigma$ of $x,\tilde x$ have $f_2$-images within $C(\sigma+E)$ of each other, and the converse in Step~1 gives $d_{h_1}(x,\tilde x)\le C\sigma_*$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}] Take $A=C$. Lemma~\ref{lem:trans} gives (V) with $2\eta$ in place of $\eta$. If $V_i(p,q)>\nu+\beta$, then $J(p,q)$ contains the images of more than $\beta\rho$ elements of $C_i$, hence of one of $C$. So (D) holds with $\sigma^d=2(\nu+\beta)\le2\eta$. Take $N=d$, so $E\le C\eta$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}] We may assume $\alpha>0$. Since $\sum_{c\in C}\Delta(c)\le2\alpha\rho$, the set $B=\{c:\Delta(c)>\alpha^{1-\delta}\}$ has at most $2\rho\alpha^{\delta}$ elements. Take $A=C\setminus B$. Then (V) holds with $\eta=2(\nu+\beta+\alpha^{1-\delta})$ by Lemma~\ref{lem:trans}. (The elements of $B$ still count in the intervals there. Only the endpoints are restricted.)
+As before (D) holds with $\sigma^d=2(\nu+\beta+2\alpha^\delta)$. Choose an integer $N\ge d/\delta$. Then $\sigma^N\le C(\nu+\beta+\alpha^\delta)^{1/\delta}\le C(\nu+\beta+\alpha)$, so $E\le C(\nu+\beta+\alpha^{1-\delta})$. By Theorem~\ref{thm:core} positions agree up to $CE$ on $A$, and the metrics up to $CE^{1-\delta}\le C(\nu+\beta+\alpha)^{(1-\delta)^2}$, and $(1-\delta)^2\ge1-2\delta$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:low}}
+Let $0\le\psi\le1$ be smooth with compact support in $\operatorname{int}X$, $\psi=1$ near the middle of the axis, and
+\[g_w=(1+w\psi)^{-2/d}\bigl(-(1+w\psi)^2dt^2+dx^2\bigr).\]
+Then $\det g_w=-1$, so the volume element is that of $\eta$. The light cones are wider where $\psi>0$. For small $w$, $t$ is a time function, $\R^d$ with $g_w$ is globally hyperbolic, and all bounds of $\G$ hold uniformly. $X$ is causally convex for $g_w$: a $g_w$-causal curve with ends in $X$ that leaves $X$ is $\eta$-causal between its exit and re-entry points, because $g_w=\eta$ off $\operatorname{supp}\psi$, so that piece lies in $X$ after all. The same sprinkling is thus a sprinkling of both regions, and with probability tending to one it is strongly faithful for both, with $\Lambda=C\log\rho$.
+
+\emph{Wrong relations.} $p\le_\eta q$ implies $p\le_{g_w}q$. If $p\le_{g_w}q$, let $\gamma$ be a $g_w$-causal curve from $p$ to $q$, parametrized by $t$. Its Euclidean speed is at most $1+w$, so raising its time component at rate $w$ makes it $\eta$-causal: $\varphi_{-w}p\le_\eta q$, as $t(q)-t(p)\le1$. So if the pair is wrong, $q\in J_\eta^+(\varphi_{-w}p)\setminus J^+_\eta(p)$. This lies within $Cw$ of the light cone of $p$, and every flow line spends parameter time at most $w$ in it. Let $q_0$ be the top of $X$. The set $[J_\eta(\varphi_{-w}p,q_0)\setminus J_\eta(p,q_0)]\cap X$ has volume at most $Cw$, and by strong faithfulness it holds at most
+$C\rho(w+(\log\rho/\rho)^{1/2})$ elements. The other half of $\Delta$ is the time-reverse, and $\alpha\le C\max\Delta$.
+
+\emph{Volume of wrong intervals.} $J_{g_w}(p,q)\subset J_\eta(\varphi_{-w}p,\varphi_wq)$. The displacement is $k+2wT$ with $k=q-p$ not $\eta$-causal, so its squared proper time is at most $4wk^0+4w^2\le Cw$, and the volume is at most $Cw^{d/2}$.
+
+\emph{Distances.} Along a straight segment with velocity $(1,u)$, $-g_w(\cdot,\cdot)=(1+w\psi)^{-2/d}\bigl((1+w\psi)^2-|u|^2\bigr)\ge1-|u|^2+cw\psi$ for small $w$, because the derivative at $w=0$ is $\psi\,[(2-\frac2d)+\frac2d|u|^2]\ge\psi$. For two elements close to points of the axis on either side of the middle, the segment passes through $\{\psi=1\}$ for a fixed time, so $\tau_{g_w}\ge\tau_\eta+c_0w$.\hfill$\blacksquare$
+
+\begin{remark} Also $\|\Phi^*g_w-\eta\|_{C^2(X^\kappa)}\ge cw$ for small $\kappa$ and every smooth embedding $\Phi$ close to the identity, so the loss is not a matter of coordinates. To first order $g_w-\eta=w\psi\,(-(2-\frac2d)dt^2-\frac2ddx^2)$ is trace-free, so its scalar curvature is $-w\bigl((2-\frac2d)\partial_t^2+\frac2d\nabla^2\bigr)\psi+O(w^2)$. The operator is elliptic, so this is not identically zero for $\psi\ne0$ of compact support.\end{remark}
+
+\section{Proof of Theorem \ref{thm:near}}
+\begin{lemma}\label{lem:layer} Let $f:C\to X\in\G$ be strongly $(\rho,\Lambda)$-faithful, $\eps^2\le v\le c$. For $p\in X$ the number of elements $z$ with $p\le f(z)$, $V(p,f(z))\le v$ is at most $C\rho\,(v^{2/d}\ell+\eps)$, where $\ell=1+\log(1/v)$ for $d=2$ and $\ell=1$ for $d\ge3$. The time-reverse holds too.
+\end{lemma}
+\begin{proof} \emph{Claim: let $0<a\le c$ and $\varphi_ap\le q\in X$, and let $b$ be the smaller of $t(q)-t(p)$ and a small constant $b_0$. Then $V(p,q)\ge c\,(ab)^{d/2}$.} We may replace $q$ by a point of height $b$ above $p$ on a causal curve through $\varphi_ap$ (if $b$ is less than the height of $\varphi_ap$, which is at least $ca$, then $V(p,q)\ge V(p,\varphi_ap)\ge ca^d$ suffices).
+If $b\le C_1a$, again $V(p,q)\ge ca^d$ suffices. Otherwise let $\gamma:[0,1]\to M$ be a causal curve from $\varphi_ap$ to $q$ with $|\gamma'|_h$ constant, so $cb\le|\gamma'|_h\le Cb$, and $\beta(s)=\varphi_{-a(1-s)}\gamma(s)$, a curve from $p$ to $q$. By the paper's (3),
+$g(\beta',\beta')\le Ca|\gamma'|_h^2-c\,a|\gamma'|_h\le-c'ab$ for $b_0$ small. So $\tau(p,q)^2\ge c'ab$, and (G2) gives the claim.
+
+So if $p\le q$ and $V(p,q)\le v$, then $q\notin J^+(\varphi_ap)$ for $a=C_2v^{2/d}/b$, with $b$ as in the claim, as long as $b\ge C_2v^{1/d}$ (so that $a\le b$). Sort by height.
+
+\emph{Height at least $b_0$.} Here $a=Cv^{2/d}$. Causal curves in $X'$ have bounded $h$-length, so $J^+(p)\cap X$ is reached from $p$ through a bounded number of charts, and there are boundedly many $q_j$ in the enlarged region with $J^+(p)\cap X\subset\bigcup_jJ^-(q_j)$, however large $X$ is in space. The elements lie in the sets $[J(p,q_j)\setminus J(\varphi_ap,q_j)]\cap X$. By the shifting lemma each flow line spends time at most $Ca$ in $J^+(p)\setminus J^+(\varphi_ap)$, so the volume is at most $Ca$, and strong faithfulness gives at most $C\rho(a+\eps)$ elements.
+
+\emph{Height in $[b,2b]$, $b=2^{-j}b_0\ge C_2v^{1/d}$.} These elements lie in $J(p,\varphi_{Cb}p)\setminus J(\varphi_ap,\varphi_{Cb}p)$. Its volume is at most $Cab^{d-1}=Cv^{2/d}b^{d-2}$, and the two intervals have volume at most $Cb^d$. So there are at most $C\rho(v^{2/d}b^{d-2}+\eps b^{d/2}+\eps^2)$ elements.
+
+\emph{Height at most $C_2v^{1/d}$.} They lie in one interval of volume $Cv$, so there are at most $C\rho(v+\eps v^{1/2}+\eps^2)\le C\rho v$, and $v\le v^{2/d}$.
+
+Sum over $j$. The first term gives $v^{2/d}\ell$, the second $\eps$, and the third at most $\eps^2\log(1/v)\le C\eps$, since $v\ge\eps^2$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}] If $\#f_i^{-1}(J)\le L$ and $L\ge\Lambda$, then faithfulness gives $V_i\le v:=CL/\rho$. So an element $z$ related differently to $c$ is related to $c$ in one $X_i$ with interval volume at most $v$. Four applications of Lemma~\ref{lem:layer} (two regions, future and past) bound $\Delta(c)$. If $L\le C\Lambda$, then $(L/\rho)^{2/d}\le C\eps^{4/d}$, which is $\le C\eps$ for $d=3,4$. For $d=2$, $\eps^2\log(1/\eps^2)\le C\eps$. For $d\ge5$, $\eps\le\eps^{4/d}$.\end{proof}
+
+\section{Proof of Theorem \ref{thm:random}}
+Let $n=\#C$, so $v_0\rho\le n\le\rho/v_0$. Constants may now depend on $v_0$. Let $D$ be the set of ordered pairs on which $\le_1$ and $\le_2$ differ, and $\mathcal F$ the random set of flipped pairs. The pairs on which $R$ and $\le_2$ differ form $\mathcal F\triangle D$. The hypothesis $\#(\mathcal F\triangle D)\le\#\mathcal F$ says
+\begin{equation}\label{half}\#(\mathcal F\cap D)\ge\tfrac12\#D .\end{equation}
+For one fixed $D$ this is exponentially unlikely, since $p<\frac12$. The difficulty is that $X_2,f_2$ range over an infinite-dimensional family. The following approximation makes it finite.
+
+\emph{Few elements nearly determine the order.} Let $1\le k\le n$ and $L=3n\log n/k$. There is $S\subset C$ with $\#S\le k$ that meets $\{z:c\le_2z\le_2c'\}$ whenever this set has at least $L$ elements: $k$ independent uniform choices miss a given such set with probability at most $(1-L/n)^k\le n^{-3}$, and there are at most $n^2$ sets.
+Define $c\le'c'$ if $c\le_2z\le_2c'$ for some $z\in S$. Then $\le'$ is contained in $\le_2$, and the two differ in at most
+\[M=\#\{(c,c'):c\le_2c',\ \#[c,c']_2<L\}\le C\rho^2(v^{2/d}\ell+\eps),\qquad v=C(L+\Lambda)/\rho,\]
+pairs, by Lemma~\ref{lem:layer}. The relation $\le'$ is determined by $S$ and by the $2kn$ truth values of $c\le_2z$, $z\le_2c$ for $z\in S$. So whatever $X_2$ and $f_2$ are, $\le'$ is one of at most $n^k4^{kn}$ relations.
+
+\emph{Union bound.} Let $D'$ be the set where $\le_1$ and $\le'$ differ, so $\#(D\triangle D')\le M$. Suppose \eqref{half} and $\#D\ge8M/(1-2p)$. Then $\#D'\ge\frac12\#D$ and
+\[\#(\mathcal F\cap D')\ge\tfrac12\#D-M\ge\Bigl(p+\tfrac{1-2p}4\Bigr)(\#D+M)\ge\Bigl(p+\tfrac{1-2p}4\Bigr)\#D' ,\]
+where the middle inequality is equivalent to $\frac{1-2p}4\#D\ge(\frac54+\frac p2)M$, which holds. (Pairs $c=c'$ are never flipped and only help.) For fixed $D'$ Hoeffding's inequality bounds the probability of this by $\exp(-\frac18(1-2p)^2\#D')$. Sum over the possible $D'$ with $\#D'\ge\frac12\#D\ge C(1-2p)^{-2}kn$. The total probability is at most $n^k4^{kn}e^{-4kn}\le e^{-kn}$ for large $n$. So with probability at least $1-e^{-kn}$, for all $X_2,f_2$ as in the theorem,
+\[\#D\le\frac{C}{(1-2p)^2}\,(kn+M),\qquad \alpha=\frac{\#D}{\rho^2}\le\frac C{(1-2p)^2}\Bigl(\frac k\rho+\Bigl(\frac{\log\rho}k\Bigr)^{2/d}\ell+\eps\Bigr).\]
+Take $k=\lceil\rho^{d/(d+2)}\rceil$. The first two terms are then $\rho^{-2/(d+2)}$ up to logarithms, at most $(\log\rho)^{2}$ in all. Also $\eps\le C(\log\rho)^{1/2}\rho^{-1/2}$, and $\frac12\ge\frac2{d+2}$. Finally apply Theorem~\ref{thm:mean} with $\nu\le C\eps$, $\beta=0$.\hfill$\blacksquare$
+
+\begin{remark} (a) It is enough that $f_2$ fits $R$ nearly as well as $f_1$: an excess of $\theta\rho^2$ disagreements adds $C\theta/(1-2p)$ to $\alpha$. (b) We expect the exponent $\frac12$ for every $d$, with an $\eps$-net of metrics in place of the combinatorial approximation. We have not carried this out. (c) No algorithm is proposed. The theorem says that the best fit is right, not how to find it.\end{remark}
+
+\section{Checks, reliance and limits}
+\texttt{check\_stability.py} (output in \texttt{check-output.txt}) tests inputs and examples numerically: the volume of the layer in Lemma~\ref{lem:layer} in flat space for $d=2,3,4$; the counting inequality behind Lemma~\ref{lem:trans} over all pairs, for three kinds of error; the linear growth of $\Delta$ with $w$ in Theorem~\ref{thm:low}, for a two-dimensional metric of the same form with exactly computable order; and the statistics of Theorem~\ref{thm:random} within that one-parameter family. There
+the true geometry fits the corrupted relation best for $p=0.1,0.3,0.45$, and no longer for $p=0.5$.
+
+\emph{What this relies on.} Theorem~\ref{thm:core} uses the lemmas on volume functions of \texttt{second-proof}, and Lemma~\ref{lem:layer} uses (G2) and the shifting lemma of the paper. AI checks of these found nothing fatal. The one gap they report that touches this note, interpolation on thin overlaps in the gluing step, is repaired in Step~4 above. No human has reviewed them, nor this note.
+
+\emph{What is not covered.} Closeness up to the boundary. Different dimensions of $X_1$ and $X_2$. Whether the $\delta$ can be removed. Explicit constants: the theorems need $\nu+\beta+\alpha\le\eta_*$, and we have no value for $\eta_*$. Loss of elements in the sense of a random thinning is a change of density, not an error: rescale $\rho$ first. The parameter $\beta$ is for losses that are not uniform.
+\end{document}
