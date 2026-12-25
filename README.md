@@ -35,6 +35,8 @@ If one partner is Minkowski space (or de Sitter, anti-de Sitter, a Friedmann mod
 
 Without comparable frames even proper times are not determined: they can differ by any factor (Theorem 39). Volumes of regions thick in both frames do agree (Theorem 40). Both in `notes/proper-times.tex`.
 
+Null energy on both sides does not force equal light cones on bounded regions, in dimension 5 or more (Theorem 41). For random sprinklings of all of Minkowski space, with a fixed identification and finitely many order errors per element, the light cones agree exactly (Theorem 42). Both in `notes/null-energy.tex`.
+
 Not proved: closeness of distances for infinite spacetimes that both satisfy the null energy condition and are not conformal; two vacuum spacetimes; the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
 
 `notes/` holds companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorems 24 and 25 use), `coarse.tex` (proof of Theorem 25), `stability.tex` (Theorems 26 and 27), `lattice.tex` (lattices that are faithful in every causal diamond, and a random lattice process with much smaller number variance than a sprinkling), `statistics.tex` (Theorems 28 and 29), `fixed-density.tex` (Theorems 30 and 31), `frames-counterexample.tex` and `frames-proof.tex` (Theorems 33 and 34, reviewed in `frames-review.md`), and `independent-proof.md` (a third proof of Theorem 9, from Theorem 3 only; `independent-proof-findings.md` reports the check).

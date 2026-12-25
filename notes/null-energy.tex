@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{L\arabic{theorem}}\renewcommand{\theequation}{L\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\PP}{\mathbb P}
+\title{Null energy, shared order and light cones:\\ false on bounded regions, exact on infinite ones}
+\author{Companion to \texttt{fixed-density} (F), \texttt{frames-counterexample} (K), \texttt{energy} (N),\\ \texttt{conformal} (Q), \texttt{proper-times} (T). Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Two spacetimes satisfy the null energy condition and share a faithful causal set. Must their light cones nearly agree?
+(1) \emph{On regions of bounded size: no}, for $d\ge5$, even if one of them is Minkowski space (Theorem~\ref{beam}). A thin beam of null matter is invisible to the order and to the counts, but bends the light cones inside it by a fixed amount in the flat frame. So the hypothesis of Theorem T6 (metrics close at every point, in both frames) cannot be derived from the order and the counts on such a region.
+(2) \emph{On infinite spacetimes the order of a typical sprinkling is far more rigid.} Suppose the two metrics share their order on random sprinklings, up to finitely many errors per element. If one of them is Minkowski space, or a flat expanding universe with a future horizon (de Sitter, or matter plus a cosmological constant), the light cones agree \emph{exactly}, for every density, boost and dimension $d\ge2$, with no seed, no bounded geometry and no energy condition (Theorem~\ref{mink}). If the partner of Minkowski space satisfies the null energy condition and is null complete, $d\ge3$, it is flat. For two general spacetimes the light cones agree exactly if each can tell its points apart by regions of infinite volume (Theorem~\ref{two}).
+(3) Still open: pairs in which light is refocused everywhere, so that this last condition fails, and causal sets that are chosen specially rather than typical.
+\end{abstract}
+
+\section{Bounded regions: a hidden beam}
+Notation is that of the companion notes: $\B$, good pairs, locally $(\rho,\Lambda)$-faithful (F1, F2), NEC. Let $n=d-2\ge3$, $x=(u,v,X)$, $X\in\R^n$, $\dd_u-\dd_v$ future directed, $T_1=(\dd_u-\dd_v)/\sqrt2$,
+\begin{equation}\label{g}g_1=2\,du\,dv+|dX|^2,\qquad g_2=2\,du\,dv+H(X/\delta)\,du^2+|dX|^2,\qquad H(Y)=(1+|Y|^2)^{-(n-2)/2}.\end{equation}
+$g_1$ is Minkowski space. $g_2$ contains a static beam of null matter of width $\delta$. In coordinates $u_2=\Gamma u$, $v_2=v/\Gamma$ let $T_2$ be the field of Lemma N1(b), so that its boost relative to $T_1$ is of order $\Gamma$.
+\begin{theorem}\label{beam}
+Let $d\ge5$, $R\ge1$. There are constants $B_j,A,\rho_1$ with the following property. For $\rho\ge\rho_1$, $\delta=\rho^{-3}$ and every $\Gamma\ge\exp(\log^2\delta)$ (if only the bounds $B_0,\dots,B_J$ are required, $\Gamma\ge\delta^{-J}$ is enough), $M_1=(\R^d,g_1,T_1)$ and $M_2=(\R^d,g_2,T_2)$ are globally hyperbolic, null complete, satisfy the NEC and lie in $\B$. Moreover:
+\begin{itemize}
+\item[(a)] A Poisson process of density $\rho$ on $D=\{|u|,|v|,|X|\le R\}$ has, with probability at least $1-C(R)\rho^{-1}$, exactly the same order from $g_1$ and from $g_2$, and satisfies the count condition (F2) with $\Lambda=A\log\rho$ for the good diamonds of $M_1$ and of $M_2$ contained in $D$.
+\item[(b)] On the axis $X=0$, $g_2-g_1=du^2$ has fixed size in the frame of $T_1$. No change of coordinates helps: for each $L$ there is $c(L)>0$ such that for small $\delta$ no $L$-bi-Lipschitz $C^1$ map $\Phi$ (in the frame of $T_1$) from a flat ball onto a region that contains a ball of radius $1/L$ about a point of the axis satisfies $|\Omega^{-2}\Phi^*g_2-g_1|\le c(L)$ with any factor $\Omega>0$.
+\item[(c)] $dV_1=dV_2$, and $\tau_1^2-\tau_2^2$ has mean at most $C(R)\,\delta^{n-2}$ over random related pairs in $D$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\emph{The class.} $\Delta H=-n(n-2)(1+|Y|^2)^{-(n+2)/2}<0$, and the only component of the Ricci tensor is $\Ric_{uu}=-\frac12\Delta_X H(X/\delta)>0$. So the NEC holds. In the coordinates of $T_2$, $H$ becomes $\Gamma^{-2}H(X/\delta)$, whose $j$th derivatives are at most $C_j\Gamma^{-2}\delta^{-j}$. With $B_j\ge C_je^{j^2}$ this is at most $B_j$ if $\Gamma^2\ge\sup_je^{j|\log\delta|-j^2}$, which is at most $\exp(\frac14\log^2\delta)$. Lemma N1(b) gives $M_2\in\B$. Null geodesics have $u$ affine and a bounded force $\nabla H$, so they are complete. Along a causal curve on which $u$ increases,
+$-2v'\ge|X'|^2+H\ge0$. So curves between two given points stay in a compact set, and the argument of N2(a) gives global hyperbolicity.
+
+\emph{Order.} For $\Delta u>0$: $p\le_iq$ iff $-\Delta v\ge D_i(p,q)$, with $D_1=|\Delta X|^2/2\Delta u$ and $D_2=\inf\frac12\int(|X'|^2+H)du$. As $H\ge0$, and by using the straight path,
+\begin{equation}\label{shift}0\le D_2-D_1\le\tfrac12\int H(X(u)/\delta)\,du,\qquad X(u)\text{ the straight path.}\end{equation}
+Let $p,q$ be independent and uniform in $D$. The point at the fraction $t$ of the straight path is $(1-t)X_p+tX_q$, whose density is at most $C$, since one of $t,1-t$ is $\ge\frac12$. So the mean of the right side of \eqref{shift} is at most $C\int_{|X|\le R}(\delta/|X|)^{n-2}dX\le C\delta^{n-2}$. Given the other coordinates, $\Delta v$ has a bounded density. So the relation of $p$ and $q$ differs with probability at most $C\delta^{n-2}$, and the expected number of such pairs is at most $C\rho^2\delta^{n-2}\le C\rho^{-1}$.
+
+\emph{Counts.} The volume elements are equal. For $M_1$ this is Theorem~4 of the paper. For $M_2$, $D$ meets at most $C\Gamma$ unit cells, each in volume at most $C/\Gamma$, so with probability $1-C\rho^2/\Gamma$ no cell contains two elements, as in Theorem Q1.
+
+\emph{(b)} Otherwise there are $\delta_j\to0$ and $\Phi_j$ with error $c_j\to0$. Rescale by $\delta_j$ around a point of the axis and its preimage. Then $g_2$ becomes the \emph{fixed} metric $P=2dudv+H(X)du^2+|dX|^2$, because $H$ does not depend on $u,v$. The maps converge to a bi-Lipschitz homeomorphism $\Phi:\R^d\to\R^d$, and the metrics $g_1+e_j$ to $g_1$ uniformly. A timelike curve of $g_1$ is timelike for $g_1+e_j$, $j$ large, and limits of causal curves are causal. So $\Phi$ and $\Phi^{-1}$ map causal curves to causal curves. By the theorems of
+Hawking--King--McCarthy and Malament $\Phi$ is smooth and conformal, so $P$ is conformally flat. But its Weyl tensor contains the trace-free Hessian of $H$, which is not zero.
+
+\emph{(c)} For related points with $\Delta u>0$ the largest value of $\int(-2v'-H-|X'|^2)^{1/2}du$ is, by the Cauchy--Schwarz inequality, $(2\Delta u(-\Delta v-D_2))^{1/2}$, and the same holds for $g_1$. So $0\le\tau_1^2-\tau_2^2=2\Delta u(D_2-D_1)$ if $p\le_2q$. Use the bound for the mean.
+\end{proof}
+\begin{remark}\label{lesson}
+(a) In the frame of $T_2$ the two metrics are closer than any power of $\rho^{-1}$. So this agrees with Theorem T9, which speaks of the frame of the spacetime that obeys the NEC. But T6 needs closeness in \emph{both} frames.
+(b) Light through the core is refocused after a length of order $\delta$. So conjugate points can occur early on some rays, which Proposition T12 must exclude by hypothesis. In (c) the volumes and typical proper times still agree. The right conclusion on bounded regions is therefore about them, or about light cones away from a small set, and not about the metric at each point.
+(c) $d\ge5$ is used for a potential that decays. For $d=4$ it is logarithmic and the core is not resolved in this way; we make no claim. For $d=3$ the NEC makes $H$ concave, and such beams do not exist.
+\end{remark}
+
+\section{Infinite spacetimes: what a typical sprinkling knows}
+Now let $g_1,g_2$ be smooth time-oriented Lorentz metrics on \emph{one} manifold $M$, so that the correspondence between the two spacetimes does not depend on the realization of the sprinkling. All known examples of different infinite spacetimes that share a sprinkling-like set (K2, P1, N2, T1) are of this kind. Let $J_i^\pm$ be the causal future and past and $\mu=\rho\,dV_1$. (Any other intensity will do where the stated sets have infinite measure.) Let $\Delta_p$ be the set of all $q$ whose relation to $p$ is not the same for $g_1$ and $g_2$.
+\begin{lemma}[Finitely many errors]\label{poisson}
+Let $C$ be a Poisson process of intensity $\mu$. The following are equivalent: (i) almost surely every element of $C$ is wrongly related to at most finitely many others; (ii)
+\begin{equation}\label{H}\mu(\Delta_p)<\infty\quad\text{for almost every }p .\end{equation}
+Both hold if for almost every $p$ the process, with $p$ added, has exactly the same order in both metrics with positive probability.
+\end{lemma}
+\begin{proof}
+By Mecke's formula the expected number of $p\in C$ with $\#(C\cap\Delta_p)=\infty$ is $\int\PP(\#(C\cap\Delta_p)=\infty)\,d\mu(p)$, and this probability is 1 or 0 according to whether $\mu(\Delta_p)$ is infinite or finite. If the order of $C\cup\{p\}$ agrees with positive probability, then $\PP(C\cap\Delta_p=\emptyset)=e^{-\mu(\Delta_p)}>0$.
+\end{proof}
+\begin{definition}\label{E}
+$g_1$ \emph{separates points at infinity} if $J_1$ is closed and $\mu\bigl(J_1^+(q)\setminus J_1^+(p)\bigr)=\infty$ for all $p,q$ with $q\notin J_1^+(p)$.
+\end{definition}
+\begin{proposition}\label{inc}
+If $g_1$ separates points at infinity and \eqref{H} holds, then $J_2^+(p)\subset J_1^+(p)$ for all $p\in M$.
+\end{proposition}
+\begin{proof}
+Suppose $q_0\in J_2^+(p_0)\setminus J_1^+(p_0)$. As $J_1$ is closed, $q\notin J_1^+(p)$ for all $p$ near $p_0$ and $q$ near $q_0$. The sets $I_2^-(p_0)$, $I_2^+(q_0)$ are open and contain points near $p_0$, $q_0$. So we can choose $p$ in the first and $q$ in the second for which \eqref{H} holds. Then $p\le_2q$, so $J_2^+(q)\subset J_2^+(p)$ and
+\[J_1^+(q)\setminus J_1^+(p)\ \subset\ \bigl(J_1^+(q)\setminus J_2^+(q)\bigr)\cup\bigl(J_2^+(p)\setminus J_1^+(p)\bigr)\ \subset\ \Delta_q\cup\Delta_p .\]
+The right side has finite measure and the left side does not.
+\end{proof}
+\begin{theorem}[Two general spacetimes]\label{two}
+Let $g_1$ and $g_2$ both separate points at infinity (with the same $\mu$) and be causal, and let \eqref{H} hold. Then $J_1=J_2$ and $g_2=\Omega^2g_1$: the light cones are identical.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{inc} twice. A causal spacetime with closed $J$ is causally simple, hence strongly causal, so near each point $J_i$ is the causality of a small neighbourhood. Equal relations there give equal cones.
+\end{proof}
+\begin{theorem}[One partner is flat space or an expanding universe]\label{mink}
+Let $d\ge2$ and let $M$ with its first metric be one of the following:
+\begin{itemize}
+\item[(a)] Minkowski space, or $(\R^d,\Omega_1^2\eta)$ with $\Omega_1$ bounded below by a positive constant;
+\item[(b)] $(t_0,0)\times\R^{d-1}$ with $g_1=a(t)^2\eta$ and $\int_{-\epsilon}^0a^d\,dt=\infty$ for every $\epsilon>0$. (Here $t$ is conformal time. Examples: the flat slicing of de Sitter space; the flat expanding universe with matter and a positive cosmological constant.)
+\end{itemize}
+Let $g_2$ be \emph{any} smooth time-oriented Lorentz metric on $M$ for which \eqref{H} holds. Then $g_2=\Omega^2g_1$ exactly. Nothing is assumed about the density, relative boosts, curvature bounds, energy conditions or completeness of $g_2$.
+\end{theorem}
+\begin{proof}
+The order of $g_1$ is that of $\eta$. For a future null vector $n=(1,\nu)$, $|\nu|=1$, put $u_n(x)=t-\nu\cdot x$.
+
+\emph{$g_1$ separates points at infinity.} (a) If $q\notin J_1^+(p)$ there is $n$ with $u_n(q)<u_n(p)$. The set $\{r\in J_1^+(q):u_n(r)<u_n(p)\}$ has infinite volume and misses $J_1^+(p)$. (b) $J_1^+(p)$ meets $\{t=0\}$, the future boundary, in the closed ball $b(p)$ with centre $x_p$ and radius $|t_p|$, and $q\in J_1^+(p)$ iff $b(q)\subset b(p)$. If this fails, there is a small ball $b'$ in the interior of $b(q)$ that misses $b(p)$. Then $(-\epsilon,0)\times b'\subset J_1^+(q)\setminus J_1^+(p)$ for small $\epsilon$, and this has infinite volume.
+
+So $J_2^+\subset J_1^+$ by Proposition~\ref{inc}, and every $g_2$-causal curve is $\eta$-causal.
+
+\emph{Null lines are shared.} Let $p$ satisfy \eqref{H}, and let $n$ be as above. (a) The set $O_j=\{r\in J_1^+(p):u_n(r)<u_n(p)+\frac1j\}$ has infinite volume, and only finite volume in bounded time. As $\mu(\Delta_p)<\infty$, there is $q_j\in O_j\cap J_2^+(p)$ with $t(q_j)\ge j$. Join $p$ to $q_j$ by a $g_2$-causal curve $c_j$. It is $\eta$-causal, so it is a 1-Lipschitz graph over $t$, and $u_n$ does not decrease along it. Hence for $y=p+(\sigma,z)\in c_j$ we have $0\le\sigma-\nu\cdot z\le\frac1j$ and $|z|\le\sigma$, so $|z-\sigma\nu|^2\le2\sigma/j$. So $c_j$ converges, uniformly on bounded times, to
+the ray $\{p+\sigma n\}$. (b) Let $e=p+|t_p|n$ be the endpoint of the ray on $\{t=0\}$. Every neighbourhood of $e$ contains an open subset of $J_1^+(p)$ of infinite volume (a ball in $b(p)$ near $e$, times a time interval). So there are $q_j\in J_2^+(p)$ with $q_j\to e$, and the same computation shows that $c_j$ converges to the ray.
+
+A locally uniform limit of uniformly Lipschitz $g_2$-causal curves is $g_2$-causal, since the cones are closed, convex and depend continuously on the point. So $n$ is $g_2$-causal at $p$. If it were $g_2$-timelike, some $\eta$-spacelike vectors at $p$ would be $g_2$-timelike, against $J_2^+\subset J_1^+$. So $n$ is $g_2$-null at almost every $p$, and by continuity at every $p$. Every $\eta$-null vector is $g_2$-null, so $g_2=\Omega^2\eta$.
+\end{proof}
+\begin{corollary}[Null energy]\label{flat}
+In case (a) with $g_1=\eta$ and $d\ge3$, let $g_2$ be null complete with $\Ric_{g_2}(k,k)\ge0$ for null $k$. Then $g_2=\kappa^2\eta$ with a constant $\kappa$: $M_2$ \emph{is} Minkowski space. If moreover (F2) holds with probability at least $\frac12$ for one good diamond of $M_2$ of volume $v_0$, fixed independently of $C$, then $|\kappa-1|\le C(d,v_0)\,\ve$. (One cannot ask for (F2) on infinitely many disjoint diamonds: with fixed $\Lambda$ a random sprinkling almost surely violates it on some of them.)
+\end{corollary}
+\begin{proof}
+The first part is Proposition T8, whose proof we checked. For the second, the diamond has $V_1=\kappa^{-d}v_0$. With probability above $\frac12$ its count is within a few standard deviations of $\rho\kappa^{-d}v_0$. So with positive probability this and (F2) both hold, and $\kappa^{-d}v_0=v_0(1+O(\ve))$.
+\end{proof}
+So the spacetime need not be compared with flat space at high density. \emph{At any one density, a null complete spacetime with null energy that shares the order of typical infinite sprinklings with Minkowski space is flat, not only nearly flat.} Theorem F8(c) shows that the energy condition is needed for this: there the factor $\Omega$ is not constant. The beam of Theorem~\ref{beam} shows that infinite extent is needed: it shares sprinklings with flat space on every bounded region, but not on the whole.
+
+\section{When points are separated at infinity}
+\begin{proposition}\label{crit}
+Let $(M,g)$ be globally hyperbolic. Suppose that every future null geodesic is achronal and future inextendible, and that $\mu(I^+(q)\setminus J^+(p))=\infty$ whenever $J^+(q)$ contains a future-inextendible causal curve that does not meet $I^+(p)$ and $q\notin J^+(p)$. Then $g$ separates points at infinity.
+\end{proposition}
+\begin{proof}
+Let $q\notin J^+(p)$ and let $\lambda$ be a future-inextendible timelike curve from $q$. If it does not meet $I^+(p)$ we are done. Otherwise it first meets the closed set $J^+(p)$ at some $z\in\dd J^+(p)$. Then $z$ lies on a null geodesic from $p$. Its part after $z$ does not meet $I^+(p)$, because the geodesic is achronal, and it is contained in $J^+(z)\subset J^+(q)$.
+\end{proof}
+The volume condition holds, for example, if space expands forever in an accelerated way, as in (b) above: any open set at future infinity has infinite volume. So one expects Theorem~\ref{two} to apply to pairs of expanding universes, considered from some time on, as long as no light ray is focused to a conjugate or cut point after that time. This is a heuristic remark: the volume condition is not proved here without symmetry.
+\begin{remark}[The limits of the method]\label{limits}
+(a) \emph{With null energy and completeness in both time directions the first condition is very strong.} If every future null geodesic is achronal, every null geodesic is an achronal line. By Lemma N10 there is no tidal force on any light ray, so the Weyl tensor vanishes and $\Ric$ is a multiple of $g$: the curvature is constant. So among complete spacetimes with null energy Proposition~\ref{crit} covers only constant curvature, and its possible use is for universes with a beginning, or considered from some time on.
+(b) \emph{Where light is refocused, separation can fail}, and Definition~\ref{E} fails for instance in the homogeneous plane wave $g_1$ of Theorem N2(b), for $q$ just outside the light cone of $p$ and at larger $u$. The points that are above $q$ and not above $p$ then form a bounded set, because light from $p$ is refocused after a fixed length. Then only the boundedly many elements in this set can notice an error at $q$ in this way. (Pairs $(p',q')$ further away may notice it. We have neither a proof nor an example.)
+(c) If one spacetime has no long achronal curves, for example if it is spatially closed, Theorem F6(2) applies instead and gives near isometry. So the open cases lie between: some light rays run to infinity unfocused and others do not.
+(d) \emph{Typical and special sets.} Lemma~\ref{poisson} is about random sprinklings. An infinite set that satisfies (F2) everywhere with a fixed $\Lambda$ is not a typical sprinkling but is selected with the local lemma, and could in principle avoid the infinitely many places where a typical one has an error. We do not know whether this can be used to hide a difference of light cones. The correspondence of the two spacetimes is also assumed not to depend on $C$.
+\end{remark}
+For two spacetimes as in Theorem~\ref{two}, once $g_2=\Omega^2g_1$ is known, the factor is handled by the earlier results: null energy on both sides, bounded geometry, polynomial growth and boosts up to a power of $\ve^{-1}$ give $\Omega=1+O(\ve^{1/(d+1)-\delta})$ (Theorem K11), and so agreement of volumes and proper times.
+
+\section{Summary for the main question}
+\begin{center}\small\begin{tabular}{p{0.60\textwidth}p{0.33\textwidth}}
+Null energy on both sides, shared sprinkling&Light cones agree?\\\hline
+regions of any fixed size, $d\ge5$, even with a flat partner&no, not at every point in both frames (L1)\\
+infinite, one partner Minkowski&exactly; the other is flat (L7, L8)\\
+infinite, one partner a flat accelerating universe&exactly (L7)\\
+infinite, both separate points at infinity&exactly (L6)\\
+one partner without long achronal curves&nearly isometric (F6(2))\\
+infinite, light partly refocused&\textbf{open}\\
+infinite, specially selected causal set (local lemma)&\textbf{open}, except with a seed and a partner of cylinder type (Q6)\\
+\end{tabular}\end{center}
+In L6--L8 ``shared'' means \eqref{H}: a typical sprinkling has at most finitely many errors per element.
+
+\section{Checks and status}
+\texttt{check\_null\_energy.py}, output in \texttt{results.txt}: (1), (2) computer algebra confirms the sign of $\Delta H$ for $n=3,4,5$ and the Ricci tensor of $g_2$ for $d=5$. (3) For $d=5$ the mean of the bound \eqref{shift} over 4000 random pairs is $0.78\,\delta$ to $0.80\,\delta$ for $\delta$ from $0.1$ to $0.003$, as predicted. Direct minimization for 40 pairs per value gives $D_2-D_1\ge0$, slightly below the bound. (4) In Minkowski space, $d=4$, the volume of $J^+(q)\setminus J^+(p)$ up to time $T$, for barely spacelike $p,q$, grows about like $T^3$, from $3$ at $T=10$ to about $1.8\cdot10^3$ at $T=80$. The theorems on infinite spacetimes are not tested numerically.
+
+\emph{Earlier results that we rely on.} We re-read the proofs of T8 (used in Corollary~\ref{flat}), N10 (used in Remark~\ref{limits}) and of the null energy step of K11, and found no error. Lemma N1(b) is used for Theorem~\ref{beam}. The rest of K11 and Theorem F6(2) are quoted only. Theorem~\ref{mink} uses none of the earlier notes and not Theorem~9 of the paper.
+
+\emph{Status.} Written by an AI and read by an AI referee (report 16), whose corrections are included. No human has checked it. To check first: Proposition~\ref{inc} (ten lines, on which everything in Section~2 rests), then the choice of $q_j$ in Theorem~\ref{mink}, then the meaning of hypothesis \eqref{H} in Remark~\ref{limits}(d), then part (b) of Theorem~\ref{beam}.
+\end{document}

@@ -1,0 +1,20 @@
+(1) NEC of the beam: Laplacian of (1+r^2)^(-(n-2)/2)
+  n=3: -3
+  n=4: -8
+  n=5: -15
+(2) Ricci tensor of 2dudv+H(X)du^2+dX^2, d=5: only uu, equal to -Lap(H)/2
+   [(0, 0, -Derivative(H(x, y, z), (x, 2))/2 - Derivative(H(x, y, z), (y, 2))/2 - Derivative(H(x, y, z), (z, 2))/2)]
+(3) d=5: threshold shift D-D0 between flat space and beam, random pairs in the unit box
+  delta=0.100  mean bound (straight path) 7.79e-02 = 0.78*delta;  40 pairs: bound 7.06e-02, minimized 6.93e-02 (least 8.1e-03)
+  delta=0.030  mean bound (straight path) 2.33e-02 = 0.78*delta;  40 pairs: bound 2.29e-02, minimized 2.26e-02 (least 1.2e-03)
+  delta=0.010  mean bound (straight path) 8.00e-03 = 0.80*delta;  40 pairs: bound 9.03e-03, minimized 8.93e-03 (least 5.0e-04)
+  delta=0.003  mean bound (straight path) 2.38e-03 = 0.79*delta;  40 pairs: bound 3.00e-03, minimized 2.99e-03 (least 2.6e-04)
+(4) Minkowski, d=4: volume of {r in J+(q), r not in J+(p)}, t<=T, for q-p=(1,1.05,0,0) (barely spacelike)
+    T=10  3.053
+    T=20  22.79
+    T=40  178.3
+    T=80  1780
+
+real	0m4.686s
+user	0m7.434s
+sys	0m0.349s

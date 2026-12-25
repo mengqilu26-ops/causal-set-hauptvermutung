@@ -716,6 +716,14 @@ Let $M_1,M_2\in\mathcal B$ share $C$ through locally $(\rho,\Lambda)$-faithful e
 \end{theorem}
 Proofs are in \texttt{notes/proper-times.tex} (Theorems T1, T4, T9, T10; (b) has no rate). In Theorem~\ref{thm:factor} the period of $\Omega$, $K$, $T_0$ and $\rho_1$ depend on $M$, the class does not. Theorem T6 there extends Theorem~\ref{thm:suffice}(d) to pairs that are conformal up to a small error. All known examples in which proper times disagree violate the null energy condition in one spacetime. Whether they must agree if both satisfy it is the main open question for infinite spacetimes.
 
+\begin{theorem}[A hidden beam]\label{thm:beam}
+Let $d\ge5$, $R\ge1$, $\eta=2\,du\,dv+|dX|^2$. For all large $\rho$ there are globally hyperbolic, null complete $M_1=(\R^d,\eta,T_1)$, $M_2=(\R^d,g_2,T_2)$ in $\mathcal B$, uniformly in $\rho$, with the null energy condition and equal volume elements, such that a sprinkling of density $\rho$ of $\{|u|,|v|,|X|\le R\}$ has, with probability at least $1-C(R)/\rho$, the same order in both and the right counts, with $\Lambda=A\log\rho$, in the good diamonds of either spacetime in this region. On the line $X=0$ the light cones differ by a fixed amount in the frame of $T_1$, also after any change of coordinates with a fixed Lipschitz bound in that frame.
+\end{theorem}
+\begin{theorem}[Random sprinklings of infinite spacetimes]\label{thm:typical}
+Let $d\ge2$, let $g_2$ be any smooth time-oriented Lorentz metric on $\R^d$ and $C$ a Poisson process of constant density in Minkowski space. If almost surely every element of $C$ is related differently by $\eta$ and $g_2$ to at most finitely many others, then $g_2=\Omega^2\eta$ exactly. If also $d\ge3$ and $g_2$ is null complete with the null energy condition, $\Omega$ is constant.
+\end{theorem}
+Proofs are in \texttt{notes/null-energy.tex} (Theorems L1, L7, L8). In Theorem~\ref{thm:beam} the counts in $M_2$ hold for a trivial reason: its unboosted cells contain at most one point. In Theorem~\ref{thm:typical} the identification of the spacetimes is fixed and does not depend on $C$. A random sprinkling of an infinite spacetime almost surely violates the count condition somewhere for fixed $\Lambda$, so this theorem is not about the selected sets of Theorems~\ref{thm:factor} and~\ref{thm:conf}. For those, and where light is refocused, the question is open.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -742,7 +750,7 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:times} and Sections~\ref{sec:errors}--\ref{sec:energy} were added later.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:typical} and Sections~\ref{sec:errors}--\ref{sec:energy} were added later.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
