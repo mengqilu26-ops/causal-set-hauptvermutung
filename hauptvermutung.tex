@@ -137,12 +137,13 @@ they admit a correspondence of distortion at most $C_*s^{1/2}$.
 \end{theorem}
 
 \begin{theorem}[Uniqueness in the limit]\label{thm:rigid}
-Let $X_1,X_2$ be thick, of dimensions at least $2$. Suppose for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_n,\Lambda_n)$-faithful embeddings in both and
-$\Lambda_n/\rho_n\to0$. Then $\operatorname{int}X_1$ and $\operatorname{int}X_2$ are smoothly isometric.
+Let $X_i\subset M_i$, $i=1,2$, be compact and causally convex with nonempty interiors, of dimensions at least $2$. Suppose for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_i^n,\Lambda_n)$-faithful embeddings in $X_i$ and
+$\Lambda_n/\rho_i^n\to0$. Then the dimensions are equal, $\rho_1^n/\rho_2^n$ has a limit $\lambda\in(0,\infty)$, and there is a diffeomorphism $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$ with $\phi^*g_2=\lambda^{2/d}g_1$. For $\rho_1^n=\rho_2^n$ it is an isometry.
 \end{theorem}
+Here neither thickness nor equal dimension nor equal density is assumed.
 
-\begin{corollary}[Bombelli's conjecture for thick compact regions]\label{cor:bombelli}
-Let $X_1,X_2$ be thick, of dimensions at least $2$. If for one density $\rho>0$ every finite order has the same probability of being, up to isomorphism, the Poisson sprinkling of $X_1$ and that of $X_2$, then $\operatorname{int}X_1$ and $\operatorname{int}X_2$ are smoothly isometric.
+\begin{corollary}[Bombelli's conjecture for compact regions]\label{cor:bombelli}
+Let $X_1,X_2$ be compact and causally convex with nonempty interiors, of dimensions at least $2$. If for one density $\rho>0$ every finite order has the same probability of being, up to isomorphism, the Poisson sprinkling of $X_1$ and that of $X_2$, then $\operatorname{int}X_1$ and $\operatorname{int}X_2$ are smoothly isometric.
 \end{corollary}
 \begin{proof}
 The numbers of elements have equal Poisson laws, so the volumes agree. Conditioning on $n$ elements, the orders of $n$ independent uniform points have equal laws for every $n$. Hence the hypothesis holds at every density. Take $m=1$ and $\Lambda=C\log\rho$ in Theorem~\ref{thm:poisson}, valid for both regions, and let
@@ -333,8 +334,8 @@ Over the chart $dt$ varies by a relative $O(R_i)$. Hence $C^{-1}R_i\le h_i\le CR
 $\min(k_{i+1},r_1'/2)$ above $m$ on a causal curve from $m$ to $q$. As $J(p,w)\subset J(p,q)$ has small height, (G2) gives $\tau_2(p,w)\le C\ell$. In normal coordinates at $p$ with $e'_0$ towards $w$, $m$ is a vector $v$ with $\sqrt{-\eta(v,v)}\ge\ell/2$ and $0\le v^0\le C\ell$. So $v$ has bounded rapidity relative to $e'_0$, and $dt(v)\ge C^{-1}\ell\,dt(e_0')$. That is,
 $k_i\ge C^{-1}(t_2(w)-t_2(p))\ge C^{-1}\min(k_{i+1},r_1'/2)$. For $k_i$ small the minimum is $k_{i+1}$. The case $i-1$ is the time-reverse.
 
-\emph{Step 8. All heights are $O(1/n)$.} Some $k_{i_*}\le H/n$, so $R_{i_*}\le C/n$ by Step 7. We show $R_i\le C_2/n$ for all $i$, going outward from $i_*$. If this holds up to $i$, then $R_{i+1},R_{i+2}\le CC_2/n\le r_1'$ for $n$ large by Step 7, so Steps 4--6 apply up to $i+1$. Summing \eqref{eq:slow} from $i_*$,
-$|\log(h_{i+1}/h_{i_*})|\le C(1+\sum_jR_j)\le C(1+3H)$, which does not involve $C_2$. So $R_{i+1}\le Ch_{i+1}\le C'h_{i_*}\le C''/n$, and $C_2:=C''$ works.
+\emph{Step 8. All heights are $O(1/n)$.} Some $k_{i_*}\le H/n$, so $R_{i_*}\le C/n$ by Step 7. We show $R_i\le C_2/n$ for all $i$, going outward from $i_*$. If this holds up to $i$, then $R_{i+1},R_{i+2}\le CC_2/n\le r_1'$ by Step 7, if $n\ge n_0(C_2)$, so Steps 4--6 apply up to $i+1$. Summing \eqref{eq:slow} from $i_*$,
+$|\log(h_{i+1}/h_{i_*})|\le C(1+\sum_jR_j)\le C(1+3H)$, which does not involve $C_2$. So $R_{i+1}\le Ch_{i+1}\le C'h_{i_*}\le C''/n$, and $C_2:=C''$ works. The condition $n\ge n_0(C_2)$ is arranged by the choice of $C_1$, after $C_2$ is fixed.
 
 \emph{Step 9. Sum.} Now $\zeta_i\le C/n^2$ for all $i$. By \eqref{eq:stepup} and the reverse triangle inequality along $y_0\le\dots\le y_n$, $\tau_2(f_2c,f_2c')\ge n\ell(1-C/n^2)=\tau(1-C/n^2)$. \hfill$\blacksquare$
 
@@ -400,14 +401,14 @@ Put $\varepsilon:=(\Lambda/\rho)^{1/2}$, so $s=C\varepsilon^{2/d}$. Write $\Vol_
 There is no subdivision, no curvature error and no error from placing elements. The passage from volume to proper time is where Theorem~\ref{thm:metric} loses its rate.
 
 \begin{lemma}\label{lem:volsmooth}
-Let $\mathcal Q$ be a compact set of pairs $(P,Q)\in\R^d\times\R^d$ with $w=Q-P$ future timelike for $\eta$. For each $j$ there is $k_0(j)$ such that for metrics $g$ in a $C^{k_0}$-neighbourhood of $\eta$ on a large ball, $g\mapsto\Vol_g\in C^j(\mathcal Q)$ is differentiable with bounded, Lipschitz derivative. For constant symmetric $h$,
+Let $\mathcal Q$ be a compact set of pairs $(P,Q)\in\R^d\times\R^d$ with $w=Q-P$ future timelike for $\eta$. There is $k_1$, and for each $j$ there is $k_0(j)$, such that for metrics $g$ that are close to $\eta$ in $C^{k_1}$ and bounded in $C^{k_0(j)}$ on a large ball, $g\mapsto\Vol_g\in C^j(\mathcal Q)$ is differentiable with bounded, Lipschitz derivative. For constant symmetric $h$,
 \begin{equation}\label{eq:lin}
 D\Vol_\eta(h)(P,Q)=-\tfrac d2c_d\,\tau^{d-2}h(w,w),\qquad\tau^2=-\eta(w,w).
 \end{equation}
 \end{lemma}
 \begin{proof}
 Let $\gamma:[0,1]\to M$ be the geodesic from $P$ to $Q$, $T$ its length, and $E_a$ a parallel orthonormal frame with $E_0=\gamma'/T$. A point $z\in J(P,Q)\setminus\gamma$ lies on the future cone of exactly one $\gamma(u)$ and the past cone of exactly one $\gamma(v)$, $0\le u<v\le1$, and conversely. So $z=\exp_{\gamma(u)}(\lambda(E_0+\omega^iE_i))$, $\omega\in S^{d-2}$. Put $k=v-u$, $\lambda=k\mu$.
-Half the squared interval between $z$ and $\gamma(u+k)$ vanishes to second order at $k=0$, so it is $k^2S(u,k,\mu,\omega)$ with $S$ smooth. For $\eta$, $S=\frac12(2T\mu-T^2)$ has the simple root $\mu=T/2$, so for $g$ near $\eta$ the root $\mu$ depends smoothly on $(u,k,\omega)$ and on the parameters. Each of the $d-2$ derivatives in $\omega$ carries a factor $k$. Hence
+Half the squared interval between $z$ and $\gamma(u+k)$ vanishes to second order at $k=0$, so it is $k^2S(u,k,\mu,\omega)$ with $S$ smooth. For $\eta$, $S=\frac12(2T\mu-T^2)$ has the simple root $\mu=T/2$, so for $g$ near $\eta$ in one low norm $C^{k_1}$ the root $\mu$ depends smoothly on $(u,k,\omega)$ and on the parameters. Each of the $d-2$ derivatives in $\omega$ carries a factor $k$. Hence
 \[
 \Vol_g(P,Q)=\int_{0\le u\le v\le1}\int_{S^{d-2}}(v-u)^{d-2}G_g(u,v,\omega;P,Q)\,d\omega\,du\,dv
 \]
@@ -464,18 +465,25 @@ $f_i(C)$. Let $R$ be the set of $(x,y)$ for which some $c\in C$ has $d_{h_1}(x,f
 $13\sqrt{HDs/r_0}+2C\sqrt u\le C_*\sqrt s$.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:rigid}]
-Elements of $f_i(C_n)$ come arbitrarily close to any pair of points of $X_i$ with $\tau_i>0$, and the lengths $s_i$ of Proposition~\ref{prop:dim} tend to $0$. So $d_1=d_2$, and $X_1,X_2$ lie in a common class $\G$. Theorem~\ref{thm:GH} gives correspondences $R_n$ with distortion $\to0$; replace them by their closures. A subsequence converges in the Hausdorff sense in the compact $X_1\times X_2$ to a closed $R$ that projects onto both factors. As $\tau_i$ is
-continuous, $R$ has distortion $0$: $\tau_1(x,x')=\tau_2(y,y')$ for $(x,y),(x',y')\in R$.
+Recall that in a globally hyperbolic spacetime $\ll$ is open, $\le$ is closed, $\Vol$ is continuous, and $\Vol(p,q)>0$ if and only if $p\ll q$. Let $f_i^n$ be the embeddings. Pass to a subsequence along which $\{(f_1^nc,f_2^nc)\}\subset X_1\times X_2$ converges to a closed set $R$ in the Hausdorff sense and $\rho_1^n/\rho_2^n\to\lambda\in[0,\infty]$.
 
-Let $x\in\operatorname{int}X_1$, $(x,y)\in R$. Choose $x_-\ll x\ll x_+$ in $X_1$ and partners $y_\pm$. Then $y_-\ll y\ll y_+$, so $y$ lies in the open set $I^+(y_-)\cap I^-(y_+)\subset X_2$: $y$ is interior. If also $(x,\tilde y)\in R$, then
-$\tau_2(y,\cdot)=\tau_2(\tilde y,\cdot)$ and $\tau_2(\cdot,y)=\tau_2(\cdot,\tilde y)$ on $X_2$, since every point of $X_2$ has a partner. Points $y_k\ll y$, $y_k\to y$ satisfy $y_k\ll\tilde y$, so $y\le\tilde y$. Using points in the future of $y$, $\tilde y\le y$. So $y=\tilde y$.
-Thus $R$ defines a map $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$, which by symmetry is bijective, and $\tau_2(\phi x,\phi x')=\tau_1(x,x')$. 
+\emph{$R$ preserves $\ll$ and volume.} Every $x\in\operatorname{int}X_i$ has a partner under $R$, because each neighbourhood of $x$ contains a diamond of positive volume, hence elements for large $n$. Let $(x,y),(x',y')\in R$ be limits along $c_n,c_n'$, and $x\ll x'$. For large $n$ $c_n\prec c_n'$, and both intervals contain the same number $N_n$ of elements. By \eqref{eq:faith} and continuity, $N_n/\rho_1^n\to\Vol_1(x,x')$ and
+$N_n/\rho_2^n\to\Vol_2(y,y')$, so $\Vol_2(y,y')=\lambda\Vol_1(x,x')$. As $\Vol_1(x,x')>0$ and $\Vol_2$ is bounded, $\lambda<\infty$. By symmetry $\lambda>0$, and
+\begin{equation}\label{eq:pres}
+x\ll x'\iff y\ll y',\qquad \Vol_2(y,y')=\lambda\Vol_1(x,x').
+\end{equation}
 
-The interiors are causally convex: if $p,q\in\operatorname{int}X_i$ then $J(p,q)\subset I^+(p_-)\cap I^-(q_+)\subset X_i$ for some $p_-\ll p$, $q_+\gg q$ in $X_i$. So $\tau_i$ restricted to them is their own Lorentzian distance, and they are strongly causal.
+\emph{$R$ is a bijection of the interiors.} Let $x\in\operatorname{int}X_1$, $(x,y)\in R$. Choose $x_\pm\in\operatorname{int}X_1$ with $x_-\ll x\ll x_+$ and partners $y_\pm$. Then $y$ lies in the open set $I^+(y_-)\cap I^-(y_+)\subset X_2$, so $y$ is interior. If also $(x,\tilde y)\in R$, take interior $y_k\ll y$ with $y_k\to y$, and partners $x_k$. By \eqref{eq:pres} $x_k\ll x$, so $y_k\ll\tilde y$, and in the limit $y\le\tilde y$. By symmetry
+$y=\tilde y$. With the roles exchanged, $R$ restricts to the graph of a bijection $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$.
 
-It remains to show that $\phi$ is a smooth isometry. For $d\ge3$ this is the Hawking--King--McCarthy theorem \cite{HKM}, \cite{BEE}. Here is a direct argument for all $d\ge2$. (i) $\phi$ and $\phi^{-1}$ preserve $\ll$, so they map sets $I^+(a)\cap I^-(b)$ to sets of the same kind. These generate the topology, so $\phi$ is a homeomorphism.
-(ii) Let $y=\phi(x)$ and choose $z'_1,\dots,z'_d\ll y$ close to $y$, joined to $y$ by timelike geodesics with independent tangents at $y$. Then $Y=(\tau_2(z'_j,\cdot))_j$ is a smooth chart near $y$. By (i), $z_j=\phi^{-1}(z'_j)\ll x$ is close to $x$, so $\mathsf X=(\tau_1(z_j,\cdot))_j$ is smooth near $x$. As $Y\circ\phi=\mathsf X$, $\phi=Y^{-1}\circ\mathsf X$ is smooth near $x$, and
-likewise $\phi^{-1}$. (iii) For future timelike $v$ at $x$ and small $\sigma>0$, $-\sigma^2g_1(v,v)=\tau_1(x,\exp_x\sigma v)^2=\tau_2(y,\phi(\exp_x\sigma v))^2=-\sigma^2g_2(d\phi v,d\phi v)+o(\sigma^2)$. So the quadratic forms $\phi^*g_2$ and $g_1$ agree on an open set, hence everywhere.
+\emph{$\phi$ is a homeomorphism.} The interiors are causally convex: $J(p,q)\subset I^+(p_-)\cap I^-(q_+)\subset X_i$ for some $p_-\ll p$, $q_+\gg q$ in $X_i$. They are strongly causal, so the sets $I^+(a)\cap I^-(b)$ form a base of their topology, and $\phi$ and $\phi^{-1}$ preserve such sets. By invariance of domain $d_1=d_2=:d$.
+
+\emph{$\phi$ is a smooth homothety.} For $d\ge3$ this follows from the Hawking--King--McCarthy theorem \cite{HKM}, \cite{BEE} and \eqref{eq:pres}. Here is a direct argument for all $d\ge2$. First, $\Vol(p,q)$ is smooth in $(p,q)$ for $p\ll q$ in a small neighbourhood of any point, however boosted the pair is. Indeed, in the frame of the proof of Proposition~\ref{prop:G2}, scaled to unit proper time, the $k$-th derivatives of curvature are $O(r^{2+k})$
+with $r$ the height. So the metric is close to $\eta$ in every $C^k$ for $r$ small, and Lemma~\ref{lem:volsmooth} applies. Now let $y=\phi(x)$ and choose $z_1',\dots,z_d'\ll y$ close to $y$, joined to $y$ by geodesics with independent timelike tangents of bounded boost. As in Step~1 of the proof of Theorem~\ref{thm:rate}, $Y=(\Vol_2(z_j',\cdot))_j$ is a smooth chart near $y$. The points $z_j=\phi^{-1}(z_j')\ll x$ are close to $x$, so
+$\mathsf X=(\Vol_1(z_j,\cdot))_j$ is smooth near $x$. By \eqref{eq:pres} $Y\circ\phi=\lambda\mathsf X$, so $\phi$ is smooth, and likewise $\phi^{-1}$. For future timelike $v$ at $x$ and small $\sigma$, (G2) gives $\Vol_1(x,\exp_x\sigma v)=c_d\sigma^d(-g_1(v,v))^{d/2}(1+o(1))$ and the same for $\Vol_2(y,\phi(\exp_x\sigma v))$ with $g_2(d\phi v,d\phi v)$. So \eqref{eq:pres} gives
+$\phi^*g_2=\lambda^{2/d}g_1$ on timelike vectors, hence everywhere.
+
+Finally $\lambda=\mathrm{vol}(\operatorname{int}X_2)/\mathrm{vol}(\operatorname{int}X_1)$ does not depend on the subsequence, so $\rho_1^n/\rho_2^n$ converges.
 \end{proof}
 
 \section{Lower bounds and necessity of the hypotheses}\label{sec:lower}
@@ -490,17 +498,17 @@ Let $g_\epsilon=(1+\epsilon\cos kx^1)^{2/d}\eta$. It has the causal order of $\e
 $(\rho,5\Lambda)$-faithful for $g_\epsilon$, \emph{with the same points}. Take a flat diamond of unit duration and two elements within $Cs$ of the points at heights $\frac14,\frac34$ on its axis. If $sk$ is small, then $\cos kx^1\ge\frac12$ between them, so their distances for $\eta$ and $g_\epsilon$ differ by at least $c\,\epsilon$.
 
 \begin{proposition}[Lower bounds]\label{prop:lower}
-(a) In a class $\G$, no bound better than $c\,s^{d/2}$ can hold for the distances of macroscopically timelike pairs, nor for $\|\Phi^*g_2-g_1\|_{C^0}+\sup d_{h_2}(\Phi f_1,f_2)$. (b) If Definition~\ref{def:class} is weakened to bounds $B_0,B_1,B_2$ only, no bound better than $c\,s^{2d/(d+4)}$ can hold.
+(a) In a class $\G$ whose bounds leave room for the metrics $g_\epsilon$, no bound better than $c\,s^{d/2}$ can hold for the distances of macroscopically timelike pairs, nor for $\|\Phi^*g_2-g_1\|_{C^0}+\sup d_{h_2}(\Phi f_1,f_2)$. (b) If Definition~\ref{def:class} is weakened to bounds $B_0,B_1,B_2$ only, no bound better than $c\,s^{2d/(d+4)}$ can hold.
 \end{proposition}
 \begin{proof}
-(a) Fix $k$ and take $\epsilon\sim s^{d/2}$, the largest value allowed. (b) Take $\epsilon\sim k^{-2}$, which keeps two derivatives bounded, with $k\sim s^{-d/(d+4)}\ll s^{-1}$.
+(a) Fix $k$ and take $\epsilon\sim s^{d/2}$, the largest value allowed. This gives the claim for distances. If $\Phi^*g_2$ is within $\nu$ of $g_1$ in $C^0$ and $\Phi$ matches the embeddings within $\nu$, then distances of such pairs deep inside agree within $C\nu$, as in \eqref{eq:tauflat} and by Lemma~\ref{lem:shift}(c). So $\nu\ge c\,s^{d/2}$. (b) Take $\epsilon\sim k^{-2}$, which keeps two derivatives bounded, with $k\sim s^{-d/(d+4)}\ll s^{-1}$.
 \end{proof}
 As $s^{d/2}\sim(\Lambda/\rho)^{1/2}$, part (a) shows that the exponent in Theorem~\ref{thm:rate} is optimal. Theorem~\ref{thm:sharp} uses $B_0,B_1,B_2$ only, and for $\tau\ge\kappa$ its exponent is $2d/(d+4)$. \emph{So by part (b) it is optimal for such pairs in every dimension, up to the constant, among results that use two derivatives of the metric.} For $d\ge5$ and nearly null pairs with $\tau\sim s$ we do not know whether the bound $Cs$ is optimal.
 
 \paragraph{Scale separation is needed.} (i) Multiply $\eta$ by $\Omega^2$ with $\Omega=A$ on a tube of radius $w$ around a timelike segment. For $w$ small enough, volumes change by less than $\Lambda/\rho$ and faithfulness survives, for any $A$, while the distance along the tube grows by the factor $A$. This is a deterministic form of an example of M\"uller \cite{Muller}. Here $w\ll s$, so
 $r_0\ll s$. (ii) On flat cylinders whose closed directions are much shorter than $s$, faithful causal sets are essentially chains, and the duration is not determined. (iii) The bound \eqref{eq:faith} must hold for all $p\le q$ in $X$, not only for elements. Otherwise a causal set in a small region also passes in a larger one.
 
-\paragraph{Complete spacetimes at fixed density.} In the plane with null coordinates $u,v$, the lattice $\{(a+b\sqrt2,a-b\sqrt2):a,b\in\mathbb Z\}$ is $(\rho_0,\Lambda_0)$-faithful in all of Minkowski space for $\rho_0=1/\sqrt2$ and some $\Lambda_0$: the boost $(u,v)\mapsto((3+2\sqrt2)u,v/(3+2\sqrt2))$ preserves it, so every diamond can be brought to bounded
+\paragraph{Complete spacetimes at fixed density.} In the plane with null coordinates $u,v$, the lattice $\{(a+b\sqrt2,a-b\sqrt2):a,b\in\mathbb Z\}$ is $(\rho_0,\Lambda_0)$-faithful in all of Minkowski space (Definition~\ref{def:faith} extended to locally finite posets) for $\rho_0=1/\sqrt2$ and some $\Lambda_0$: the boost $(u,v)\mapsto((3+2\sqrt2)u,v/(3+2\sqrt2))$ preserves it, so every diamond can be brought to bounded
 aspect ratio, where counts differ from $\rho_0\Vol$ by at most $C(\sqrt{\Vol}+1)$. By the above it is also faithful for $g_\epsilon$ on the whole plane, for fixed $k$ and small $\epsilon>0$. The two spacetimes are not isometric, and the distance error grows in proportion to the duration. So at fixed density uniqueness fails for complete spacetimes in $d=2$, and at best relative or local bounds can hold.
 
 \section{Non-compact spacetimes}\label{sec:noncompact}
@@ -510,8 +518,8 @@ Let $M_1,M_2$ be globally hyperbolic of dimensions at least $2$, $\rho_n\to\inft
 (b) if $f_1^n(c_n)$ stays in a compact set then so does $f_2^n(c_n)$, and conversely. Then $M_1$ and $M_2$ are isometric.
 \end{theorem}
 \begin{proof}
-Let $R$ be a limit, along a subsequence, of the closed sets $\overline{\{(f_1^nc,f_2^nc)\}}\subset M_1\times M_2$ in the sense of Kuratowski. Every $x\in M_1$ is a limit of points $f_1^nc_n$ by (a), and by (b) $f_2^nc_n$ has a limit point. So $R$ projects onto $M_1$, and likewise onto $M_2$. Let $(x,y),(x',y')\in R$ be limits along $c_n$, $c_n'$, and say $\tau_1(x,x')>0$. Then $c_n\prec c_n'$ for large $n$, and the diamonds
-$J(f_i^nc_n,f_i^nc'_n)$ stay in fixed compact causally convex sets, which are controlled by Proposition~\ref{prop:G2}. By Proposition~\ref{prop:dim} the dimensions agree, and by the local form of Theorem~\ref{thm:main} $\tau_1(x,x')=\tau_2(y,y')$. The rest is as in the proof of Theorem~\ref{thm:rigid}.
+Let $R$ be a limit, along a subsequence, of the closed sets $\overline{\{(f_1^nc,f_2^nc)\}}\subset M_1\times M_2$ in the sense of Kuratowski. Every $x\in M_1$ is a limit of points $f_1^nc_n$ by (a), and by (b) $f_2^nc_n$ has a limit point. So $R$ projects onto $M_1$, and likewise onto $M_2$. Let $(x,y),(x',y')\in R$ be limits along $c_n$, $c_n'$, and say $x\ll x'$. Then $c_n\prec c_n'$ for large $n$, and the diamonds
+$J(f_i^nc_n,f_i^nc'_n)$ stay in fixed compact causally convex sets. Counting there gives $\Vol_1(x,x')=\Vol_2(y,y')$ as in the proof of Theorem~\ref{thm:rigid}, that is \eqref{eq:pres} with $\lambda=1$. The rest of that proof applies with $M_i$ in place of $\operatorname{int}X_i$.
 \end{proof}
 For sprinklings with $\rho_n\ge n$, (a) holds almost surely by Theorem~\ref{thm:poisson} and the Borel--Cantelli lemma. Condition (b) cannot be dropped, even with bounded geometry:
 
@@ -550,7 +558,7 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower} and~\ref{sec:noncompact},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} also for $d=2$.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.

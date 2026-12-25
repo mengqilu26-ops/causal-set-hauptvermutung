@@ -8,7 +8,7 @@ If one finite causal set embeds faithfully (order exact, interval counts = densi
 2. Lorentzian distances agree up to O(s^(1/2)) with explicit constants (Theorem 3), and up to C tau (s/tau)^(2d/(d+4)) for every pair, nearly null or not (Theorem 7);
 3. away from the boundary a diffeomorphism onto its image makes the metric tensors agree up to O((Lambda/rho)^(1/2-delta)) in every C^m and every dimension, and matches the two embeddings up to O((Lambda/rho)^(1/2)) (Theorem 9). The exponent 1/2 is optimal (Proposition 21);
 4. Poisson sprinklings are faithful with probability tending to 1 (Theorem 4);
-5. for regions without thin parts, equal sprinkling probabilities for all finite orders imply isometry (Corollary 13, Bombelli's conjecture for this class; for d >= 3 this seems to follow already from Braun's theorem);
+5. in the limit of infinite density, order and counts fix the interior of any compact causally convex region, its dimension, and the ratio of the densities (Theorem 12). Equal sprinkling probabilities for all finite orders imply isometry (Corollary 13, Bombelli's conjecture for compact regions; for d >= 3 this seems to follow already from Braun's theorem);
 6. for complete non-compact spacetimes, uniqueness holds as rho -> infinity if the embeddings do not drift apart (Theorem 22) and fails otherwise (Theorem 23).
 
 Not proved: closeness of the metric tensors up to the boundary, or explicit constants beyond Theorem 3. At fixed density, uniqueness fails for complete spacetimes in d = 2. See the last section.
