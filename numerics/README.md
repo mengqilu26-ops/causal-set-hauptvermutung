@@ -19,3 +19,5 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 `theorem-9/check_theorem9.py` (36 s): two conformal metrics sharing one causal set, d = 2, 3, 4. The C^0 metric error stays below 4.5 (Lambda/rho)^(1/2). The light cones of the two metrics agree, so it tests only the volume part.
 
 `approximation/`: the rank test and the full test of `notes/approximation.tex` on flat sprinklings and on product orders. They do not test the theorems.
+
+`energy/check_energy.py` (needs sympy): curvature formulas and signs in `notes/energy.tex`.

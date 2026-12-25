@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{N\arabic{theorem}}\renewcommand{\theequation}{N\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\tide}{\mathcal R}
+\title{Energy conditions and uniqueness for infinite spacetimes:\\ what is true, what is false, what is open}
+\author{Companion to \texttt{fixed-density} (F), \texttt{frames-counterexample} (K) and \texttt{frames-proof} (P).\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let one causal set embed faithfully in two infinite spacetimes of bounded geometry that both satisfy the null energy condition. Are the spacetimes nearly isometric? \emph{In the strong sense of Theorem F4 ($C^2$ closeness, hence closeness of curvature): no}, for $d\ge4$, even if both are globally hyperbolic and null complete and the order agrees exactly on an infinite set (Theorem~\ref{global}). The two metrics are then still very close in $C^0$, so all volumes and proper times agree, and in the rest frame of the \emph{other} spacetime they are close in every $C^m$. What cannot be seen is energy: a smooth beam of null radiation and a
+rapidly pulsating one with the same average give the same causal set. The effect also hides gravitational waves: on regions of any fixed size, a \emph{vacuum} plane wave and a conformally flat spacetime filled with null radiation share ordinary sprinklings (Theorem~\ref{vac}).
+Positive results: (1) an exactly conformal pair is homothetic, with factor near 1, if one spacetime is null complete with the null energy condition and the other is vacuum (any cosmological constant), at every relative boost (Theorem~\ref{einstein}); (2) for conformal pairs with the null energy condition on both sides, closeness improves from $C^0$ to $C^1$, and $C^1$ cannot be improved to $C^2$; (3) matching of frames, hence the full Theorem F4, is automatic if every light ray meets a tidal force within a bounded length, which
+extends Theorem P(B) from matter to curvature of any kind (Theorem~\ref{generic}); (4) where frames are not matched, both spacetimes contain long null geodesics free of tidal forces (Proposition~\ref{dich}). \emph{Still open}: $C^0$ closeness for pairs not assumed conformal. Theorem~\ref{vac} shows that no proof of $C^2$ closeness can be local.
+\end{abstract}
+
+\section{Setting}
+Notation is that of the companion notes: the class $\B$ of $(M,g,T)$ of uniformly bounded geometry (F1), $h=g+2T^\flat\otimes T^\flat$, local $(\rho,\Lambda)$-faithfulness (F2), good pairs, matched frames (F3), $\ve=(\Lambda/\rho)^{1/2}$. NEC means $\Ric(k,k)\ge0$ for null $k$. The unit of length is chosen so that the examples below fit into the charts of $\B$; the constants $B_j$ are assumed large enough to contain them, and \emph{never depend on $\rho$ or on the boost $\Gamma$}.
+
+All examples have the form $g=2\,du\,dv+H(u,x)du^2+\gamma_{ij}(x)dx^idx^j$, $x\in\R^{n}$, $n=d-2$, with $\dd_u-\dd_v$ future directed near $x=0$. Here $du$ is parallel and
+\begin{equation}\label{ppric}\Ric_{uu}=-\tfrac12\Delta_\gamma H,\qquad\Ric_{ij}=\Ric(\gamma)_{ij},\qquad\Ric_{ui}=0 .\end{equation}
+A boost by $\Gamma$ is the change $u_2=\Gamma u$, $v_2=v/\Gamma$. A function $H(u,x)$ becomes $\Gamma^{-2}H(u_2/\Gamma,x)$. So something that varies on the scale $1/\Gamma$ in $u$ varies slowly in the boosted frame, and has a small amplitude there.
+
+\begin{lemma}[Membership in $\B$]\label{inB}
+(a) Let $\gamma=\delta$, $H=x^{\!\top}\!A(u)x$ with $A$ symmetric and bounded with all derivatives, and suppose that $S'+S^2=A$ has a solution $S:\R\to\R^{n\times n}$ bounded with all derivatives. Then there is $T$ with $(\R^d,g,T)\in\B$ (after a fixed change of the unit of length), with constants depending only on the bounds for $A$ and $S$. The spacetime is geodesically complete.
+(b) The same holds, up to completeness, if all derivatives of $\gamma-\delta$, of $\nabla_xH$ and of $\dd_u\nabla_xH$ are bounded.
+\end{lemma}
+\begin{proof}
+(a) Let $\xi(u)$ solve $\xi'=S\xi$. Then $\xi''=A\xi$, and $\tilde x=x-\xi(u)$, $\tilde v=v+\xi'\!\cdot\tilde x+\frac12\xi\cdot\xi'$ is an isometry onto the same form of the metric. So every $p$ has coordinates centred at $p$ in which $g$ has the same form: take the $\xi$ through $p$. Put, in the coordinates of $p$, $T(p)=(\dd_u-\dd_{\tilde v})/\sqrt2$. In these coordinates the solution through a nearby $p'$ has velocity $S(u)\tilde x$ relative to that through $p$, so
+\[T=\tfrac1{\sqrt2}\bigl(\dd_u+(S\tilde x)\cdot\dd_{\tilde x}-(1+\tfrac12|S\tilde x|^2+\tfrac12\tilde x^{\!\top}\!A\tilde x)\,\dd_{\tilde v}\bigr),\]
+which has bounded derivatives near $p$. Geodesics have $u$ affine and $x$ solving a linear equation. (b) At $p=(u_0,v_0,x_0)$ use $\tilde v=v+\frac12\int_{u_0}^uH(\cdot,x_0)$, which turns $H$ into $H(u,x)-H(u,x_0)$. Take $T=\frac1{\sqrt2}(\dd_u-(1+\frac12H)\dd_v)$ in the original coordinates.
+\end{proof}
+
+\section{Null energy on both sides does not give $C^2$ closeness}
+\begin{theorem}\label{global}
+Let $d\ge4$, $k\ge1$. There are $A,K,c>0$ and, for all large $\rho$, $\Lambda=A\log\rho$ and every $\Gamma\in[K(\rho/\Lambda)^{1/4},\rho^k]$, metrics $g_1$, $g_2=\varphi^{-2}g_1$ on $\R^d$ and fields $T_i$ of relative boost $\frac12(\Gamma+\Gamma^{-1})$ everywhere, with the following properties. $M_i=(\R^d,g_i,T_i)$ are in $\B$ uniformly in $\Gamma$, null complete, and satisfy the NEC. An infinite set $C$, with \emph{exactly the same order} in both, is locally $(\rho,\Lambda)$-faithful in both. But the conclusion of Theorem F4 fails:
+\begin{itemize}
+\item[(a)] There is such a pair with both spacetimes \emph{globally hyperbolic}, and a unit $h_1$-ball around every point with $x=0$ on which every $\Phi$ with $d_{h_1}(\Phi(z),z)\le c$ has $\|\Phi^*g_2-g_1\|_{C^2}\ge c$.
+\item[(b)] There is such a pair, geodesically complete (not globally hyperbolic), with $M_1$ homogeneous, such that $\|\Phi^*g_2-g_1\|_{C^2}\ge c$ on \emph{every} unit $h_1$-ball for \emph{every} local diffeomorphism $\Phi$ into $M_2$.
+\end{itemize}
+Norms are those of $h_1$. On the other hand $|\varphi-1|\le\Gamma^{-2}$, so volumes and proper times agree up to a relative error $C\Gamma^{-2}$.
+\end{theorem}
+\begin{proof}
+\emph{The metrics.} (b) Let $g_1=2dudv-\nu^2(x_1^2+x_2^2)du^2+|dx|^2$ and $\varphi=1+b\,\Gamma^{-2}\cos(\Gamma u)$ with small fixed $\nu$ and $b=\nu^2/(2n)$. (a) Let $P(x)=(1+|x|^2)^{1/2}$ and
+\[g_1=2dudv-\kappa P\,du^2+\gamma,\quad\gamma=|dx|^2+\Gamma^{-2}dP^2,\qquad\varphi=1+b\,\Gamma^{-2}\cos(\Gamma u)\,w(x),\]
+$w\in C_c^\infty(|x|<3)$, $0\le w\le1$, $w=1$ for $|x|\le2$; $\kappa,b$ small and fixed, $b\ll\kappa$.
+
+\emph{NEC.} For $\varphi^{-2}g_1$ and $g_1$-null $\zeta$,
+\begin{equation}\label{conf}\Ric_{g_2}(\zeta,\zeta)=\Ric_{g_1}(\zeta,\zeta)+(d-2)\varphi^{-1}\nabla^2_{g_1}\varphi(\zeta,\zeta).\end{equation}
+In (b) $\nabla^2\varphi=\varphi''du^2$, so $\Ric_{g_1}=2\nu^2du^2$ and $\Ric_{g_2}=r(u)du^2$ with $r=2\nu^2-n\varphi^{-1}b\cos(\Gamma u)\in[\nu^2,3\nu^2]$.
+In (a) $\gamma$ is the metric of the graph of $P/\Gamma$ in $\R^{n+1}$. This is a strictly convex hypersurface whose second fundamental form is $\Gamma^{-1}D^2P$ up to a factor $1+O(\Gamma^{-2})$. By the Gauss equation, as $n\ge2$, $\Ric(\gamma)\ge0$, and $\Ric(\gamma)\ge c\,\Gamma^{-2}$ for $|x|\le3$. Also $D^2_\gamma P=D^2P/(1+\Gamma^{-2}|\nabla P|^2)>0$, so by \eqref{ppric} $M_1$ satisfies the NEC, with $\Ric_{uu}\ge c\kappa$ for $|x|\le3$.
+A null vector with $du(\zeta)=0$ is a multiple of $\dd_v$, and gives zero. Let $\zeta$ have $du(\zeta)=1$ and $x$-part $\xi$. The only nonzero components of $\nabla^2\varphi$ are $\dd_u^2\varphi+\frac12\langle\nabla_xH,\nabla_x\varphi\rangle_\gamma$, $\dd_u\dd_i\varphi$ and $D^2_{ij}\varphi$. They are at most $Cb$, $Cb\Gamma^{-1}$, $Cb\Gamma^{-2}$ and vanish for $|x|\ge3$. So
+\[\Ric_{g_2}(\zeta,\zeta)\ge c\kappa+c\,\Gamma^{-2}|\xi|^2-Cb\,(1+\Gamma^{-1}|\xi|)^2\ge0\]
+on $|x|\le3$ if $b\ll\kappa$, and outside $g_2=g_1$.
+
+\emph{Class $\B$.} For $M_1$: Lemma~\ref{inB}(a) with $S=\nu\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ on $(x_1,x_2)$ and $S=0$ on the rest, as $S^2=-\nu^2$ ($S$ is antisymmetric, so nearby solutions of $\xi'=S\xi$ rotate and do not separate); and Lemma~\ref{inB}(b). For $M_2$ use $u_2,v_2$. There $H$ becomes $\Gamma^{-2}H$, $S$ becomes $\Gamma^{-1}S$, and $\varphi=1+b\Gamma^{-2}\cos(u_2)w(x)$ has bounded derivatives. So the lemma applies to $g_1$ in these coordinates, and $T_2$ is $\varphi$ times the field it gives. In both cases $\sqrt2\,T_1=N-\dd_v$ and $\sqrt2\,T_2=\varphi(\Gamma^{-1}N-\Gamma\dd_v)$ with the same null vector $N$, $g_1(N,\dd_v)=1$. So the boost is as stated.
+In (b) $x''=H$-force is linear and in (a) $|\nabla_xH|$ is bounded, so null geodesics of $g_1$ are complete. A conformal factor bounded above and below preserves null completeness. In (b) $g_2$ is again a plane wave with smooth bounded profile (put $d\tilde u=\varphi^{-2}du$, $x=\varphi y$ and shift $v$), so it is complete.
+
+\emph{Global hyperbolicity in (a).} It depends only on the conformal class. Along future causal curves $u$ is nondecreasing, and if $u$ is constant the curve runs along $-\dd_v$. So there are no closed causal curves. If $u$ is a parameter, $2v'\le\kappa P-|x'|_\gamma^2$. For a curve from $p$ to $q$ this gives $\int|x'|_\gamma^2\le C(p,q)+\kappa\int P$, and $P\le1+|x|$, so $\int|x'|^2$, $\sup|x|$ and then the variation of $v$ are bounded in terms of $p,q$. (Pieces with $u$ constant only add to the decrease of $v$, which is bounded too.)
+So all causal curves from $p$ to $q$ stay in one compact set and have bounded length, and $J(p,q)$ is compact by the limit curve theorem.
+
+\emph{The causal set.} The order is the same for any set of points. Take a Poisson process of intensity $\rho\,dV_1$ and the cells of both families (chart balls of the $T_1$ and of the $T_2$ structure). $V_2(J)=V_1(J)(1+O(\Gamma^{-2}))$, and $\Gamma^{-2}\rho V\le K^{-2}(\Lambda\rho)^{1/2}V\le CK^{-2}(\Lambda\rho V)^{1/2}$ for $V\le C$. So with $K$ large the change of volume uses a small part of the allowed error \eqref{faith2} below.
+In each cell the count bound with half the constants fails with probability at most $\rho^{-A'}$, $A'\to\infty$ with $A$. A cell of one family meets at most $\Gamma^{C}\le\rho^{Ck}$ cells of the other: with the shift of $v$ from Lemma~\ref{inB}, $h_i$-balls of radius $r\ge1$ have volume at most $Cr^C$, and the two $h$'s differ by at most a factor $\Gamma^{C}$ on a cell. The local lemma and a limit, as in the proofs of F8(a), K2 and P1, give $C$ with
+\begin{equation}\label{faith2}|\#(C\cap J)-\rho V_i(J)|\le\sqrt{\Lambda\rho V_i(J)}+\Lambda\end{equation}
+in all cells of both families.
+
+\emph{No $C^2$ closeness, (a).} Let $\|\Phi^*g_2-g_1\|_{C^2}\le c$ on the ball around $z_0=(u_0,v_0,0)$ and $d(\Phi z,z)\le c$. In a $T_1$-chart both metrics have bounded $C^1$ norms, so $|\dd^2\Phi|\le C(|d\Phi|+|d\Phi|^2)$. If $|d\Phi|=L$ were large at a point, $\Phi$ would move by a fixed amount (independent of $L$) more than the identity over a distance of order $1/L$, which is excluded for small $c$. So $d\Phi$ and $\dd^2\Phi$ are bounded, and by interpolation $d\Phi=1+O(c^{1/2})$. So the $uu$ components of $\Ric_{g_1}$ at $z$ and of $\Ric_{g_2}$ at $\Phi(z)$ differ by at most $Cc^{1/2}$ (all components of both are bounded in the $T_1$ frame). The first changes by at most $Cc^{1/2}$ between $z$ and $\Phi(z)$, while
+$\Ric_{g_2}-\Ric_{g_1}$ at $\Phi(z)$ has $uu$ component $-nb\cos(\Gamma u(\Phi(z)))+O(\Gamma^{-1})$. As $z$ moves over the ball, $u(\Phi(z))$ covers an interval of fixed length, much longer than $1/\Gamma$, and the cosine takes the value 1. For small $c$ this is a contradiction.
+
+\emph{(b).} Let $\Phi$ be any local diffeomorphism on a unit $h_1$-ball $B$ with $\|\Phi^*g_2-g_1\|_{C^2}\le c$. Put $\ell=\Phi^*du$ and $U=u\circ\Phi$, so $\ell=dU$. The Ricci tensors give $|r(U)\,\ell\otimes\ell-2\nu^2du\otimes du|\le Cc$, so
+\begin{equation}\label{ell}\ell=\pm(2\nu^2/r(U))^{1/2}du+O(c^{1/2}).\end{equation}
+By the formula for a conformal change, $\nabla^{g_2}du=2\varphi^{-1}\varphi'du\otimes du=O(\Gamma^{-1})du\otimes du$. So $\ell$ is parallel for $\Phi^*g_2$ up to $C\Gamma^{-1}$, hence for $g_1$ up to $C(c^{1/2}+\Gamma^{-1})$. As $du$ is $g_1$-parallel, $\ell=\mu\,du+O(c^{1/2}+\Gamma^{-1})$ on $B$ with a \emph{constant} $\mu$, and $|\mu|\ge\frac12$ by \eqref{ell}. So $U$ covers an interval of length at least a constant, which contains many periods of $r$, and $r(U)$ takes its maximum and its minimum on $B$. This contradicts \eqref{ell}, in which the coefficient must be $\mu$ up to a small error.
+\end{proof}
+\begin{remark}
+In (a) only maps that move points by at most $c$ in $h_1$ are excluded. If distances are measured in $h_2$, as in Theorem F4, this covers $\Gamma\le c/\ve$. In the frame of $T_2$ both metrics of the theorem are $C\Gamma^{-2}$-close in every $C^m$. So it depends on the frame whether they count as close in $C^2$. An observer at rest in $M_1$ sees radiation of constant intensity where an observer in $M_2$ sees weak, slowly pulsating radiation. With $b\sim\nu^2$ the pulsation is not small compared with the mean. This does not contradict Theorem K11 (``null energy condition on both sides''), which concerns $\Omega$ in $C^0$.
+\end{remark}
+
+\section{A vacuum and a non-vacuum with the same sprinklings}
+Gravitational waves of short wavelength act on average like null radiation (Isaacson; Burnett). A causal set sees the average only. Let $d=4$ (for $d>4$ add flat directions), $E(s)=\bigl(\begin{smallmatrix}\cos s&\sin s\\\sin s&-\cos s\end{smallmatrix}\bigr)$, $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and
+\begin{equation}\label{waves}g_1=2dudv-\nu^2|x|^2du^2+|dx|^2,\qquad g_2=2dudv+\nu\Gamma\,x^{\!\top}\!E(\Gamma u)x\,du^2+|dx|^2 .\end{equation}
+$g_1$ is conformally flat with $\Ric=2\nu^2du^2$. $g_2$ is a circularly polarized gravitational plane wave: $\operatorname{tr}E=0$, so $\Ric(g_2)=0$.
+\begin{lemma}\label{both}
+Both are in $\B$, uniformly in $\Gamma\ge1$ for small $\nu$, with $T_2$ adapted to $u_2=\Gamma u$, $v_2=v/\Gamma$. Both are geodesically complete.
+\end{lemma}
+\begin{proof}
+$g_1$ is as in Theorem~\ref{global}(b). In the boosted coordinates $g_2$ has $A(u_2)=aE(u_2)$, $a=\nu/\Gamma$. Let $R(\theta)$ be the rotation by $\theta$. Then $S=R(\frac{u_2}2)\bigl(\begin{smallmatrix}0&0\\-2a&0\end{smallmatrix}\bigr)R(-\frac{u_2}2)$ solves $S'+S^2=aE$ and is bounded with its derivatives.
+\end{proof}
+\begin{lemma}\label{psi}
+Let $P=1-\frac\nu\Gamma E(\Gamma u)$ and $\Psi(u,V,X)=(u,\;V-\frac14X^{\!\top}(P^2)'X,\;PX)$. Then
+\[\Psi^*g_2=g_1+\tfrac{\nu^3}\Gamma X^{\!\top}\!E(\Gamma u)X\,du^2+\tfrac{2\nu^2}\Gamma(X^{\!\top}\!JdX)\,du+dX^{\!\top}(P^2-1)dX,\qquad dV_{\Psi^*g_2}=(1-\tfrac{\nu^2}{\Gamma^2})\,dV_{g_1},\]
+with $g_1$ written in $(u,V,X)$. So $\Psi^*g_2-g_1$ is $O(\Gamma^{-1})$ in $C^0$ on bounded sets in the frame of $T_1$, and in every $C^m$ in the frame of $T_2$.
+\end{lemma}
+\begin{proof}
+Insert $dx=PdX+P'X\,du$. The cross term is $2X^{\!\top}P'P\,dX\,du$. Its symmetric part $\frac12(P^2)'$ is cancelled by the shift of $v$, and the rest is $X^{\!\top}[P',P]dX\,du$. The $du^2$ term becomes $X^{\!\top}(PAP-\frac12(P''P+PP''))X$, $A=\nu\Gamma E$. Now $P''=\nu\Gamma E=A$ commutes with $P$, so this is $X^{\!\top}AP(P-1)X=-\nu^2X^{\!\top}PX$ because $E^2=1$. Finally $[P',P]=\frac{\nu^2}\Gamma[E',E]=\frac{2\nu^2}{\Gamma}J$ and $\det P=1-\nu^2/\Gamma^2$. (Checked by computer algebra.) In the frame of $T_2$ each $du$ gives a factor $\Gamma^{-1}$, and $E(u_2)$ has bounded derivatives.
+\end{proof}
+
+\begin{theorem}\label{vac}
+For every $R\ge1$ there are $\nu(R),c(R)>0$ and $\rho_1(R)$ with the following property. Let $\rho\ge\rho_1$, $\Gamma\ge\rho^4$, let $D_i\subset M_i$ be the coordinate balls of radius $R$ about the origin in the frame of $T_i$ (identify $M_1$ and $M_2$ by $\Psi$), and let $C$ be a sprinkling of density $\rho$ in the corresponding balls of radius $3R$. With probability at least $1-C(R)\rho^{-1}$ the orders of $M_1$ and $M_2$ on $C$ \emph{agree exactly}, and $C$ is
+$(\rho,A\log\rho)$-faithful in $M_i$ for all small diamonds with endpoints in $D_i$, $i=1,2$. But $M_1$ is filled with radiation of fixed strength, $M_2$ is vacuum, and $\|\Phi^*g_2-g_1\|_{C^2(D_1)}\ge c(R)$ for every local diffeomorphism $\Phi$.
+\end{theorem}
+\begin{proof}
+Take $\nu\le1/(12R)$, so that $\nu U\le\frac12$ for the $u$-differences $U\le6R$ that occur. Points $p=(u,V,X)$, $q=(u+U,V+W,X+Y)$ with $U>0$ satisfy $p\le_iq$ iff $W\le-A_i(p,q)$ (up to equality), where
+\[A_1=\inf\tfrac12\!\int(|X'|^2-\nu^2|X|^2)du,\qquad A_2=\inf\tfrac12\!\int(|X'|^2-\nu^2|X|^2+e(X,X'))du\]
+over paths from $X$ to $X+Y$ in time $U$, and by Lemma~\ref{psi} $|e(X,X')|\le C\Gamma^{-1}(|X|^2+|X'|^2)$. Since $\nu U\le\frac12$, $\int(|X|^2+|X'|^2)\le C(1+\text{action})$, for bounded endpoints. The straight path shows that $A_i\le C(1+|Y|^2/U)$. So
+\begin{equation}\label{thr}|A_1-A_2|\le C\Gamma^{-1}(1+|Y|^2/U).\end{equation}
+All points of $C$ have $|u|\le3R$, $|X|\le3R$, $|V|\le3R\Gamma$. For fixed $p$ the $q$ whose relation to $p$ differs in $M_1$ and $M_2$ have $W$ in an interval of length \eqref{thr} near $-A_1$. As $|W|\le6R\Gamma$ and $A_1\ge c|Y|^2/U-C$, this requires $U\ge c|Y|^2/\Gamma$ (for $\Gamma$ large, constants depending on $R$). So their volume is at most
+\[C\Gamma^{-1}\int_{|Y|\le6R}\int_{c|Y|^2/\Gamma}^{6R}(1+|Y|^2/U)\,dU\,dY\le C\Gamma^{-1}\log\Gamma .\]
+The two balls have volume $CR^4$ together. The expected number of pairs with different relations is at most $C\rho^2\Gamma^{-1}\log\Gamma\le C\rho^{-1}$. Faithfulness follows from the proof of Theorem~4 in each ball. The volumes differ by the relative amount $\Gamma^{-2}$, which is negligible. (Small diamonds with endpoints in $D_i$ stay in the larger ball.) Finally $\Ric(\Phi^*g_2)=0$, while $\Ric(g_1)=2\nu^2du^2$ has fixed size in the frame of $T_1$.
+\end{proof}
+So for each \emph{fixed} radius $R$, the order and the counts in the $R$-balls of both spacetimes do not determine curvature, as $\rho\to\infty$, whatever energy condition is imposed, and not even whether space is empty. The proof of Theorem F4 is local in this sense, so it cannot be repaired without matched frames.
+
+\begin{remark}[Why the vacuum example is stated for finite regions]\label{far}
+For the infinite plane waves, identified by $\Psi$, the orders do not agree: by \eqref{thr} the thresholds differ by about $|Y|^2/\Gamma$, which is not small when $|Y|^2\ge\Gamma$. Plane waves have the homothety $(u,v,x)\mapsto(u,\lambda^2v,\lambda x)$, so an infinite faithful set, looked at from far away, resolves the cones ever better. This suggests that sharing the order on the \emph{whole} of two infinite spacetimes forces exact agreement of their light cones at large distance, and it may restore uniqueness up to a conformal factor. We have not proved this. In Theorem~\ref{global} the pair is exactly
+conformal, so nothing is lost at large distance.
+\end{remark}
+
+\section{What holds for conformal pairs}
+\begin{theorem}[Vacuum]\label{einstein}
+Let $d\ge3$, $M$ connected, $g_2=\Omega^2g_1$, $g_1$ null complete, and
+$\Ric_{g_2}(k,k)\le\Ric_{g_1}(k,k)$ for all null $k$. This holds if $M_1$ satisfies the NEC and $M_2$ is a vacuum with any cosmological constant, and in particular if both are vacua. Then $\Omega$ is constant.
+
+If moreover $M_1,M_2\in\B$ carry a common locally $(\rho,\Lambda)$-faithful $C\subset M$, the boost between $T_1$ and $T_2$ is bounded (by any number), and $h_1$-balls have polynomially bounded volume, then
+\[|\Omega-1|\le C\,\ve^{2/(d+2)}\]
+with $C$ depending only on $d$, $(B_j)$ and the degree of the growth, \emph{not} on the bound for the boost.
+\end{theorem}
+\begin{proof}
+Let $\varphi=\Omega^{-1}>0$. By \eqref{conf}, $\varphi''\le0$ along each null geodesic of $g_1$. These are complete, and a positive concave function on $\R$ is constant. Any two points are joined by finitely many null segments.
+
+For the second part, let $\mathcal D$ be the distance with line element $\min(|\cdot|_{h_1},|\cdot|_{h_2})$, $S_\theta=\{\mathcal D(x,\cdot)<\theta\}$, and $\psi=(1-\mathcal D(x,\cdot)/\theta)_+$, as in the proof of Theorem K11. That proof (Step 3) gives, for $\sigma\le c$ and $\zeta=\ve\sigma^{-d/2}$,
+\[\Bigl|\int\psi\,d\nu-\int\psi\,dV_i\Bigr|\le C(\zeta+\sigma+\sigma/\theta)V_i(S_{2\theta}),\qquad i=1,2,\]
+and here $\theta$ may be \emph{large}. As $\Omega$ is constant, $|\Omega^d-1|\int\psi\,dV_1\le C(1+\Omega^d)(\zeta+\sigma+\sigma/\theta)V_1(S_{2\theta})$. A boost bounded by $\beta$ gives $\mathcal D\ge c\beta^{-1}d_{h_1}$, so $V_1(S_\theta)\le C(\beta\theta)^N$. So for some arbitrarily large $\theta$, $V_1(S_{2\theta})\le4^{N+1}V_1(S_{\theta/2})\le2\cdot4^{N+1}\int\psi\,dV_1$, whatever $\beta$ is. Let $\theta\to\infty$ along such values and take $\sigma=\ve^{2/(d+2)}$. This gives $|\Omega^d-1|\le C(1+\Omega^d)\,\ve^{2/(d+2)}$, and hence the claim.
+\end{proof}
+So two different null complete vacua are never hidden from each other by a conformal factor. In Theorem~\ref{global} neither spacetime is vacuum, and by Theorem~\ref{einstein} this is necessary.
+
+\begin{proposition}[$C^1$, but not $C^2$]\label{c1}
+Under the hypotheses of Theorem K11 (conformal pair, NEC on both sides), let $\kappa=\sup|\Omega-1|\le C\ve^{1/(d+1)-\delta}$. Then $|d\Omega|_{h_1}+|d\Omega|_{h_2}\le C\kappa^{1/2}$. The second derivatives need not be small.
+\end{proposition}
+\begin{proof}
+Let $k$ be null at $x$ with $-g_2(k,T_2)=1$. By Step 1 of that proof, $\varphi=\Omega^{-1}$ satisfies $\varphi''\le C$ for $|\lambda|\le c$ along the $g_1$-geodesic of $k$. With $\lambda=-\operatorname{sgn}(\varphi'(0))\kappa^{1/2}$, $1-2\kappa\le\varphi(\lambda)\le1+2\kappa-|\varphi'(0)|\kappa^{1/2}+C\kappa$. So $|\varphi'(0)|\le C\kappa^{1/2}$. Such $k$ span the tangent space uniformly for $h_2$. Exchange the roles for $h_1$. The last sentence is Theorem~\ref{global}, in the frame of $T_1$.
+\end{proof}
+
+\section{What holds without conformality}
+For a null geodesic with tangent $k$ let $\tide_k$ be the tidal operator $X\mapsto R(X,k)k$ on $k^\perp/k$. Its trace is $\Ric(k,k)$. Let $\mathcal N$ be the class of $(M,g,T)\in\B$ ($d\ge3$) that satisfy the NEC and are uniformly null complete: a null geodesic segment of $h$-length $H$ starting or ending at $x$, $g(k,T)=-1$ at $x$, has affine length at least $\mathcal A(H)\to\infty$ (condition (iii) of Definition P6).
+
+\begin{lemma}\label{line}
+Let $\gamma$ be a complete null geodesic without conjugate points in a spacetime with the NEC. Then $\tide_k=0$ along $\gamma$.
+\end{lemma}
+\begin{proof}
+As in the proof of Theorem P7, there is a Lagrange tensor along $\gamma$, nonsingular everywhere. Its logarithmic derivative $B$ is symmetric and solves $B'+B^2+\tide_k=0$ on $\R$. Taking traces, $\vartheta'\le-\vartheta^2/(d-2)-|\sigma|^2-\Ric(k,k)$, where $\vartheta$ is the trace and $\sigma$ the trace-free part of $B$. So $\vartheta\equiv0$, since otherwise it becomes infinite. Then $\sigma\equiv0$, so $B\equiv0$ and $\tide_k\equiv0$.
+\end{proof}
+So plane waves are not a source of unmatched frames in the direction in which they act. In a homogeneous plane wave with the NEC the only light rays that can be null lines are its own rays $\dd_v$, and along those there is no tide.
+
+\begin{theorem}[Tidal forces on every light ray]\label{generic}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$. Let $M_2\in\mathcal N$, and suppose that every null geodesic segment of $h_2$-length $H_1$ contains a point with $|\tide_k|\ge\theta_0\,g(k,T_2)^2$. Then the conclusion of Theorem F4 holds, for $\ve\le\ve_*$ depending only on $d,(B_j),\mathcal A,H_1,\theta_0,m,\delta$.
+\end{theorem}
+\begin{proof}
+The proof of Theorem P7 applies word for word: if long causal curves without good pairs around them existed, a limit would contain a complete achronal null geodesic in a spacetime of the same class. By Lemma~\ref{line} $\tide_k=0$ on it. But the condition on $\tide_k$ passes to the limit.
+\end{proof}
+Theorem P7 required $\Ric(k,k)\ge\theta$; here curvature without matter is enough. By Proposition P8 a globally hyperbolic $M_2$ of this kind is spatially closed. \emph{We do not know a vacuum spacetime that satisfies the hypothesis}, and a globally hyperbolic one with infinite space cannot. So this does not settle the infinite case. It says where the difficulty is, and so does the next statement, which has no curvature hypothesis.
+
+\begin{proposition}[Unmatched places are tide-free]\label{dich}
+Let $M_1\in\B$, $M_2\in\mathcal N$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$. For $\eta,H>0$ there are $r,u_0,\ve_*>0$, depending only on these and on the class, such that for $\ve\le\ve_*$ and every $c\in C$ at least one of the following holds.
+\begin{itemize}
+\item[(i)] There is $b'\succ c$ or $a'\prec c$ within $h_1$-distance $r$ of $c$ in $M_1$ such that the pair is good in both spacetimes and has volume at least $u_0$. So (Proposition F9) there is a diffeomorphism between fixed regions next to $f_1c$ and $f_2c$ which is $C_*\ve^{1-\delta}$-close to an isometry in $C^m$.
+\item[(ii)] There is a null geodesic through $f_2c$, of $h_2$-length at least $H$ on each side, with $|\tide_k|\le\eta$ along it, where $g(k,T_2)=-1$ at $f_2c$.
+\end{itemize}
+If both spacetimes are in $\mathcal N$ the same holds with the roles exchanged.
+\end{proposition}
+\begin{proof}
+Let $a,b\in C$ have $f_1$-images near $\psi_x(\mp re_0)$, $x=f_1c$. $[a,b]$ has at most $C\rho r^d$ elements. So $J_2(f_2a,f_2b)$ contains no good pair with $\tau\ge\tau_0$, if $r\le c\tau_0$ and $\ve$ is small. If all causal curves from $f_2c$ to $f_2b$ have $h_2$-length at most $H'$, then the vertical-gap claim in the proof of Theorem F6(2) (whose constants depend only on $d,(B_j),H',r$, and which uses only the counts) gives $\psi_{f_2c}(u_0'e_0)\le f_2b$. An element $b'$ with image near $\psi_{f_2c}(\frac{u_0'}2e_0)$ has $c\prec b'\prec b$. So $f_1b'\in J_1(f_1c,f_1b)$, and the pair $(c,b')$ is good in both spacetimes. Its volumes are nearly equal by the counts, so (i) holds. The same applies to $a$.
+
+Otherwise there is a causal curve in $J_2(f_2a,f_2b)$ through $f_2c$, of length at least $H'$ on each side. Suppose that (ii) failed for a sequence with $\tau_0\to0$, $H'\to\infty$. As in the proof of Theorem P7, pointed limits at $f_2c$ give an achronal, complete null geodesic through the base point in a spacetime of $\mathcal N$. By Lemma~\ref{line} $\tide_k=0$ along it. By smooth convergence, nearby null geodesics through $f_2c$ satisfy (ii), a contradiction.
+\end{proof}
+In Theorems~\ref{global} and \ref{vac} the tide-free rays are the lines along $\dd_v$ in $M_1$, and in $M_2$ those in the opposite direction, where the tidal force is $O(\Gamma^{-1})$ or less in the $T_2$ frame.
+
+\section{What is open, and the statement to aim for}
+Theorem~\ref{global} refutes the hope that the null energy condition on both sides, with completeness, restores the conclusion of Theorem F4. What it does not touch, and what the results above suggest, is:
+
+\medskip\noindent\emph{Question.} Let $d\ge3$ and let $M_1,M_2\in\mathcal N$ share a locally $(\rho,A\log\rho)$-faithful $C$. Is there a diffeomorphism $\Phi$ with $(1+\omega)^{-1}g_1(X,X)\le g_2(\Phi_*X,\Phi_*X)\le(1+\omega)g_1(X,X)$ for all $X$ timelike with bounded boost relative to $T_1$ or to $\Phi^*T_2$, $\omega\to0$ as $\rho\to\infty$? If both are vacuum, does this hold in $C^2$?
+
+\medskip
+For exactly conformal pairs the answers are yes (Theorems K11 and \ref{einstein}, with the growth conditions stated there). In general two steps are missing: that the shared order makes the pair nearly conformal when the boost is large, and that the arguments for the conformal factor survive an error that is small only in $C^0$. The second is a real difficulty, because Theorem~\ref{vac} shows that curvature is not continuous in the relevant limit. For two vacua there is a reason for optimism: the mechanism of Theorem~\ref{vac} always leaves a positive average energy in the spacetime that sees the short waves as smooth, so that one is not vacuum. This is a heuristic remark, not a proof.
+We also do not know whether Theorem~\ref{global} holds in $d=3$. For $d=2$ the null energy condition is empty and Theorem K2 applies.
+
+\section{Checks}
+\texttt{check\_energy.py}, output in \texttt{results.txt}. (1) Computer algebra confirms $\Ric(g_2)=0$, $\Ric(g_1)=2\nu^2du^2$, the formula of Lemma~\ref{psi}, and $S'+S^2=aE$. (2) It confirms the Ricci tensor in Theorem~\ref{global}(b). (3) For the metric of Theorem~\ref{global}(a) in $d=4$ (with $\kappa=1$ and a Gaussian in place of the cutoff $w$, so this tests the mechanism and not the exact metric), 1500 random points with $|x|\le2.5$ and random null vectors for each value: the smallest $\Ric(\zeta,\zeta)/(1+|\xi|/\Gamma)^2$ is positive ($0.013$ to $0.018$) for $b=0.005$ and $\Gamma=10,10^2,10^3$, and negative for $b=1$. So $b$ must be small, as in the proof.
+(4) For $\nu=\frac14$ the ratio of the two sides of \eqref{thr}, without the constant, was at most $0.25$ over 3000 random pairs for each $\Gamma$ from $10$ to $10^4$.
+
+\paragraph{Status.} An AI referee read this note (report 13) and found no error except a sign in Lemma~\ref{psi}, now corrected. No human has checked it. To check first: the NEC estimate and the local lemma in Theorem~\ref{global}; the estimate \eqref{thr}; the claim that the vertical gap argument of F6(2) can be used one side at a time (Proposition~\ref{dich}). Theorems~\ref{global}, \ref{vac} and the first half of \ref{einstein} do not depend on Theorem~9 of the paper. Theorem~\ref{generic} and Proposition~\ref{dich} do.
+\end{document}

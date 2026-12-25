@@ -1,0 +1,19 @@
+(1) vacuum wave against null radiation
+ Ric(g2)=0: True
+ Ric(g1): [[2*nu**2, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+ pulled-back metric as claimed: True  [P',P] = [[0, -2*nu**2/Gamma], [2*nu**2/Gamma, 0]]
+ S'+S^2=aE(u): True
+(2) conformal pair: Ricci of phi(u)^-2 g1
+ only R_uu: True  R_uu-(2nu^2+2phi''/phi)= 0
+(3) globally hyperbolic pair, d=4: min over points and null directions of Ric(g2)(k,k)/(1+|xi|/Gamma)^2
+  Gamma=    10 b=0.005: min +0.0172
+  Gamma=    10 b=1.0: min -1.1918
+  Gamma=   100 b=0.005: min +0.0179
+  Gamma=   100 b=1.0: min -1.1600
+  Gamma=  1000 b=0.005: min +0.0126
+  Gamma=  1000 b=1.0: min -1.3230
+(4) causal thresholds of the vacuum wave and of null radiation, nu=1/4, |u|<=1, |X|<=1
+  Gamma=     10: max Gamma|A1-A2|/(1+|dX|^2/U) = 0.2472
+  Gamma=    100: max Gamma|A1-A2|/(1+|dX|^2/U) = 0.2486
+  Gamma=   1000: max Gamma|A1-A2|/(1+|dX|^2/U) = 0.2353
+  Gamma=  10000: max Gamma|A1-A2|/(1+|dX|^2/U) = 0.0446

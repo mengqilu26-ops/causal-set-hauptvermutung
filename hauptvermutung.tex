@@ -695,6 +695,12 @@ Let $Y$ be an ordered measure space, for example a causal set with the measure $
 \end{theorem}
 Precise statements and proofs are in \texttt{notes/approximation.tex}. (a) and (b) are not exact converses, since a power of $w$ is lost. The conditions use order and counts only, so they can be tested on a causal set. A quick necessary test is that a certain matrix of counts has rank $d$ up to a small error. For (a) one must assume comparable frames, as in Theorem~\ref{thm:global}.
 
+\section{Energy conditions}\label{sec:energy}
+\begin{theorem}[Hidden radiation]\label{thm:radiation}
+Let $d\ge4$. For all large $\rho$ there are two geodesically complete spacetimes in $\mathcal B$ (uniformly in $\rho$) that satisfy the null energy condition and share an infinite causal set, locally $(\rho,A\log\rho)$-faithful in both with the same order, such that $\|\Phi^*g_2-g_1\|_{C^2}\ge c$ on every unit ball of $M_1$ for every local diffeomorphism $\Phi$, $c>0$ independent of $\rho$. The two metrics are conformal with factor $1+O(\Gamma^{-2})$, where $\Gamma\ge K(\rho/\Lambda)^{1/4}$ is the boost between the frames. There are also globally hyperbolic, null complete pairs, for which the bound holds for maps $\Phi$ that move points by at most $c$ in $M_1$.
+\end{theorem}
+The proof is in \texttt{notes/energy.tex}. Volumes and proper times nearly agree, so only the curvature is hidden: null radiation that is steady in one spacetime and pulsates in the other, with the same average. The note also shows that on balls of any fixed radius a vacuum plane wave and a conformally flat spacetime with radiation share ordinary sprinklings, that a conformal pair is homothetic if one member is null complete with the null energy condition and the other is vacuum, and that matching is automatic if $M_2$ satisfies these two conditions and every light ray meets a tidal force of fixed size within a bounded length.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -716,12 +722,12 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \begin{enumerate}
 \item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$. By Theorem~\ref{thm:delta} some loss is unavoidable. For analytic bounds Theorem~\ref{thm:analytic} gives the exact loss.
 \item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
-\item For complete spacetimes at fixed density we need the frames to be matched (Theorem~\ref{thm:global}), which can fail (Theorem~\ref{thm:hidden}). Whether closeness holds without it when both spacetimes satisfy the null energy condition, in particular in vacuum, is open. Exact uniqueness is false there (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
+\item For complete spacetimes at fixed density we need the frames to be matched (Theorem~\ref{thm:global}), which can fail (Theorem~\ref{thm:hidden}). If both spacetimes satisfy the null energy condition, closeness in $C^2$ can still fail (Theorem~\ref{thm:radiation}). Closeness in $C^0$, and the case of two vacuum spacetimes, are open. Exact uniqueness is false there (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:exist} and Sections~\ref{sec:errors}--\ref{sec:approx} were added later.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:radiation} and Sections~\ref{sec:errors}--\ref{sec:energy} were added later.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
