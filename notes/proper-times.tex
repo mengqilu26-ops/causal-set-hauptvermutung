@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{T\arabic{theorem}}\renewcommand{\theequation}{T\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\E}{\mathbb E}\newcommand{\N}{\mathcal N}\newcommand{\D}{\mathcal D}
+\title{Must volumes and proper times agree when two infinite spacetimes share a causal set?}
+\author{Companion to \texttt{fixed-density} (F), \texttt{frames-counterexample} (K), \texttt{frames-proof} (P),\\ \texttt{energy} (N), \texttt{conformal} (Q). Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let one causal set be embedded faithfully, at one finite density, in two infinite spacetimes of bounded geometry, with no condition on their rest frames. Curvatures can then differ by a fixed amount. Must at least volumes and proper times agree up to a small relative error? \emph{No.} Theorem K2(ii) already contains a fixed percentage error. We show that the error can be any factor: for every $M$ there is a pair, one of them Minkowski space, whose proper times differ by a factor $M$ in one region and $1/M$ in another, with bounds on the geometry that do not depend on $M$. For arbitrarily long durations the proper times still differ by the factor $M$, while volumes of large diamonds agree (Theorem~\ref{no}).
+What is true:
+(1) with no other condition, the volumes of regions that are thick in both rest frames agree (Theorem~\ref{coarse});
+(2) if both spacetimes satisfy the null energy condition and are nearly conformal, with an error that is small in $C^0$, bounded first derivatives and an upper bound on null Ricci curvatures in both frames (large tidal curvature is allowed), volumes and proper times agree at every boost up to any fixed power of $1/\ve$ (Theorem~\ref{nec}). This removes one of the two gaps named in \texttt{energy};
+(3) if one partner is Minkowski space, $d\ge3$, and the other obeys the null energy condition and is uniformly null complete, the other is nearly flat \emph{in every $C^m$}, at every boost, given one seed diamond (Theorem~\ref{mink}). This uses Theorem Q6, and has no rate. It fixes proper times up to a local factor that is 1 near the seed and drifts slowly.
+Open: near conformality for two general spacetimes with null energy, and the drift in (3).
+\end{abstract}
+
+\section{Setting}
+Notation is that of the companion notes: the class $\B$ of $(M,g,T)$ of uniformly bounded geometry, $d=\dim M$, $h=g+2T^\flat\otimes T^\flat$, good pairs, local $(\rho,\Lambda)$-faithfulness (F2), $\ve=(\Lambda/\rho)^{1/2}$, $s=\ve^{2/d}$. NEC means $\Ric(k,k)\ge0$ for null $k$. $\N\subset\B$ ($d\ge3$) is the class of note N: NEC and uniform null completeness. $V_i$, $\tau_i$ are volume and Lorentzian distance in $M_i$, $f_i:C\to M_i$ the embeddings. For $\varphi>0$ and a $g$-null vector $k$,
+\begin{equation}\label{conf}\Ric_{\varphi^{-2}g}(k,k)=\Ric_g(k,k)+(d-2)\varphi^{-1}\nabla^2_g\varphi(k,k).\end{equation}
+\emph{The question.} Is there $\omega(\ve)\to0$, depending only on the constants of $\B$, with $|V_2/V_1-1|\le\omega$ and $|\tau_2/\tau_1-1|\le\omega$ for all pairs in $C$ that are good and of fixed size in one of the spacetimes?
+
+\section{No: any factor is possible, at all durations}
+\begin{theorem}\label{no}
+Let $d\ge2$, $k\ge1$, $M\ge1$. There are $M_1=(\R^d,\Omega^2\eta,\Omega^{-1}\dd_t)$, $\Omega=\Omega(x^1)$ periodic, and numbers $A,K,T_0,\rho_1$ such that for $\rho\ge\rho_1$, $\Lambda=A\log\rho$ and $\gamma\in[K(\rho/\Lambda)^{2/d},\rho^k]$ some infinite $C\subset\R^d$, with the order of $\eta$, is locally $(\rho,\Lambda)$-faithful in $M_1$ and in $M_2=(\R^d,\eta,T_2)$, $T_2$ of boost $\gamma$ along $x^1$ relative to $\dd_t$. Both spacetimes are complete and globally hyperbolic and lie in $\B$, with constants $B_j$ \emph{that do not depend on $M,\rho,\gamma$}. Moreover:
+\begin{itemize}
+\item[(a)] There are slabs $S_\pm=\{|x^1-x_\pm|\le w\}$, $w\ge1$, and numbers $\Omega_+\ge M$, $\Omega_-\le M^{-1}$ such that all $c\prec c'$ in $C$ with $J(c,c')\subset S_\pm$ have $\tau_1=\Omega_\pm\,\tau_2$, $V_1=\Omega_\pm^d\,V_2$.
+\item[(b)] If $c'-c=(t,y)$ with $t\ge T_0$, $|y|\le1$, then $\tau_1(c,c')\ge\frac12M\,\tau_2(c,c')$, but $|V_1/V_2-1|\le T_0/t$.
+\end{itemize}
+Pairs of all these kinds exist. The numbers $K,T_0,\rho_1$ and the period of $\Omega$ depend on $M$. As $\rho\to\infty$ is allowed for each $M$, small $\ve$ does not help. So no function of the constants of $\B$ bounds the ratio of proper times, and no rescaling of one metric helps.
+\end{theorem}
+\begin{proof}
+\emph{The factor.} Let $s=\int\Omega\,dx^1$ be proper length along $x^1$. Fix a smooth 1-periodic $\chi$ with values in $[0,1]$, $\chi=0$ on $[0,\frac13]$, $\chi=1$ on $[\frac12,\frac56]$, monotone in between. Put $\Omega=\kappa m^{2\chi(s/P)}$. The mean of $\Omega^d$ over $x^1$ is $\int\Omega^{d-1}ds/\int\Omega^{-1}ds$ over a period, which for $m\ge1$ lies between constants (depending on $d$) times $\kappa^dm^{2d-2}$. Choose $\kappa$ so that the mean is 1. Then $\Omega_-:=\min\Omega=\kappa\sim m^{-2+2/d}$ and $\Omega_+:=\max\Omega=\kappa m^2\sim m^{2/d}$. Take $m$ so large that $\Omega_+\ge M$ and $\Omega_-\le1/M$. For $d=2$ and $\chi$ with the symmetry $\chi(s)=1-\chi(s+\frac12)$ one gets exactly $m^{\pm1}$. In the chart $z\mapsto x+\Omega(x)^{-1}z$ the metric is $(\Omega(\cdot)/\Omega(x))^2\eta$, and
+its derivatives are bounded by those of $\log\Omega$ with respect to $s$, which are at most $C_j(m)P^{-j}$. So for large $P=P(m)$ $M_1$ lies in a \emph{fixed} class $\B$. The values $\Omega_\pm$ are taken on slabs of $x^1$-width $\ge P/(3\Omega_+)$, which is large. $\Omega$ is bounded above and below, so $M_1$ is globally hyperbolic. It is complete, because geodesics have conserved momenta for $\dd_t$ and $\dd_{x^\perp}$, which bound their velocity.
+
+\emph{Counts.} Let $f=\Omega^d=1+\sum_{n\ne0}a_ne^{2\pi inx^1/L}$, $L$ the period in $x^1$, $\sum|a_n|<\infty$. Let $J$ be a diamond in a chart cell of $M_2$. By the wave lemma and (K3) (size $\tau\le16r_0\chi/\gamma$ of $J$, spatial frequency $\ge2\pi|n|\chi/L$ of the $n$th mode in its rest frame, $\chi^2=1+(w^1)^2$)
+\[|V_1(J)-V_2(J)|\le C\sum_{n\ne0}|a_n|\Bigl(\frac{\tau L}{|n|\chi}\Bigr)^{d/2}\le C_M\gamma^{-d/2}\le\frac{\Lambda}{4\rho}\]
+if $K=K(M)$ is large. The rest is the proof of Theorem K2 with constants depending on $M$. Take a Poisson process of intensity $\rho f\,dx$, whose mean is exactly $\rho V_1$. A chart cell of $M_1$ is contained in a ball of radius $\Omega_-^{-1}$ of $\R^d$ and contains one of radius $c\,\Omega_+^{-1}$. So a cell of one family meets at most $C_M\gamma\le\rho^{k+1}$ cells of the other. In each cell the count bound with half the constants fails with probability at most $\rho^{-A'}$, $A'\to\infty$ with $A$. The local lemma and a limit give $C$. The order is exact because the metrics are conformal.
+
+(a) $\Omega$ is constant on $S_\pm$. (b) From $c$ go to the nearest point of the crest slab $S_+$ with coordinate speed $\frac12$, stay there, and return in time for $c'$. This costs time at most $C_M$, so $\tau_1\ge\Omega_+(t-C_M)$, and $\tau_2\le t$. For the volume let $F''=f-1$ with $F$ periodic. The sections of $J$ by $x^1=$ const have a volume which, as a function of $x^1$, has total variation at most $Ct^{d-1}$. Integrating by parts once, $|V_1-V_2|\le C_Mt^{d-1}$. Such elements exist by faithfulness in $M_1$, whose elements are $C_Ms$-dense in $\R^d$.
+\end{proof}
+\begin{remark}\label{half}
+By Propositions K7 and P4 a fixed percentage error is possible even if the two spacetimes, frames and embeddings coincide on a half space ($d\ge3$). For $d=2$ the NEC is empty, so no energy condition of this kind can help there.
+\end{remark}
+
+\subsection*{The known counterexamples against the question}
+\begin{center}\small\begin{tabular}{p{0.36\textwidth}p{0.56\textwidth}}
+Example&Volumes and proper times of pairs of unit size\\\hline
+K2 = P1 (wave factor), K7 = P4 (half space)&\textbf{differ by a fixed percentage}; long durations too, volumes of large diamonds agree\\
+Theorem~\ref{no}&\textbf{differ by any factor}\\
+N2 (null energy on both sides)&agree up to $C\Gamma^{-2}$\\
+N6 (vacuum wave and radiation, finite regions)&agree up to $C\Gamma^{-1}$, by Lemma N5\\
+Q1 (hidden Weyl curvature, finite pieces, $d\ge4$)&\textbf{proper times differ by a fixed percentage}, although the volume elements are equal (see below)\\
+F8(c), lattices (note \texttt{lattice}), drift (E9)&agree up to a relative error $C\ve$; absolute errors are unbounded\\
+\end{tabular}\end{center}
+For Q1: $\tau_2^2=\Delta U\Delta V-\Delta X^{\!\top}\bar G\,\Delta X$ up to $O(\Gamma^{-1})$ on the unit cube of $M_1$, while $g_1=\varpi^2(-dUdV+\bar G)$, with $\varpi=(\det\bar G)^{-1/2d}$ chosen to make the volume elements equal. As $\bar G^{-1}$ is the mean of $G^{-1}$ and $\det G=1$, $\det\bar G<1$. So $\tau_1/\tau_2\to\varpi>1$. In $d=4$, $\varpi=I_0(1)^{1/4}=1.061$. Equal volumes and equal order on such a region do not give equal proper times.
+
+So every known example in which the weaker statement fails violates the NEC in one partner, and both examples that satisfy the NEC on both sides respect it.
+
+\begin{remark}[The two sides are not alike]\label{side}
+Let $M_1=(\R^d,\eta)$ and $M_2=(\R^d,f^{2/d}\eta)$, with $T_i$ parallel to constant unit vectors $e_i$ of any relative boost, $f$ bounded above and below and with derivative at most $K$ in the frame of $e_2$. Let $C$ be locally faithful in both. Then for diamonds $J$ at rest for $e_1$ of size $\theta=\ve^{2/(d+2)}$, $|V_2(J)/V_1(J)-1|\le C\theta$. \emph{So volumes agree for the diamonds that are good on the flat side}, and in Theorem~\ref{no} they fail only for those at rest in the curved one.
+\emph{Proof.} Let $A_i$ be the average over a diamond of size $\theta$ at rest for $e_i$, a convolution, and $\nu=\rho^{-1}\sum_C\delta_c$. The counts give $A_1\nu=1+O(\theta)$ and $A_2\nu=A_2f+O(\theta)=f+O(\theta)$. So $A_1f=A_1A_2\nu+O(\theta)=A_2A_1\nu+O(\theta)=1+O(\theta)$. $\square$
+
+Proper times fail even there. If $f=f(\gamma u)$ in the limit of large boost, $u=t-x^1$, then maximizing $\int f^{1/d}(\gamma u)\sqrt{v'}\,du$ over $v(u)$ with fixed ends gives, by the Cauchy--Schwarz inequality,
+\[\tau_2/\tau_1\to\bigl(\operatorname{mean}f^{2/d}\bigr)^{1/2},\]
+which is less than 1 for $d\ge3$ and non-constant $f$, as $\operatorname{mean}f=1$. For $f=1+a\cos$ it is $1-\frac{(d-2)a^2}{4d^2}+O(a^3)$. So for $d\ge3$ equal volumes in unboosted diamonds do not give equal proper times.
+\end{remark}
+
+\section{Always true: volumes of regions that are thick in both frames}
+\begin{theorem}\label{coarse}
+Let $M_1,M_2\in\B$ carry locally $(\rho,\Lambda)$-faithful embeddings of $C$. Let $a\prec b$ in $C$ and suppose that $J_i=J_i(f_ia,f_ib)$ has finite volume. Let $\beta_i$ be the volume of the $h_i$-neighbourhood of radius $C\sigma$ of $\dd J_i$, divided by $V_i(J_i)$, with $\sigma=\ve^{2/(d+2)}$. If $\beta_i$ and $\sigma$ are small, then
+\[\Bigl|\frac{V_2(J_2)}{V_1(J_1)}-1\Bigr|\le C(\sigma+\beta_1+\beta_2).\]
+\end{theorem}
+\begin{proof}
+Drop $i$. Let $\nu=\rho^{-1}\sum_{c}\delta_{f(c)}$ and let $D(y)$ be the diamond with centre $y$ and axis $\sigma T$ in the chart at $y$. By (F2) $\nu(D(y))=V(D(y))(1+O(\zeta))$, $\zeta=\ve\sigma^{-d/2}=\sigma$. Integrate over $y\in J$ and exchange the integrals. The sets $D(y)$ and $\{y:z\in D(y)\}$ have equal volume up to a factor $1+O(\sigma)$, and $D(y)$ is on one side of $\dd J$ unless $y$ is within $C\sigma$ of it. So $|\nu(J)-V(J)|\le C(\sigma+\beta)V(J)$. As $f$ preserves the order, $\nu(J_i)=\rho^{-1}\#[a,b]$ for both $i$. (The elements within $C\sigma$ of $\dd J$ number at most $C\rho$ times the volume of a slightly larger neighbourhood.)
+\end{proof}
+For a flat diamond of proper time $\tau$ and boost $\chi$ relative to $T$, $\beta\le C\sigma\chi/\tau$. So volumes always agree for pairs with $\tau\gg\sigma\chi_i$ in both spacetimes. There is no such statement for proper times, by Theorem~\ref{no}(b). In this sense volume is the more robust quantity.
+
+\section{Null energy on both sides, nearly conformal pairs}
+In this section $M_1$ and $M_2$ are identified by a diffeomorphism, so $g_1,g_2$ live on one manifold. Suppose
+\begin{equation}\label{near} g_2=\Omega^2(g_1+e),\qquad \hat g:=g_1+e,\quad\check g:=\Omega^2g_1=g_2-\Omega^2e .\end{equation}
+Let $\D(x,y)$ be the infimum of $\int\min(|\dot c|_{h_1},|\dot c|_{h_2})$ over curves from $x$ to $y$ (as in the proof of Theorem K11).
+
+\begin{theorem}[Two-sided Lipschitz bound]\label{lip}
+Let $d\ge2$, $M_1,M_2\in\B$ as in \eqref{near} with $|e|_{h_1}\le\eta$ small and $|d\log\Omega|_{h_1},|d\log\Omega|_{h_2}\le K$. Let $C$ be locally $(\rho,\Lambda)$-faithful in both, with $\D(f_1c,f_2c)\le\ve^{2/(d+1)}$ for all $c$. Assume $h_1\le\ve^{-2N}h_2$, and that $h_1$-balls of radius $r\ge1$ have volume at most $Nr^N$. Then for $\delta>0$ and $\ve\le\ve_*$
+\[|\Omega-1|\le C\bigl(\eta+\ve^{\frac1{d+1}-\delta}\bigr)\quad\text{everywhere,}\]
+$C,\ve_*$ depending only on $d,(B_j),K,N,\delta$. There is no other condition on the relative boost, but $C$ and $\ve_*$ depend on the power $N$.
+\end{theorem}
+\begin{proof}
+This is the proof of Theorem K11 from its Step 2 on; we list the changes. $\log\Omega$ is $K$-Lipschitz for $\D$. $dV_2=\Omega^d(1+O(\eta))\,dV_1$. Let $S_\theta=\{\D(x,\cdot)<\theta\}$, $\theta\le1$, and $\psi=(1-\D(x,\cdot)/\theta)_+$, which is $\theta^{-1}$-Lipschitz for $h_1$ and $h_2$. The number of elements with either image in the support of $\psi$ is at most $C\rho V_1(S_{2\theta})$, by covering with diamonds. With $\nu_i=\rho^{-1}\sum\delta_{f_ic}$, $\sigma=c\,\theta^2$ and $\zeta=\ve\sigma^{-d/2}\le1$, averaging over diamonds of size $\sigma$ in $M_i$ gives
+\[\Bigl|\int\psi\,d\nu_i-\int\psi\,dV_i\Bigr|\le C(\zeta+\sigma/\theta)V_i(S_{2\theta}),\qquad \Bigl|\int\psi\,d\nu_1-\int\psi\,d\nu_2\Bigr|\le C\,\frac{\ve^{2/(d+1)}}\theta\,V_1(S_{2\theta}).\]
+On $S_{2\theta}$, $\Omega=\Omega(x)(1+O(\theta))$. So
+\[|\Omega(x)^d-1|\int\psi\,dV_1\le C\,(1+\Omega(x)^d)\,\bigl(\eta+\theta+\ve\theta^{-d}+\ve^{2/(d+1)}\theta^{-1}\bigr)V_1(S_{2\theta}).\]
+$S_\theta$ contains the $h_1$-ball of radius $\theta$ and lies in one of radius $\ve^{-N}$. So among the scales $\theta_j=4^{-j}\ve^{1/(d+1)}\ge\ve^{1/(d+1)+\delta'}$ there is one with $V_1(S_{2\theta})\le C(\delta')V_1(S_{\theta/2})\le2C(\delta')\int\psi\,dV_1$, by multiplying the ratios. For this $\theta$ the bracket is at most $\eta+C\ve^{1/(d+1)-d\delta'}$.
+\end{proof}
+In Theorem~\ref{no} $\log\Omega$ is Lipschitz for $h_1$ but not for $h_2$. So the two-sided bound is needed, and it is the only thing that fails there.
+
+\begin{theorem}[Null energy condition]\label{nec}
+Let $d\ge3$ and let $M_1,M_2\in\B$ both satisfy the NEC and \eqref{near}, $\Omega\in[D^{-1},D]$. Suppose that in the charts and unit frames of $T_1$
+\begin{equation}\label{h1}|e|\le\eta\ (\text{small}),\qquad|\dd e|\le K,\qquad\Ric_{\hat g}(k,k)\le K|k|^2\text{ for $\hat g$-null }k,\end{equation}
+and that the same holds in those of $T_2$, with $\Omega^2e$ in place of $e$ and $\check g$ in place of $\hat g$. Then $\log\Omega$ is $C$-Lipschitz for $h_1$ and for $h_2$. So with the assumptions of Theorem~\ref{lip} on $C$, growth and $N$,
+\[|\Omega-1|\le\omega:=C(\eta+\ve^{1/(d+1)-\delta}).\]
+Hence $V_2(S)=(1+O(\omega))V_1(S)$ for every measurable $S$. Any causal curve whose unit tangent has boost at most $\Gamma_0$ relative to $T_1$ or to $T_2$ has proper times in $M_1$ and $M_2$ that agree up to a factor $1+O(\Gamma_0^2\,\omega)$, whatever its duration.
+\end{theorem}
+\begin{proof}
+Let $\varphi=\Omega^{-1}$, so $g_2=\varphi^{-2}\hat g$. By \eqref{conf} and the NEC of $g_2$, $\nabla_{\hat g}^2\varphi(k,k)\ge-(d-2)^{-1}\varphi\,\Ric_{\hat g}(k,k)\ge-C|k|^2$ for $\hat g$-null $k$. Let $|k|_{h_1}=1$ at $x$. As the Christoffel symbols of $\hat g$ are bounded in the chart, its geodesic with tangent $k$ satisfies $\frac12\le|k|\le2$ for affine parameter $|\lambda|\le c$. So $\varphi''\ge-C$ there, and $0<\varphi\le D$. With $\lambda=\pm c$ in $D\ge\varphi(\lambda)\ge\varphi(0)+\varphi'(0)\lambda-C\lambda^2$ we get $|\varphi'(0)|\le C$. The $\hat g$-null vectors span the tangent space uniformly. So $|d\log\Omega|_{h_1}\le C$.
+For $h_2$ write $g_1=\Omega^{-2}\check g$ and use the NEC of $g_1$, with $\varphi=\Omega$, in the charts of $T_2$. Now apply Theorem~\ref{lip}. For the last claim, let $g_1(X,X)=-1$ and $|X|^2_{h_1}\le2\Gamma_0^2$. Then $g_2(X,X)=\Omega^2(-1+O(\eta\Gamma_0^2))$, and similarly with $\Omega^2e$ in the frame of $T_2$.
+\end{proof}
+\begin{remark}[What the hypotheses allow]
+(a) For $e=0$ this is Theorem K11. (b) Curvatures may differ by $O(1)$ or more. For the pair of Theorem N6 (vacuum wave $g_2$, radiation $g_1$) $\Omega=1$ and $e$ is $O(\Gamma^{-1})$ with derivatives $O(1)$ in the $T_1$ frame. Its curvature is large there, but $\Ric_{\hat g}=0$. In the $T_2$ frame everything is smooth. So \eqref{h1} holds on bounded regions. Only an upper bound on the \emph{trace} $\Ric_{\hat g}(k,k)$ is used, not one on the tidal tensor. This is why the hidden waves do no harm.
+(c) Note N lists two gaps between K11 and the general case: near conformality, and the stability of the argument for the factor under an error that is small only in $C^0$. Theorem~\ref{nec} removes the second for errors as in \eqref{h1}. The first remains.
+(d) The NEC cannot be dropped on either side (Theorem~\ref{no}, where $e=0$).
+\end{remark}
+
+\section{One partner is Minkowski space}
+\begin{proposition}\label{rigid}
+Let $d\ge3$ and let $(N,g)$ be connected, null complete, with the NEC. If there is a map $F:N\to\R^d$ which is a local conformal diffeomorphism to $(\R^d,\eta)$, then $g=\kappa^{-2}F^*\eta$ with a \emph{constant} $\kappa$. So $g$ is flat.
+\end{proposition}
+\begin{proof}
+$g=\varphi^{-2}F^*\eta$ with $\varphi>0$. Let $\gamma$ be a maximal null geodesic of $g$. $F$ maps it, up to parametrization, injectively onto an open segment of a null line with $\eta$-affine parameter $\lambda\in(\alpha,\beta)$, and $g$-affine parameter $\mu$, $d\mu=\varphi^{-2}d\lambda$. By \eqref{conf} $\varphi$ is a convex function of $\lambda$. By completeness $\int\varphi^{-2}d\lambda=\infty$ at both ends.
+If $\beta<\infty$, then $\varphi$ is not bounded below by a positive constant near $\beta$, so $\varphi\to0$ there by convexity. If $\beta=\infty$, $\varphi$ is nonincreasing, since a convex function which increases somewhere grows at least linearly and the integral would converge. In both cases $\varphi$ is nonincreasing on $(\alpha,\beta)$: in the first because a positive convex function tending to 0 at the right end is decreasing. By the same argument at the left end, $\varphi$ is nondecreasing. So $\varphi$ is constant along $\gamma$ (and $\alpha=-\infty$, $\beta=\infty$). Any two points of $N$ are joined by finitely many null geodesic segments.
+\end{proof}
+This improves Propositions K10 and P10, which need a bounded factor, and covers conformal embeddings into part of Minkowski space. Null completeness is needed (de Sitter space is null complete, but its conformal image is not all covered by one Minkowski patch; its flat slicing patch is null incomplete).
+
+\begin{theorem}\label{mink}
+Let $d\ge3$, $A\ge1$, $m\in\mathbb N$, $\eta>0$. There are $\beta,K,r_*,\ve_*>0$, depending only on these and on the constants of $\N$ ($\beta,r_*$ not on $m,\eta$), such that the following holds. Let $M_1\in\N$ carry a locally $(\rho,\Lambda)$-faithful embedding of $C$, $\ve\le\ve_*$. Let $f_2:C\to\R^d$ be an order embedding in Minkowski space, or in any spacetime conformal to it, for which one $(A,\beta)$-seed (Definition Q5) of size between $Ks$ and $r_*$ exists. Then for every $x\in M_1$ there is a map $\Phi_x=\kappa_xL_x$, $\kappa_x>0$, $L_x$ a Poincar\'e transformation (in the chart at $x$), with
+\[\|g_1-\eta\|_{C^m}\le\eta\ \text{ in suitable coordinates on }U_x=\psi_x(|z|<r_*),\qquad |\Phi_x^{-1}(f_2c)-f_1c|\le\eta\quad(f_1c\in U_x).\]
+Moreover $|\kappa_{x'}/\kappa_x-1|\le C\eta$ if $d_{h_1}(x,x')\le r_*$. No condition on rest frames or relative boosts is made, and counts in Minkowski space are used only in the seed.
+\end{theorem}
+\begin{proof}
+Suppose this fails. Then there are $M_1^n\in\N$, $C_n$, $\ve_n\to0$, and points $x_n$ at which the first claim fails. $(M_1^n,x_n)$ subconverges smoothly on compact sets to a pointed $N\in\N$. Write $F_n=\iota\circ f_2:C_n\to\E$, with image in the Minkowski patch $P=\E\setminus J(i)$, $J(i)=J^+(i)\cup J^-(i)$, $i$ spacelike infinity. By Theorem Q6 (any fixed quality) at $x_n$ and at all other points there are $G\in\mathcal G$ for which $GF_n$ is close to a conformal map on balls of a fixed size.
+Choose $G_n$ at $x_n$. In the limit $G_nF_n$ converges on this ball $B$ to a conformal map $F$. On a neighbouring ball $B'$ some $G_n'F_n$ converge to a conformal map $F'$. On the overlap both converge, so $G_nG_n'^{-1}$ converge on an open set, hence in $\mathcal G$, and $G_nF_n$ converges on $B'$. Continuing, we get a local conformal diffeomorphism $F:N\to\E$, the limit of $G_nF_n$ on compact sets.
+
+\emph{The image lies in one patch.} $G_nF_n$ has its image in $G_nP=\E\setminus J(i_n)$, $i_n=G_ni$. These patches contain points near a fixed point of $\E$, so the $i_n$ stay in a compact set, and $i_n\to i_\infty$ for a subsequence. So $F(N)\subset\E\setminus(I^+(i_\infty)\cup I^-(i_\infty))$. $F(N)$ is open, and the interior of this set is the patch $P_\infty=\E\setminus J(i_\infty)\cong\R^d$. So $F:N\to\R^d$ is a local conformal diffeomorphism into Minkowski space.
+
+By Proposition~\ref{rigid} $N$ is flat and $F$ is locally a dilation composed with a Poincar\'e transformation. $G_n=H_nG_n''$ with $G_n''$ preserving $P$ (so acting on it by affine conformal maps) and $H_n$ converging in $\mathcal G$, $H_nP=G_nP$. So $F_n$ is, near $x_n$, within $o(1)$ in the frame of $T_1$ of an affine conformal map. This contradicts the choice of $x_n$. The claim on $\kappa_{x'}/\kappa_x$ follows by comparing the two maps on the overlap.
+\end{proof}
+\begin{corollary}\label{cmink}
+In Theorem~\ref{mink} let $M_2$ be Minkowski space and $\tau_*>0$ fixed. For $a\prec b$ in $C$ with $f_1a,f_1b\in U_x$ and $\tau_1(f_1a,f_1b)\ge\tau_*$,
+\[\tau_2/\tau_1=\kappa_x(1+O(\eta)),\qquad V_2/V_1=\kappa_x^d(1+O(\eta)).\]
+If $f_2$ is locally $(\rho,\Lambda)$-faithful and some pair in $U_{x_0}$ of size $\ge\tau_*$ is good in both, then $\kappa_{x_0}=1+O(\eta)$, and $|\log\kappa_x|\le C\eta\,(1+d_{h_1}(x,x_0))$.
+\end{corollary}
+\begin{proof} The first part is the second estimate of the theorem. For the second, the counts give $V_2/V_1=1+O(\ve\tau_*^{-d/2})$ for that pair. \end{proof}
+So under null energy and null completeness a spacetime that shares the order of Minkowski space is flat to any accuracy, in every $C^m$. Compare Theorem F6(1), which needs correct counts in Minkowski space at all boosts, and Proposition K7, where a seed is present, null energy fails, and the conclusion fails. So Minkowski space, with a seed, cannot be a partner in an example like Theorem N2.
+\begin{remark}[The drift]\label{drift}
+$\eta$ comes from a compactness argument and has no rate in $\ve$. A cell of $M_2$ may be as long as $\Gamma\sim(\rho/\Lambda)^{2/d}$ or more in the frame of $T_1$, and over such a distance $\kappa_x$ is not controlled. We have no example of a drift. If $M_1$ is exactly conformally flat, Proposition~\ref{rigid} excludes it.
+\end{remark}
+
+\section{Why null energy should give the missing step}
+The missing step for general pairs is near conformality. The following shows that the NEC controls one spacetime as seen from the other. It was suggested by us to the thread \texttt{conformal}, which left it to this note.
+\begin{proposition}\label{shear}
+Let $M\in\B$ satisfy the NEC, $L>0$, $\Gamma\ge1$, and let $\gamma$ be a null geodesic of $M$ with affine parameter $\mu\in[-L\Gamma,L\Gamma]$ without conjugate points. Let $J$ be the Jacobi tensor along $\gamma$ (on $\dot\gamma^\perp/\dot\gamma$) that vanishes at $\mu=-L\Gamma$, and $u=\mu/\Gamma$. Then for $|u|,|u'|\le L/2$
+\begin{equation}\label{holder}|J(u)J(u')^{-1}-1|\le\exp\bigl(C\,(|u-u'|/L)^{1/2}\bigr)-1,\end{equation}
+with $C=C(d)$ independent of $\Gamma$ and of the curvature.
+\end{proposition}
+\begin{proof}
+$B=\frac{dJ}{d\mu}J^{-1}$ is symmetric and finite on $(-L\Gamma,L\Gamma]$, and $B'=-B^2-R$, so $\vartheta=\operatorname{tr}B$ satisfies $\vartheta'=-|B|^2-\Ric(\dot\gamma,\dot\gamma)\le-\vartheta^2/(d-2)$. As $\vartheta$ is finite on the whole interval, $-(d-2)/(L\Gamma-\mu)\le\vartheta\le(d-2)/(\mu+L\Gamma)$. So on $|\mu|\le L\Gamma/2$, $|\vartheta|\le2(d-2)/(L\Gamma)$, and $\int|B|^2d\mu\le4(d-2)/(L\Gamma)$. In the variable $u$, $dJ/du=\hat BJ$ with $\hat B=\Gamma B$ and $\int|\hat B|^2du\le4(d-2)/L$. By the Cauchy--Schwarz inequality $\int_{u'}^u|\hat B|\le C(|u-u'|/L)^{1/2}$. Use Gronwall's inequality.
+\end{proof}
+So in the frame of an observer boosted by $\Gamma$, who uses $u$, the transverse metric $J^{\!\top}J$ is H\"older continuous with exponent $\frac12$, \emph{uniformly in $\Gamma$}, although its curvature may be as large as $\Gamma^2$. A ripple of fixed amplitude and of length $\Gamma^{-1}$ in $u$ is excluded. This rules out the examples of Theorems~\ref{no} and Q1, whose rippled partners violate the NEC, and allows the wave of Theorem N6, whose amplitude is $O(\Gamma^{-1})$. To turn this into near conformality one must show (i) that the shared order gives null geodesics of $M_2$ without conjugate points for a length $c\,\Gamma$ through nearly every point, (ii) equicontinuity across the generators, and (iii) that the limiting order embedding has no jumps or collapse.
+For (iii) the limiting order relations alone do not suffice (an example was found by the thread \texttt{conformal}).
+
+\section{Summary, numerical checks, status}
+\begin{center}\small\begin{tabular}{p{0.5\textwidth}p{0.42\textwidth}}
+Condition&Do $V$ and $\tau$ agree up to a small relative error?\\\hline
+none&no, any factor (T1); $V$ yes on regions thick in both frames (T4)\\
+one partner has the NEC&no (T1: the partner is flat)\\
+$d=2$, NEC on both sides (empty)&no (T1)\\
+matched frames, or boosts up to a small power of $\rho/\Lambda$&yes (F4, P5)\\
+two-sided Lipschitz factor, near conformality&yes, boosts up to $\ve^{-N}$ (T5)\\
+NEC on both sides, near conformality as in \eqref{h1}, $d\ge3$&yes, boosts up to $\ve^{-N}$ (T6)\\
+Minkowski partner, other in $\N$, seed, $d\ge3$&yes up to a slowly drifting factor $\kappa_x$ (T9, T10); near isometry to flat space\\
+NEC on both sides, nothing else, $d\ge3$&\textbf{open}
+\end{tabular}\end{center}
+\texttt{check\_proper\_times.py}, output in \texttt{results.txt}. (1) The factor of Theorem~\ref{no} for $d=2,3,4$: for $m=16$ the local ratios of proper time are $16$ and $1/16$ in $d=2$, $6.5$ and $0.025$ in $d=3$, $4.1$ and $0.016$ in $d=4$. (2) $d=2$, ratios $2$ and $\frac12$, one sprinkling per case: the least $\Lambda$ for which all intervals between elements of a cell pass (F2) is, against flat volume, $784$ (crest) and $97$ (trough) in cells at rest for $\dd_t$ at $\rho=1000$, and $2484$ and $328$ at $\rho=3000$.
+In cells of boost $\rho$ and $10\rho$ it is $6$ to $10$, the same as against the true volume. (3) For pairs starting in the trough the ratio of proper times tends to $2$ (at least $1.95$ at duration $500$), that of volumes to $1$ (within $5\cdot10^{-5}$). (4) The formula of Remark~\ref{side} agrees with a direct maximization to six digits. (5) For $d=2$, $|V_1-V_2|$ in cells of boost $\gamma$ is at most $1.7/\gamma$ for $\gamma=10,\dots,10^4$. (6) Computer algebra confirms \eqref{conf} for a general plane-fronted wave and a general factor, $d=4$. (7) For Q1 in $d=4$, $\tau_1/\tau_2$ on random pairs approaches $1.061$. The numerics do not test Theorems~\ref{coarse}--\ref{mink}.
+
+\paragraph{Status.} Written by an AI and read by an AI referee (report 15), whose corrections are included. No human has checked it. Theorem~\ref{no} depends on the method of K2, which two AI reviewers have confirmed. Theorems~\ref{lip}, \ref{nec} depend on Steps 2--4 of K11. Theorem~\ref{mink} depends on Theorem Q6 (read by the referee, repaired form); Proposition~\ref{rigid} does not. None of the results uses Theorem~9 of the paper. To check first: the patch argument in Theorem~\ref{mink}, Proposition~\ref{rigid}, and the constants in Theorem~\ref{no} (that $B_j$ do not depend on $M$).
+\end{document}

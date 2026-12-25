@@ -1,0 +1,39 @@
+1. profile: min and max of Omega = local proper-time ratios; max |d log Omega/d(s/P)|
+   d=2 M=  2  min 0.5000  max 2.0000  slope 16.6 (divide by the period P)
+   d=2 M=  4  min 0.2500  max 4.0000  slope 33.3 (divide by the period P)
+   d=2 M= 16  min 0.0625  max 16.0000  slope 66.5 (divide by the period P)
+   d=3 M=  2  min 0.4254  max 1.7015  slope 16.6 (divide by the period P)
+   d=3 M=  4  min 0.1638  max 2.6204  slope 33.3 (divide by the period P)
+   d=3 M= 16  min 0.0252  max 6.4563  slope 66.5 (divide by the period P)
+   d=4 M=  2  min 0.3801  max 1.5204  slope 16.6 (divide by the period P)
+   d=4 M=  4  min 0.1298  max 2.0765  slope 33.3 (divide by the period P)
+   d=4 M= 16  min 0.0159  max 4.0705  slope 66.5 (divide by the period P)
+2. d=2, proper-time ratio 2.000 on the crest, 0.500 in the trough, period 6.0
+   rho=1000 rest, crest   n= 2000  Lambda: true volume    10.4   flat volume    783.5
+   rho=1000 rest, trough  n=  118  Lambda: true volume     4.1   flat volume     97.0
+   rho=1000 boost rho     n=  523  Lambda: true volume    10.4   flat volume     10.4
+   rho=1000 boost 10 rho  n=  464  Lambda: true volume     6.2   flat volume      6.2
+   rho=3000 rest, crest   n= 6124  Lambda: true volume    10.1   flat volume   2483.5
+   rho=3000 rest, trough  n=  369  Lambda: true volume     6.2   flat volume    328.4
+   rho=3000 boost rho     n= 1531  Lambda: true volume     8.7   flat volume      9.0
+   rho=3000 boost 10 rho  n= 1466  Lambda: true volume     7.1   flat volume      7.1
+3. d=2, pair (0,x)->(T,x) starting in the trough: tau_1/tau_2 (lower bound: ride the crest) and V_1/V_2
+   T=    5  tau ratio >= 0.500   volume ratio 0.26277
+   T=   50  tau ratio >= 1.520   volume ratio 0.99880
+   T=  500  tau ratio >= 1.952   volume ratio 0.99995
+   T= 5000  tau ratio >= 1.995   volume ratio 1.00000
+4. flat rest frame, wave with a=0.5: tau_2/tau_1 by maximizing over paths, against sqrt(mean f^(2/d))
+   d=2  maximized 1.000000  formula 1.000000  expansion 1.000000
+   d=3  maximized 0.992652  formula 0.992652  expansion 0.993056
+   d=4  maximized 0.991636  formula 0.991636  expansion 0.992188
+5. sup |mean of f-1| over diamonds of unit height at boost gamma, times gamma (d=2 predicts O(1))
+   gamma=    10  sup|V_1-V_2|*gamma = 1.633
+   gamma=   100  sup|V_1-V_2|*gamma = 1.626
+   gamma=  1000  sup|V_1-V_2|*gamma = 1.657
+   gamma= 10000  sup|V_1-V_2|*gamma = 1.594
+6. Ric[g/p^2](k,k)-Ric[g](k,k)-(d-2)Hess p(k,k)/p = 0
+7. Q1, d=4: tau_1/tau_2 on random timelike pairs of the unit cube of M_1; predicted I_0(1)^(1/4) = 1.06075
+   Gamma=    10 pairs  994  mean 1.07814  spread 0.07894
+   Gamma=   100 pairs 1088  mean 1.06116  spread 0.00775
+   Gamma=  1000 pairs 1095  mean 1.06075  spread 0.00073
+   Gamma= 10000 pairs 1101  mean 1.06075  spread 0.00009

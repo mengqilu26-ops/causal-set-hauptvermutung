@@ -23,3 +23,5 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 `energy/check_energy.py` (needs sympy): curvature formulas and signs in `notes/energy.tex`.
 
 `conformal/check_conformal.py`: order mismatch in Theorem Q1 and one algebraic step of Theorem 38. It does not test Theorem 38 itself.
+
+`proper-times/check_proper_times.py` (8 s, needs sympy): the example of Theorem 39 in d = 2, 3, 4. It does not test Theorem 40.
