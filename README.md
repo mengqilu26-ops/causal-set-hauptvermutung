@@ -11,7 +11,11 @@ If one finite causal set embeds faithfully (order exact, interval counts = densi
 5. in the limit of infinite density, order and counts fix the interior of any compact causally convex region, its dimension, and the ratio of the densities (Theorem 12). Equal sprinkling probabilities for all finite orders imply isometry (Corollary 13, Bombelli's conjecture for compact regions; for d >= 3 this seems to follow already from Braun's theorem);
 6. for complete non-compact spacetimes, uniqueness holds as rho -> infinity if the embeddings do not drift apart (Theorem 22) and fails otherwise (Theorem 23).
 
-Not proved: closeness of the metric tensors up to the boundary, or explicit constants beyond Theorem 3. At fixed density, uniqueness fails for complete spacetimes in d = 2. See the last section.
+The rate in item 3 also holds up to the boundary if the boundary is regular (Theorem 24, full proof in `notes/metric-rate.tex`).
+
+Not proved: the same for irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness fails for complete spacetimes in d = 2. See the last section.
+
+`notes/` holds two companion notes: `metric-rate.tex` (proof of Theorem 24) and `second-proof.tex` (an independent second proof of the interior rate, which Theorem 24 uses).
 
 `numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole.
 

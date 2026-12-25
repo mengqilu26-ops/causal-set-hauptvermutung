@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathcal G}\newcommand{\eps}{\varepsilon}\newcommand{\Q}{\mathcal Q}
+\title{A sharp rate for closeness of the metrics}
+\author{Supplement to ``A finite-density Hauptvermutung for compact regions'', versions 2 and 3.\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Version 2 of the paper shows $\|\Phi^*g_2-g_1\|_{C^m}=O(s^{\beta-\delta})$ in the deep interior, with $s\sim(\Lambda/\rho)^{1/d}$ and $\beta=\frac23,\frac67,1$ for $d=2$, $d=3$, $d\ge4$.
+We improve this to $O((\Lambda/\rho)^{1/2-\delta})$ in every dimension, under the same hypotheses (Theorem A). Proper times of macroscopically timelike pairs whose interval lies in the deep interior then agree at the same rate.
+The exponent $\frac12$ cannot be improved (Theorem C). Under an extra regularity hypothesis on the boundary, the metrics are close at this rate up to the boundary (Theorem D).
+The idea is to compare interval \emph{volumes}, which the counts give directly, and not proper times.
+This revision contains a complete proof of Theorem D, with the dependence on the distance to the boundary written out (Section \ref{tame}).\end{abstract}
+
+\section{Results}
+Notation and numbering of results by digits are those of the paper, version 2: the class $\G$ (Definition 6), $X^\kappa=\{x\in X:B_h(x,\kappa)\subset X\}$, faithful embeddings (Definition 2), $V_i(p,q)=\mathrm{vol}\,J_i(p,q)$. Put
+\[\eps:=\sqrt{\Lambda/\rho},\qquad\text{so that } s=C\eps^{2/d}.\]
+$C$ denotes constants that depend only on $\G$, $\kappa$ and the orders of differentiation named. We use Theorems 3, 7, 8 of the paper as given.
+
+\begin{theorem}[Rate for the metrics]\label{A}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,\frac12)$. There are $C_*,\eps_*>0$, depending only on $\G,\kappa,m,\delta$, such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings and
+$\eps\le\eps_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[
+\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\Bigl(\frac\Lambda\rho\Bigr)^{\frac12-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\Bigl(\frac\Lambda\rho\Bigr)^{\frac12}\ \text{ if }f_1c\in X_1^\kappa .
+\]
+\end{theorem}
+\begin{center}\begin{tabular}{l|ccc}
+exponent of $1/\rho$, up to $\delta$ and logarithms & $d=2$ & $d=3$ & $d=4$\\\hline
+paper, version 2, Theorem 8 & $1/3$ & $2/7$ & $1/4$\\
+Theorem A & $1/2$ & $1/2$ & $1/2$
+\end{tabular}\end{center}
+The second estimate says that the two embeddings match much better than the discreteness length $\rho^{-1/d}$ when $d\ge3$. This is possible because an element is located by large volumes, not by its nearest neighbours.
+
+\begin{corollary}[Rate for proper times]\label{B}
+Let also $b>0$. For $\eps$ small, if $J_1(f_1c,f_1c')\subset X_1^\kappa$ and $\tau_1(f_1c,f_1c')\ge b$, then
+$|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le C(\Lambda/\rho)^{1/2-\delta}$, with $C$ depending also on $b$ and $\delta$.
+\end{corollary}
+
+\begin{theorem}[The exponent is optimal]\label{Copt}
+Let $\kappa>0$, and let $X_1$ be a compact, causally convex region of Minkowski space with $X_1^{\kappa}$ containing a neighbourhood of the origin. There are $c,\eps_0>0$ such that for every $(\rho,\Lambda/4)$-faithful $C\subset X_1$ with $\Lambda\ge4$ and
+$\eps\le\eps_0$ there is a metric $g_2$ on $X_1$, with $\|g_2-g_1\|_{C^m}\le C_m\eps$ for all $m$, such that $C$ is $(\rho,\Lambda)$-faithful in both $X_1$ and $X_2=(X_1,g_2)$, but
+\[\|\Phi^*g_2-g_1\|_{C^0(X_1^\kappa)}\ge c\,\eps\]
+for every open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with $\sup_{X_1^\kappa}|\Phi(x)-x|\le c$. Also $\tau_2-\tau_1\ge c\,\eps$ on some pairs in $C$.
+\end{theorem}
+By Theorem 4 sprinklings provide such $C$ with $\Lambda=O(\log\rho)$. Since $\Phi$ in Theorem A satisfies $|\Phi(f_1c)-f_2c|\to0$ on a dense set, it is of the type considered, so no exponent above $\frac12$ is possible in Theorem A or Corollary B.
+
+\paragraph{Up to the boundary.} Consider the following hypothesis on $X_1$, with constants $N,c_0,\kappa_0$.
+\begin{itemize}
+\item[(R1)] For $0<\kappa\le\kappa_0$ there is a domain between $X_1^{\kappa}$ and $X_1^{c_0\kappa}$ that is Lipschitz with uniform constants, and every point of $X_1$ is within $\kappa/c_0$ of it.
+\item[(R2)] For $0<\kappa\le\kappa_0$ every point of $X_1^{\kappa}$ is joined to $X_1^{\kappa_0}$ by at most $N$ causal curves, alternately future and past directed, inside $X_1^{c_0\kappa}$.
+\end{itemize}
+A flat causal diamond satisfies both, with $N=2$: go from a point near the rim along a past causal curve towards the past tip, then along a future one to the centre.
+
+\begin{theorem}[Up to the boundary]\label{D}
+Let $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, and let $X_1$ satisfy \textup{(R1), (R2)}. Let $m\in\mathbb N$, $\delta\in(0,\frac12)$. There are $\delta',\eps_*,C>0$, depending on $\G,N,c_0,\kappa_0,m,\delta$, such that for $\eps\le\eps_*$
+there is a smooth map $\Phi:X_1\to M_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1)}\le C(\Lambda/\rho)^{\frac12-\delta}.\]
+Off the thin layer $X_1\setminus X_1^{\eps^{\delta'}}$, $\Phi$ is injective with values in $X_2$, and $d_{h_2}(\Phi(f_1c),f_2c)\le C(\Lambda/\rho)^{\frac12-\delta}$.
+\end{theorem}
+
+\section{Two lemmas}
+\begin{lemma}[Smoothness of the volume function]\label{L1}
+Let $\Q$ be a compact set of pairs $(P,Q)\in\R^d\times\R^d$ with $Q-P$ future timelike for $\eta$, and let $B$ be a large ball. There are a fixed order $k_1$ and $c>0$ such that for $\|g-\eta\|_{C^{k_1}(B)}\le c$: $J_g(P,Q)\subset B$ on $\Q$, $V_g$ is smooth on $\Q$, and for each $j$ its $C^j$ norm is bounded in terms of $j$ and $\|g\|_{C^{k_0(j)}(B)}$ for some $k_0(j)$. Moreover $g\mapsto V_g\in C^0(\Q)$ is continuously differentiable on this
+neighbourhood in $C^{k_0}(B)$, $k_0:=k_0(0)\ge k_1$, with bounded, Lipschitz derivative. For constant $g$, $V_g(P,Q)=c_d(-g(w,w))^{d/2}$ with $w=Q-P$, so for constant symmetric $h$
+\begin{equation}\label{lin}DV_\eta(h)(P,Q)=-\tfrac d2c_d\,\tau^{d-2}\,h(w,w),\qquad\tau^2=-\eta(w,w).\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\gamma(u)$, $0\le u\le1$, be the $g$-geodesic from $P$ to $Q$, with $T=\tau_g(P,Q)$, and $E_0,\dots,E_{d-1}$ a parallel orthonormal frame along it with $E_0=\gamma'/T$. A point $z\in J(P,Q)\setminus\gamma$ lies on the future light cone of exactly one $\gamma(u)$ and on the past light cone of
+exactly one $\gamma(v)$, and $0\le u<v\le1$. Conversely these conditions put $z$ in $J(P,Q)$. So $z=\exp_{\gamma(u)}(\lambda(E_0+\omega^iE_i))$ with $\omega\in S^{d-2}$. Write $v=u+k$, $\lambda=k\mu$, and let $\sigma$ be half the squared interval. The condition
+$\sigma(z,\gamma(u+k))=0$ has a left side that vanishes to second order at $k=0$, so it equals $k^2S(u,k,\mu,\omega)$ with $S$ smooth. For $g=\eta$, $S=\frac12(2T\mu-T^2)$, with the simple root $\mu=T/2$. By the implicit function theorem $\mu$ is a smooth function of $(u,k,\omega)$ and of the
+parameters for $g$ near $\eta$. The $d-2$ derivatives of $z$ in $\omega$ each carry a factor $k$, so
+\[V_g(P,Q)=\int_{0\le u\le v\le1}\int_{S^{d-2}}(v-u)^{d-2}\,G_g(u,v,\omega;P,Q)\,d\omega\,du\,dv\]
+with $G_g$ smooth in all arguments and depending continuously differentiably on finitely many derivatives of $g$. Closeness to $\eta$ is used only to apply the implicit function theorem, hence only in one fixed norm. Higher derivatives then follow by differentiating the equation. (For $d=2$, $S^0$ is two points.) The formula for constant $g$ follows by a linear change of coordinates, and \eqref{lin} by differentiation.
+\end{proof}
+
+\begin{lemma}[Sampling]\label{L2}
+For $k,n$ there are $c,C>0$ such that if $F$ is $C^k$ on a ball $B\subset\R^n$ of radius $1$ and $|F|\le a$ on a $\sigma$-dense subset of $B$, $\sigma\le c$, then $\sup_B|F|\le C(a+\sigma^k\|F\|_{C^k})$.
+\end{lemma}
+\begin{proof}
+Each $x\in B$ lies in a ball $B'\subset B$ of radius $A\sigma$. On $B'$ the Taylor polynomial $p$ of $F$ of degree $<k$ satisfies $|F-p|\le C(A\sigma)^k\|F\|_{C^k}$. By Markov's inequality $|\nabla p|\le C_k(A\sigma)^{-1}\sup_{B'}|p|$, so for $A$ large, depending on $k,n$, $\sup_{B'}|p|$ is at most twice the maximum over the
+$\sigma$-dense set.
+\end{proof}
+We also use the interpolation inequality $\|F\|_{C^j(U')}\le C\|F\|_{C^0(U)}^{1-j/k}\|F\|_{C^k(U)}^{j/k}$ for $U'\Subset U$ and $\|F\|_{C^0}\le\|F\|_{C^k}$.
+
+\section{Proof of Theorem \ref{A}}
+\textbf{The basic observation.} For $c\preceq c'$ both intervals contain the same number of elements, so Definition 2 used twice gives
+\begin{equation}\label{vol}
+|V_1(f_1c,f_1c')-V_2(f_2c,f_2c')|\le\sqrt{\Lambda V_1/\rho}+\sqrt{\Lambda V_2/\rho}+2\Lambda/\rho\le C\eps .
+\end{equation}
+There is no subdivision, no curvature error, and no error from placing elements, since the arguments are the exact positions of $c,c'$. The comparison in Theorems 7 and 8 goes from volume to proper time through (G2), and that is where its rate is lost.
+
+\medskip\noindent\textbf{Step 1. A better map.} Let $\Phi_0$ be the map of Theorem 8 for $\kappa/4$, some large order $m_0$, and $\delta=\beta/2$. So $\|\Phi_0^*g_2-g_1\|_{C^{m_0}}\to0$ and $d(\Phi_0(f_1c),f_2c)\to0$ uniformly as $\eps\to0$. $\Phi_0$ has uniformly bounded $C^{m_0+1}$ norm: this holds for the maps
+$G^{-1}\circ F$ in its construction.
+
+Let $f_1c_*\in X_1^{\kappa/2}$ and let $r_2$ be small, depending on $\G,\kappa$. Take independent unit future timelike $\omega_1,\dots,\omega_d$ and $a_j\in C$ with $f_1a_j$ within $Cs$ of $\exp_{f_1c_*}(-r_2\omega_j)$. Put $W_1=(V_1(f_1a_j,\cdot))_j$ near $f_1c_*$ and $W_2=(V_2(f_2a_j,\cdot))_j$ near $f_2c_*$.
+By Lemma \ref{L1} at scale $r_2$, $V_1(f_1a_j,\cdot)$ is smooth with uniform bounds, and is $r_2^d\,(c_d\tau^d+O(r_2))$ in rescaled variables. The gradient of $c_d\tau^d$ at $f_1c_*$ is a nonzero multiple of $\omega_j^\flat$. So for $r_2$ small, now fixed, $W_1$ is a chart on a ball of uniform radius with uniform bounds. Since
+$V_2(\Phi_0p,\Phi_0q)=V_{\Phi_0^*g_2}(p,q)$ for these small diamonds, $W_2\circ\Phi_0$ is as close to $W_1$ in $C^1$ as we like if $\eps$ is small. In particular the pairs $(f_2a_j,f_2c_*)$ have bounded boost, so $W_2$ has uniform $C^k$ bounds for every $k$ by Lemma \ref{L1} in charts of $X_2$. So $W_2$ is also a chart with uniform bounds, and
+\[\Phi_{c_*}:=W_2^{-1}\circ W_1\]
+is defined on a ball of uniform radius, and has bounded $C^k$ norms for every $k$. It is $C^j$-close to $\Phi_0$ for each fixed $j<m_0$, by interpolation, since both are close to $f_1c\mapsto f_2c$ on a dense set. By \eqref{vol}, $|W_1(f_1c)-W_2(f_2c)|\le C\eps$, so
+\begin{equation}\label{pos}d_{h_2}(\Phi_{c_*}(f_1c),f_2c)\le C\eps .\end{equation}
+(The points $f_2a_j$ and $\Phi_0(f_1a_j)$ differ by an amount tending to $0$, which does not matter here.) Two such maps differ by $C\eps$ on overlaps at the elements, which are $Cs$-dense, hence everywhere by Lemma \ref{L2} with $s^k\le\eps$, i.e.\ $k>d/2$. Gluing with a centre of mass as in Step 4 of the proof of Theorem 8 gives a single $\Phi$ on a neighbourhood $U_0$ of $X_1^{\kappa}$, inside $X_1^{\kappa/2}$, with uniform $C^k$ bounds for all $k$,
+satisfying \eqref{pos} and $C^j$-close to $\Phi_0$. It is injective by the argument given there. Put
+\[h:=\Phi^*g_2-g_1 .\]
+Then $\|h\|_{C^k(U_0)}\le C_k$ for all $k$, and $\|h\|_{C^{j}}$ is as small as we like for any fixed $j$. It remains to improve ``small'' to a rate.
+
+\medskip\noindent\textbf{Step 2. The volume functions agree.} Let $x\in U_0$ be at distance $\ge Cr$ from $\partial U_0$, where $s^{1/2}\le r\le r_2$. Use the chart of Definition 6 at $x$, in which $g_1(x)=\eta$, and write $g^{(r)}(z)=g(rz)$ for a metric in it. Let $\Q$ be a finite union of small closed balls of pairs $(P,Q)$, with $w=Q-P$ covering an open set of
+timelike vectors, and set
+\[G_r(P,Q):=r^{-d}\bigl[V_2(\Phi(rP),\Phi(rQ))-V_1(rP,rQ)\bigr]=V_{(g_1+h)^{(r)}}(P,Q)-V_{g_1^{(r)}}(P,Q).\]
+By Lemma \ref{L1} its $C^k(\Q)$ norm is bounded. If $rP=f_1c$, $rQ=f_1c'$, then by \eqref{vol}, \eqref{pos} and the Lipschitz bound for $V_2$ on such pairs, $|G_r|\le Cr^{-d}\eps$. Such pairs are $Cs/r$-dense in $\Q$, with $s/r\le s^{1/2}$. Lemma \ref{L2} with $k\ge d$ gives
+\begin{equation}\label{Gr}\sup_\Q|G_r|\le C\bigl(r^{-d}\eps+s^{k/2}\bigr)\le Cr^{-d}\eps .\end{equation}
+
+\noindent\textbf{Step 3. From volumes to the metric.} In the rescaled chart $\|g_1^{(r)}-\eta\|_{C^{k_0}}\le Cr$ and $h^{(r)}=h(x)+O(r\|h\|_{C^{k_0+1}(U)})$ in $C^{k_0}$, where $k_0=k_0(0)$ and $U$ is the $Cr$-neighbourhood of $x$. By Lemma \ref{L1}
+\[G_r=\int_0^1DV_{(g_1+\vartheta h)^{(r)}}(h^{(r)})\,d\vartheta=DV_\eta(h(x))+O\bigl((r+\|h^{(r)}\|_{C^{k_0}})\,\|h^{(r)}\|_{C^{k_0}}\bigr)+O\bigl(r\|h\|_{C^{k_0+1}(U)}\bigr).\]
+A quadratic form is bounded by its supremum over an open set of vectors, so \eqref{lin} gives $|h(x)|\le C\sup_\Q|DV_\eta(h(x))|$. For $r$ and $\|h\|_{C^{k_0}}$ below a fixed constant the term $C(r+\|h^{(r)}\|)|h(x)|$ is absorbed on the left. With \eqref{Gr}:
+\begin{equation}\label{key}
+|h(x)|\le C\bigl(r^{-d}\,\eps+r\,\|h\|_{C^{k_0+1}(U)}\bigr).
+\end{equation}
+
+\begin{remark}[Why curvature does not spoil the exponent]
+At scale $r$ a volume determines a proper time only up to a relative curvature correction of order $r^2$, and in the paper that correction is an error. Here it is not. Both sides of \eqref{Gr} are exact volumes of the actual curved metrics, so the corrections nearly cancel. What survives is the correction for $g_1+h$ minus that for $g_1$, which is
+proportional to $h$ and its derivatives. That is the last term of \eqref{key}. It improves as $h$ does, and this drives the iteration. The price is the factor $r^{-d}$, which costs only $\eps^{-\eta_0}$ because $r$ is a very small power of $\eps$.
+\end{remark}
+
+\noindent\textbf{Step 4. Iteration.} Let $\eta_0\in(0,1)$ and $r=\eps^{\eta_0/d}$, which is $\ge s^{1/2}$ for small $\eps$. Take nested neighbourhoods $U_0\supset U_1\supset\dots\supset U_n\supset X_1^\kappa$ with fixed gaps. Suppose $\sup_{U_i}|h|\le C\eps^{\alpha_i}$. Interpolating with the $C^k$ bound,
+$\|h\|_{C^{k_0+1}}\le C\eps^{(1-\theta)\alpha_i}$ on a slightly smaller set, $\theta=(k_0+1)/k$. By \eqref{key}
+\[\sup_{U_{i+1}}|h|\le C\eps^{\alpha_{i+1}},\qquad\alpha_{i+1}=\min\Bigl(1-\eta_0,\ \frac{\eta_0}d+(1-\theta)\alpha_i\Bigr).\]
+Start with $\alpha_0=0$ and choose $k$ with $\theta\le\eta_0/(2d)$. As long as $\alpha_i\le1$ the second entry exceeds $\alpha_i$ by at least $\eta_0/(2d)$. After $n\le2d/\eta_0+1$ steps $\alpha_n=1-\eta_0$. So $\sup|h|\le C\eps^{1-\eta_0}$ near $X_1^\kappa$. One more interpolation gives
+$\|h\|_{C^m}\le C\eps^{(1-\eta_0)(1-m/k)}$. As $\eta_0$ and $1/k$ are arbitrarily small and $\eps=(\Lambda/\rho)^{1/2}$, this is Theorem \ref{A}. \hfill$\blacksquare$
+
+\begin{proof}[Proof of Corollary \ref{B}]
+Apply Theorem A with $\kappa/2$. Let $\gamma_1$ be a maximizer in $X_1$ from $f_1c$ to $f_1c'$. It lies in $X_1^\kappa$ and, since $\tau_1\ge b$, has bounded boost. So $\Phi\circ\gamma_1$ is timelike of $g_2$-length $\ge\tau_1-C\eps^{1-2\delta}$. By \eqref{pos} its endpoints are $C\eps$ from $f_2c,f_2c'$, and moving them there costs $C\eps$ by
+the shifting lemma of the paper, part (c). Hence $\tau_2\ge\tau_1-C\eps^{1-2\delta}$. Conversely let $\gamma_2$ be a maximizer from $f_2c$ to $f_2c'$. By Theorem 3, $\tau_2\ge b/2$, so it has bounded boost. Each of its points is within $Cs$ of some $f_2c''$ with $c\preceq c''\preceq c'$ (take a small diamond along $\gamma_2$). Then $f_1c''\in J_1(f_1c,f_1c')\subset X_1^\kappa$, so $\gamma_2$ is
+within $C(s+\eps)$ of $\Phi(X_1^\kappa)$ and thus in $\Phi(X_1^{\kappa/2})$. Apply the first argument to $\Phi^{-1}\circ\gamma_2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{Copt}}
+Let $\varphi=1+t^2$, $a=c_1\eps$ and $g_2=(1+a\varphi)^2\eta$. The causal relations of $g_1=\eta$ and $g_2$ are identical, and $0\le V_2-V_1\le C_2aV_1$ for every pair. For $c_1$ small $\rho C_2aV_1\le\frac12\sqrt{\Lambda\rho V_1}$, because $V_1$ is bounded. So
+\[|N-\rho V_2|\le\sqrt{\tfrac\Lambda4\rho V_1}+\tfrac\Lambda4+\tfrac12\sqrt{\Lambda\rho V_1}\le\sqrt{\Lambda\rho V_2}+\Lambda,\]
+and $C$ is $(\rho,\Lambda)$-faithful in both. Also $\tau_2\ge(1+a)\tau_1$, which gives the claim on proper times.
+
+Let $p,q=(\mp T,0)$ with $T$ fixed and small, so that $J(p,q)$ is deep in $X_1^\kappa$. Let $\Phi$ be as in the theorem and $\nu:=\|\Phi^*g_2-\eta\|_{C^0(X_1^\kappa)}$, which we may assume to be small. The light cones of $\Phi^*g_2$ are within $C\nu$ of those of $\eta$, so the volume and the proper time of $(p,q)$ change by at most $C\nu$. (Causal curves of
+$g_2$ from $\Phi(p)$ to $\Phi(q)$ stay in $\Phi(X_1^\kappa)$, because $\Phi$ moves points by at most $c$.) As $V=c_d\tau^d$ for $\eta$,
+\[|D(\Phi p,\Phi q)|\le C\nu,\qquad D:=V_2-c_d\tau_2^d .\]
+To first order in $a$, with $V=V_1(p',q')$, $D(p',q')=a\,d\,V\bigl(\langle\varphi\rangle_{J(p',q')}-\langle\varphi\rangle_{[p',q']}\bigr)+O(a^2)$, where the brackets are the means over the flat diamond and over the straight segment. At $(p,q)$ the difference of the means is
+\[T^2\Bigl(\frac2{(d+1)(d+2)}-\frac13\Bigr)<0,\]
+because the slice of the diamond at time $t$ has volume proportional to $(T-|t|)^{d-1}$. By continuity it stays below a negative constant for $(p',q')$ within $c$ of $(p,q)$. So $|D(\Phi p,\Phi q)|\ge C^{-1}a$ and $\nu\ge C^{-1}a$. \hfill$\blacksquare$
+
+\section{Tame constants}\label{tame}
+Theorem D needs a version of Theorem A with small $\kappa$ and control of the constants. We take the proof of Theorem B in the note \emph{A second proof of the finite-density Hauptvermutung} (``SP'' below) and list its constants. It does not use (G2) or Theorems 3, 7, 8.
+
+\paragraph{Convention.} $C,c$ depend only on $\G$ and on the orders of differentiation named, \emph{not} on $\kappa$. A positive quantity is \emph{tame} if it lies between $c\,\kappa^P$ and $C\kappa^{-P}$, where $P$ depends only on $d$ and the orders named. Sums, products, quotients and fixed powers of tame quantities are tame. Put $\sigma=(\Lambda/\rho)^{1/d}=\eps^{2/d}$.
+$P$ may change from line to line, a fixed finite number of times.
+
+\begin{proposition}\label{T}
+For each order $m_1$ there are $P$ and $C$ such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, $0<\kappa\le c$ and $\eps\le C^{-1}\kappa^P$, there is an open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with, on $X_1^\kappa$,
+\[\|\Phi^*g_2-g_1\|_{C^{m_1}}\le C\kappa^{-P}\eps^{3/4},\qquad\|\Phi\|_{C^{m_1+1}}\le C\kappa^{-P},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C\kappa^{-P}\eps .\]
+\end{proposition}
+\begin{proof}
+\emph{(T0) Constants without $\kappa$.} The shifting lemma (a), the Lipschitz bound $|V(x,p)-V(x,q)|\le C d_h(p,q)$ (SP Lemma 3), the bound on the $h$-length of causal curves in $X'$, and density: if $B_h(x,u)\subset X_i$ with $u\ge C\sigma$, then $B_h(x,C\sigma)$ contains an element. None of them mentions $\kappa$. The only exponentials in the whole argument are
+the constant $E$ of the shifting lemma and the bound on $|\gamma'|_h$ along a geodesic. Their exponents are lengths of causal curves, which are at most $C$.
+
+\emph{(T1) Depth (SP Lemma 2).} If $V(x,p)\ge v$, then $B_h(p,cv)\subset J^+(x)$. The proof there gives this directly: if $x\not\le\varphi_{-u}p$ then $V(x,p)\le Cu$.
+
+\emph{(T2) Linear growth (SP Lemma 4).} If $V(x,p)\ge v$ and $p\le q$, then
+\[V(x,q)-V(x,p)\ge c\,v^{d+1}\,d_h(p,q).\]
+Let $a=cv$ be the radius from (T1) and $r=d_h(p,q)$. If $r\le c_0a$, the points $z=\exp_p(-a'(1,\omega))$, $a'\in[c_1a,2c_1a]$, $\omega\cdot\vec k\le0$, fill a null hypersurface piece of area $\ge ca^{d-1}$. The condition for the estimate $\Sigma(z,q)\le-a'k^0$ is $Cr^2\le a'k^0$, which holds for a $c_0$ that does not depend on $a$. The flow time available is at least
+$c\,ar$, so the volume gained is at least $c\,a^dr$. If $r>c_0a$, use a point $q'$ at distance $c_0a$ and monotonicity. The gain is at least $ca^{d+1}\ge c'a^{d+1}r$, as $r\le C$.
+
+\emph{(T3) Depth transfers.} Let $f_1c\in X_1^{\kappa/4}$. There are $p\prec c\prec q$ with $V_1(f_1p,f_1c),V_1(f_1c,f_1q)\ge c\kappa^d$. If $C\eps\le c\kappa^d$, \eqref{vol} and (T1) give $B_{h_2}(f_2c,\kappa_2)\subset X_2$ with $\kappa_2=c\kappa^d$.
+
+\emph{(T4) Coarse Lipschitz bound (SP Step 1).} For $f_1c,f_1\tilde c\in X_1^{\kappa/4}$ with $r=d_{h_1}(f_1c,f_1\tilde c)\le c\kappa$, choose $x$ with $V_1(f_1x,\cdot)\ge c\kappa^d$ at both points and $w$ above both, within $C(r+\sigma)$. By (T2) with $v=c\kappa^d$,
+\[d_{h_2}(f_2c,f_2\tilde c)\le L(r+\sigma),\qquad L=C\kappa^{-d(d+1)} .\]
+Exchanging roles, with $\kappa_2$ for $\kappa$: if $d_{h_2}(f_2c,f_2\tilde c)\le c\kappa_2$ then $d_{h_1}(f_1c,f_1\tilde c)\le L'(d_{h_2}(f_2c,f_2\tilde c)+\sigma)$, $L'=C\kappa^{-d^2(d+1)}$. No closeness of $f_1c,f_1\tilde c$ is assumed. Replace $L$ by $\max(L,L')$. It is tame.
+
+\emph{(T5) Boosts (SP Lemma 6).} If $d_h(x,p)\le R\le c$ and $V(x,p)\ge\kappa_1R^d$, then (T1) in the chart rescaled by $1/R$ shows that $\exp_x^{-1}(p)/R$ has distance $\ge c\kappa_1$ from the light cone. So it is $\gamma$ times bounded away from null with $\gamma\le C/\kappa_1$: a Lorentz transformation of norm $\le C\gamma$ takes its direction to $e_0$.
+
+\emph{(T6) Smoothness at boost $\gamma$ (SP Lemma 5).} Let $w$ have the direction just described. In normal coordinates for the boosted frame, scaled by the length of $Rw$, the metric $g^R$ satisfies $\|g^R-\eta\|_{C^k}\le C_k\gamma^{P_k}R$, since each tensor index and each derivative costs a factor $\le C\gamma$. The implicit function theorem in the proof needs this to be $\le c$ for one fixed $k$ only. So
+$V(x,x+Rw)=R^dv(x,w,R)$ with $v$ smooth for $0\le R\le R_0:=c\gamma^{-P}$, and the $C^k$ norms of $v$ in the original variables are $\le C_k\gamma^{P_k}$. For $\gamma$ tame all of these are tame.
+
+\emph{(T7) Charts (SP Step 2).} In $X_1$ the anchors are at $\exp_{f_1c_*}(-r_2\omega_b)$ with \emph{fixed} $\omega_b$, so $F$ is a chart on a ball of radius $cr_2$, with $c\,r_2^{d-1}\le|dF(v)|\le C\,r_2^{d-1}$ for unit $v$, for all $r_2\le c\kappa$. In $X_2$, by (T4) $d_{h_2}(f_2a_b,f_2c_*)\le CLr_2$ if $\sigma\le r_2$, and by \eqref{vol} $V_2(f_2a_b,f_2c_*)\ge cr_2^d$ if $C\eps\le cr_2^d$.
+So (T5) applies with $R=CLr_2$ and $\kappa_1=cL^{-d}$, and $\gamma\le CL^d$. Neither $L$ nor $\gamma$ depends on $r_2$. Now choose $r_2=c\kappa^P$ so small that $R\le R_0$ in (T6). Then $G$ has tame $C^k$ bounds on a ball of tame radius.
+
+For the lower bound on $dG$ let $v$ be a unit vector and $\mu>0$. By density there is an element $c$ with $f_2c$ within $C\sigma$ of $\exp(\mu v)$. The converse in (T4) puts $f_1c$ within $CL(\mu+\sigma)\le cr_2$ of $f_1c_*$, inside the chart of $F$, and the first inequality in (T4) gives $d_{h_1}(f_1c,f_1c_*)\ge\mu/L-C\sigma$. Hence
+\[c\,r_2^{d-1}\Bigl(\frac\mu L-C\sigma\Bigr)-C\eps\le|G(f_2c)-G(f_2c_*)|\le\mu|dG(v)|+C\kappa^{-P}(\mu^2+\sigma).\]
+With $\mu=c\kappa^{P'}$, $P'$ large, and then $\sigma\le c\kappa^{P''}$, this gives $|dG(v)|\ge c\,r_2^{d-1}/(4L)$, which is tame. The quantitative inverse function theorem gives a chart on a ball whose radius is a quotient of $\min|dG(v)|$ (squared) and bounds on $G$ in $C^2$. So the radius is tame, and $\Phi_*=G^{-1}\circ F$ has tame $C^k$ bounds, as derivatives of an inverse map are
+polynomials in the derivatives of the map divided by powers of the determinant. By \eqref{vol} $d_{h_2}(\Phi_*(f_1c),f_2c)\le C\kappa^{-P}\eps$.
+
+\emph{(T8) Common timelike directions (SP Step 3).} For $x$ in the chart ball and $w$ within a tame distance of $w_0=F_*T/|F_*T|$, the pair $x,x+Rw$ has $\hat V_1\ge c\kappa^PR^d$. As in SP and by (T5), $w+O(\kappa^{-P}(R+\sigma/R))$ has tame distance from the light cone of $\hat g_2$, with a bound that does not depend on $R$. Take $R=c\kappa^{P'}$ with $P'$ large and then $\sigma$ small. So $-\hat g_i(w,w)$ is bounded below by a tame
+constant on $\mathcal B\times W$, with $\mathcal B,W$ balls of tame radius.
+
+\emph{(T9) Extrapolation.} By (T6) $\hat V_i(x,x+Rw)=R^dv_i(x,w,R)$ for $R\le R_0$ with $R_0$ and the $C^k$ bounds tame. Lemma \ref{L2}, rescaled to balls of tame radius, and extrapolation in $R$ from $[R,2R]$ to $0$ with polynomials of degree $<k$ give, with $e=v_1-v_2$,
+\[\sup|e(\cdot,\cdot,0)|\le C_k\kappa^{-P_k}\bigl(\eps R^{-d}+(\sigma/R)^k+R^k\bigr).\]
+Here $k$ is fixed: take $k=8d$ and $R=\eps^{1/(8d)}$, which is $\le R_0/2$ if $\eps\le c\kappa^P$. As $\sigma/R\le\eps^{1/d}$, the bracket is at most $3\eps^{7/8}$. A quadratic form is recovered from its values on $W$ with a tame constant. So $|\hat g_1-\hat g_2|\le C\kappa^{-P}\eps^{7/8}$, and interpolation with order $7m_1$ gives $C\kappa^{-P}\eps^{3/4}$ in $C^{m_1}$.
+
+\emph{(T10) Gluing.} All radii are now at least a tame $r_4$. The covering by balls of radius $r_4/2$ around an $r_4/4$-separated set has multiplicity $\le C$, and the partition of unity has $C^k$ bounds $C_kr_4^{-k}$. By Lemma \ref{L2} and interpolation the local maps differ by $C\kappa^{-P}\eps$ in $C^0$ and by $C\kappa^{-P}\eps^{3/4}$ in $C^{m_1+1}$. The centre of mass, a smooth
+function of nearby points and weights with bounds from $\G$, has the same bounds. $\Phi$ is injective on balls of a tame radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, elements near $x,\tilde x$ have $f_2$-images within $C\kappa^{-P}\sigma\le c\kappa_2$ of each other, so by the converse in (T4) $d_{h_1}(x,\tilde x)\le C\kappa^{-P}\sigma<r_5$ for $\eps\le c\kappa^P$, a contradiction.
+
+The conditions on $\eps$ collected on the way are finitely many inequalities of the form $\eps\le c\kappa^P$.
+\end{proof}
+
+\section{Proof of Theorem \ref{D}}
+Write $\hat g:=\Phi^*g_2=g_1+h$, and $\kappa=\eps^{\delta'}$ with $\delta'$ to be chosen small. $C$ does not depend on $\kappa$.
+
+\medskip\noindent\textbf{Step 1. A crude map.} Let $m_1$ be a fixed order, depending only on $d$, with $m_1\ge d$ and at least the orders at which the proof of Theorem A uses closeness to its starting map: $m_1\ge k_0(j)+1$ for $j\le k_0(0)+1$, in the notation of Lemma \ref{L1}. Apply Proposition \ref{T} on $X_1^{\kappa'}$, $\kappa'=c_0^2\kappa/4$. If $\delta'$ is small, depending on $P(m_1)$, then $C\kappa'^{-P}\le\eps^{-1/8}$ for small $\eps$, so $\Phi$ is defined near $X_1^{\kappa'}$, is injective, has values in $X_2$, and
+\begin{equation}\label{thin}\|h\|_{C^{m_1}}\le\eps^{1/2},\qquad\|\Phi\|_{C^{m_1+1}}\le\eps^{-1/8},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le\eps^{1/2}.\end{equation}
+
+\noindent\textbf{Step 2. No large boosts near the boundary.}
+\emph{In the core.} Let $\Phi_0$ be the map of Proposition \ref{T} for the \emph{fixed} depth $\kappa_0/2$. Its $C^{m_1+1}$ norm is at most $C$. On $X_1^{\kappa_0/2}$ both $\Phi$ and $\Phi_0$ are within $\eps^{1/2}$ of $f_1c\mapsto f_2c$ on a $C\sigma$-dense set. Lemma \ref{L2} with a fixed $k\ge d$, $k\le m_1$, gives $|\Phi-\Phi_0|\le C(\eps^{1/2}+\sigma^k\eps^{-1/8})\le C\eps^{1/2}$ in charts,
+and interpolation with the second derivatives, which are $\le2\eps^{-1/8}$, gives $|d\Phi-d\Phi_0|\le C(\eps^{1/2}\eps^{-1/8})^{1/2}=C\eps^{3/16}$ on $X_1^{\kappa_0}$. So $|d\Phi|\le C$ there.
+
+\emph{Near the boundary.} Let $x\in X_1^{c_0\kappa/2}$, and let $\beta$ be one of the curves in (R2) for the depth $c_0\kappa/2$. It lies in $X_1^{c_0^2\kappa/2}$, where \eqref{thin} holds. Let $|\beta'|_{h_1}=1$ and, say, $\beta$ be future directed. Its length is at most $C$. Let $E$ be a vector field along $\beta$ parallel for $\hat g$. By \eqref{thin} the Christoffel symbols of $\hat g$ are bounded, so $|E|_{h_1}$ varies by a bounded factor.
+The image $d\Phi(E)$ is $g_2$-parallel along $\Phi\circ\beta$, so its $h_2$-norm varies by at most a factor $\exp(CL)$, where $L$ is the $h_2$-length of $\Phi\circ\beta$. By \eqref{thin} $\beta'+C\eps^{1/2}T_1$ is future causal for $\hat g$. ($d\Phi$ respects the time orientations, since it maps timelike pairs of elements to timelike pairs.) So $(\Phi\circ\beta)'$ differs from a future causal vector of $g_2$ by at most
+$C\eps^{1/2-1/8}$, and $|(\Phi\circ\beta)'|_{h_2}\le C\frac d{du}(t_2\circ\Phi\circ\beta)+C\eps^{1/4}$. As $t_2$ varies by at most $H$ on $X_2$, $L\le C$. There are at most $N$ curves, so $|d\Phi|\le C$ on $X_1^{c_0\kappa/2}$. Since $|\det d\Phi|$ in orthonormal frames is close to $1$, also $|(d\Phi)^{-1}|\le C$. Finally the identity
+\begin{equation}\label{conn}\partial_\mu\partial_\nu\Phi^A=\Gamma[\hat g]^\lambda_{\mu\nu}\,\partial_\lambda\Phi^A-\Gamma[g_2]^A_{BC}(\Phi)\,\partial_\mu\Phi^B\partial_\nu\Phi^C\end{equation}
+and its derivatives bound $\Phi$ in $C^{m_1+1}$ on $X_1^{c_0\kappa/2}$ by a constant $C$ \emph{independent of} $\kappa$.
+
+\medskip\noindent\textbf{Step 3. Theorem A at scale $\kappa$.} Let $x\in X_1^{c_0\kappa}$, so $B(x,c_0\kappa/2)\subset X_1^{c_0\kappa/2}$. Use charts at $x$ and $\Phi(x)$ and divide lengths by $\kappa$ in both. In the rescaled picture the metrics are within $C\kappa$ of $\eta$ with all derivatives bounded. $\Phi$ has bounded first derivatives with bounded inverse, and its derivatives of order $2,\dots,m_1+1$ are $O(\kappa)$. So $\Phi$ is nearly affine, and it maps a ball of radius $c$ onto a set in the rescaled $X_2$ that
+contains a ball of radius $c^2$. Moreover $\|h\|_{C^{m_1}}\le\eps^{1/2}$, $|\Phi(f_1c)-f_2c|\le\kappa^{-1}\eps^{1/2}\le\eps^{1/4}$, elements are $C\sigma/\kappa$-dense, and \eqref{vol} divided by $\kappa^d$ reads
+\[|V_1-V_2|\le C\eps_\kappa,\qquad\eps_\kappa:=\eps\kappa^{-d}.\]
+These are the properties of $\Phi_0$ and $\eps$ that the proof of Theorem A uses from its Step 1 on, with $m_0=m_1$. All constants in that proof depend on the bounds just listed, which do not involve $\kappa$. The density enters only through conditions such as $(\sigma/\kappa)^{k/2}\le\eps_\kappa$, true for a fixed $k$. So we get volume coordinates, glued over a covering by balls of radius $c\kappa$ with bounded multiplicity, and a new map, again called $\Phi$, with
+\begin{equation}\label{scaled}
+\kappa^{j}\,|\partial^jh|\le C_j\,\eps_\kappa^{1-\delta}\quad\text{on }X_1^{c_0\kappa}\text{ for each fixed }j,\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C\kappa\eps_\kappa .
+\end{equation}
+It is $C^1$-close to the old one, so still $|d\Phi|\le C$. The point is that each derivative costs exactly one factor $\kappa^{-1}$, for every order $j$, while in Proposition \ref{T} the power depends on the order in an uncontrolled way.
+
+\medskip\noindent\textbf{Step 4. Extension.} Let $J$ be the largest integer with $\delta'(J+d)\le1-\delta$. By \eqref{scaled} $|\partial^jh|\le C$ for $j\le J$, and \eqref{conn} with its derivatives bounds the derivatives of $\Phi$ up to order $J+1$ on $X_1^{c_0\kappa}$, uniformly in $\kappa$. Let $\Omega$ be the Lipschitz domain of (R1), $X_1^\kappa\subset\Omega\subset X_1^{c_0\kappa}$.
+
+\emph{Local extension.} Uniformly Lipschitz domains are locally quasiconvex: points of $\Omega$ at small distance $r$ are joined in $\Omega$ by a curve of length $\le Cr$. As $|d\Phi|\le C$, there is a radius $r_6>0$ independent of $\kappa$ such that for every $y\in\Omega$ the relevant component of $\Omega\cap B(y,r_6)$ is mapped into the half-size part of one chart of $M_2$. In this chart $\Phi$ is $\R^d$-valued, and Stein's extension operator, which is bounded on all
+$C^k$ at once with norms depending only on the Lipschitz constants, extends it to $B(y,r_6/2)$ as a smooth map $\Phi_y$ with uniform $C^{J+1}$ bounds.
+
+\emph{Gluing.} Take points $y_\alpha$ whose balls $B(y_\alpha,r_6/4)$ cover $X_1$ with bounded multiplicity, and a partition of unity $\chi_\alpha$ with uniform bounds. The $\Phi_{y_\alpha}$ agree on $\Omega$ and have bounded derivatives, so at distance $\le C\kappa$ from $\Omega$ they are within $C\kappa$ of each other. Hence their $h_2$-centre of mass with weights $\chi_\alpha$ is defined on the $C\kappa$-neighbourhood of $\Omega$, which contains $X_1$. It is smooth with uniform $C^{J+1}$ bounds and equals $\Phi$ on $\Omega$.
+Call it $\Phi$ again. Its values lie in $M_2$ within $C\kappa$ of $X_2$.
+
+\emph{Taylor's formula.} Now $h$ is defined near $X_1$ with $|\partial^jh|\le C$ for $j\le J$. A point $x\in X_1$ is within $C\kappa$ of some $y\in\Omega$. By Taylor's formula at $y$ and \eqref{scaled}, for $l\le m$,
+\[
+|\partial^lh(x)|\le C\sum_{i<J-l}\kappa^i|\partial^{l+i}h(y)|+C\kappa^{J-l}\le C\kappa^{-m}\eps_\kappa^{1-\delta}+C\kappa^{J-m}.
+\]
+The first term is at most $C\eps^{1-\delta-\delta'(m+d)}$. As $\delta'(J+1+d)>1-\delta$, the second is at most $C\eps^{1-\delta-\delta'(m+d+1)}$. For $\delta'(m+d+1)\le\delta$ both are $O(\eps^{1-2\delta})=O((\Lambda/\rho)^{1/2-\delta})$.
+
+\emph{Injectivity} on $X_1^\kappa$. By Step 3 $\Phi$ is injective on balls of radius $c\kappa$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge c\kappa$, elements within $C\sigma$ of $x,\tilde x$ have $f_2$-images within $C(\sigma+\eps\kappa^{-d})$ of each other. The converse in (T4) gives $d_{h_1}(x,\tilde x)\le C\kappa^{-P}(\sigma+\eps\kappa^{-d})<c\kappa$ for $\delta'$ small, a contradiction. Since $\delta'$ was restricted only by $d,m,\delta$ and the fixed order $m_1$, this
+proves the theorem. \hfill$\blacksquare$
+
+\section{What is and is not settled}
+\begin{enumerate}
+\item \textbf{The loss $\delta$.} It comes from interpolation: \eqref{key} controls $h$ by $\eps$ and by higher derivatives of $h$. Removing it needs an estimate without loss of derivatives for the linearized volume function at a fixed scale. By Theorem C at most the factor $(\Lambda/\rho)^{-\delta}$ can be gained.
+\item \textbf{Smoothness is used heavily.} The number of derivatives of the metrics that must be bounded grows as $\delta\to0$. For metrics with only a few bounded derivatives \eqref{key} still gives a rate, but a smaller one.
+\item \textbf{Null pairs.} Corollary B needs $\tau_1\ge b$. For nearly null pairs an error $\eps$ in position costs $\sqrt\eps$ in proper time.
+\item \textbf{Boundary.} Theorem D controls the metrics up to the boundary. It does not say that the boundary of $X_1$ is mapped near that of $X_2$, nor where elements within $\eps^{\delta'}$ of the boundary go. Whether (R1), (R2) can be dropped is open. (R2) is used only to bound boosts near the boundary.
+\item \textbf{What to check first.} In Theorem A, Step 3 and \eqref{key}. In Theorem D, items (T2), (T6) and (T7) of Section \ref{tame}, and the claim in Step 3 that nothing there depends on $\kappa$.
+\item \textbf{Dependence.} Theorem A uses Theorem 8 only as a qualitative starting point, so any later change to the exponent there does not matter here. Theorem D uses Proposition \ref{T} and the later steps of the proof of Theorem A, and so neither (G2) nor Theorems 3, 7, 8.
+\end{enumerate}
+\end{document}

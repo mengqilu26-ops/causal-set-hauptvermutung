@@ -22,7 +22,7 @@ Let one finite causal set $C$ embed into two compact, causally convex spacetime 
 elements in every causal interval equal to $\rho\times$volume up to Poisson-size errors. We prove, with constants uniform over regions of bounded geometry:
 (i) the dimensions agree once one region is long compared with the discreteness length; (ii) the Lorentzian distances agree on $C$ up to $O(s^{1/2})$ with explicit constants, where $s\sim(\Lambda/\rho)^{1/d}$ is the discreteness length up to
 a logarithm, and up to $O(s^\beta)$ for all pairs, nearly null or not, with $\beta=\min(1,2d/(d+4))$; (iii) away from the boundary there is a diffeomorphism $\Phi$ onto its image, matching the two embeddings
-up to $O((\Lambda/\rho)^{1/2})$, with $\|\Phi^*g_2-g_1\|_{C^m}=O((\Lambda/\rho)^{1/2-\delta})$ for every $m$ and $\delta>0$, in every dimension. The exponent $\frac12$ is optimal. For complete non-compact spacetimes we prove uniqueness in the limit if the embeddings do not drift apart, and show that it fails otherwise. Poisson sprinklings satisfy the
+up to $O((\Lambda/\rho)^{1/2})$, with $\|\Phi^*g_2-g_1\|_{C^m}=O((\Lambda/\rho)^{1/2-\delta})$ for every $m$ and $\delta>0$, in every dimension. The exponent $\frac12$ is optimal, and the rate holds up to the boundary if that is regular. For complete non-compact spacetimes we prove uniqueness in the limit if the embeddings do not drift apart, and show that it fails otherwise. Poisson sprinklings satisfy the
 hypothesis with probability tending to one. Only order and interval counts are used. The constants must depend on geometry and size, because known
 counterexamples show that the statement fails without such control.
 \end{abstract}
@@ -137,7 +137,7 @@ they admit a correspondence of distortion at most $C_*s^{1/2}$.
 \end{theorem}
 
 \begin{theorem}[Uniqueness in the limit]\label{thm:rigid}
-Let $X_i\subset M_i$, $i=1,2$, be compact and causally convex with nonempty interiors, of dimensions at least $2$. Suppose for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_i^n,\Lambda_n)$-faithful embeddings in $X_i$ and
+Let $X_i\subset M_i$, $i=1,2$, be compact and causally convex with nonempty interiors, of dimensions at least $2$. Suppose for $n\in\mathbb N$ there are finite causal sets $C_n$ with $(\rho_i^n,\Lambda_n)$-faithful embeddings in $X_i$, each at its own density $\rho_i^n$, and
 $\Lambda_n/\rho_i^n\to0$. Then the dimensions are equal, $\rho_1^n/\rho_2^n$ has a limit $\lambda\in(0,\infty)$, and there is a diffeomorphism $\phi:\operatorname{int}X_1\to\operatorname{int}X_2$ with $\phi^*g_2=\lambda^{2/d}g_1$. For $\rho_1^n=\rho_2^n$ it is an isometry.
 \end{theorem}
 Here neither thickness nor equal dimension nor equal density is assumed.
@@ -536,6 +536,28 @@ the Killing fields are the multiples of $\partial_0$. $F$ maps $\partial_0$ to $
 \end{proof}
 The two spacetimes contain nearly the same regions, but in different places. So order and number do not determine a complete spacetime, even as $\rho\to\infty$.
 
+\section{Metrics up to the boundary}\label{sec:boundary}
+Theorem~\ref{thm:rate} extends to the whole region if its boundary is regular in the following sense, with constants $N,c_0,\kappa_0$.
+\begin{itemize}
+\item[(R1)] For $0<\kappa\le\kappa_0$ there is a domain between $X_1^\kappa$ and $X_1^{c_0\kappa}$ that is Lipschitz with uniform constants, and every point of $X_1$ is within $\kappa/c_0$ of it.
+\item[(R2)] For $0<\kappa\le\kappa_0$ every point of $X_1^\kappa$ is joined to $X_1^{\kappa_0}$ by at most $N$ causal curves, alternately future and past directed, inside $X_1^{c_0\kappa}$.
+\end{itemize}
+A flat causal diamond satisfies both, with $N=2$.
+
+\begin{theorem}[Metrics up to the boundary]\label{thm:bdry}
+Let $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, and let $X_1$ satisfy \textup{(R1), (R2)}. Let $m\in\mathbb N$, $\delta\in(0,\frac12)$. There are $\delta',\varepsilon_*,C_*>0$, depending only on $\G,N,c_0,\kappa_0,m,\delta$, such that for $\varepsilon:=(\Lambda/\rho)^{1/2}\le\varepsilon_*$ there is a smooth map $\Phi:X_1\to M_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1)}\le C_*\Bigl(\frac\Lambda\rho\Bigr)^{\frac12-\delta}.\]
+On $X_1^{\varepsilon^{\delta'}}$ the map $\Phi$ is injective with values in $X_2$, and $d_{h_2}(\Phi(f_1c),f_2c)\le C_*(\Lambda/\rho)^{\frac12-\delta}$ there.
+\end{theorem}
+The full proof is in the companion note \texttt{notes/metric-rate.tex}, Sections~5 and~6 (Theorem~D there). It uses the second proof of the interior rate in \texttt{notes/second-proof.tex}, which needs neither (G2) nor Theorem~\ref{thm:metric}. In outline:
+\begin{enumerate}
+\item In that second proof every constant is at most a fixed power of $1/\kappa$, where $\kappa$ is the distance to the boundary. So it applies at depth $\kappa=\varepsilon^{\delta'}$ for $\delta'$ small, with a crude bound for finitely many derivatives.
+\item Along the causal curves of (R2), $d\Phi$ carries parallel fields of $\Phi^*g_2$ to parallel fields of $g_2$. Images of causal curves are nearly causal, so their length is bounded by the height of $X_2$. Hence $|d\Phi|\le C$ independently of $\kappa$: there are no large boosts near the boundary.
+\item With this bound, the proof of Theorem~\ref{thm:rate} can be run in balls of radius $\sim\kappa$, rescaled to unit size, with constants independent of $\kappa$. Each derivative then costs exactly one factor $\kappa^{-1}$, for every order.
+\item So derivatives of $\Phi^*g_2-g_1$ up to an order $J\sim1/\delta'$ are bounded uniformly at depth $\kappa$. Extend $\Phi$ across the remaining layer of width $\sim\kappa$ by Stein's extension theorem and apply Taylor's formula to order $J$.
+\end{enumerate}
+The theorem does not say that $\partial X_1$ is mapped near $\partial X_2$, nor where elements in the layer of width $\varepsilon^{\delta'}$ go.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -554,12 +576,12 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \paragraph{What remains open.}
 \begin{enumerate}
 \item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$.
-\item Closeness of the metrics is proved away from the boundary only. Up to the boundary we have Theorem~\ref{thm:GH}.
+\item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
 \item For complete spacetimes at fixed density only local or relative statements can hold (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
-\paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower} and~\ref{sec:noncompact},
+\paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
 extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$.
 
 \begin{thebibliography}{9}
