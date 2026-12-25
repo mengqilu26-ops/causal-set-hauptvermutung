@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathcal G}\newcommand{\B}{\mathcal B}\newcommand{\eps}{\varepsilon}
+\title{The exact rate for analytic geometries}
+\author{Working note for the causal set project, not peer reviewed}\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Theorem 9 of the paper says that two regions of bounded geometry sharing a $(\rho,\Lambda)$-faithful causal set have metrics that agree up to $\eps^{1-\delta}$, $\eps=(\Lambda/\rho)^{1/2}$, and Theorem 29 that $\delta=0$ is impossible. For classes with uniform \emph{analytic} bounds we find the exact order in $C^0$: it is $\eps\,(\log\frac1\eps)^{d/2}$, from above and from below. In $C^m$ it is $\eps(\log\frac1\eps)^{m+d/2}$ for $m\ge2$.
+\end{abstract}
+
+\section{Result}
+Notation is that of the paper and of the note \texttt{second-proof} (cited as [S]). For $K>0$ let $\G_K$ be the class $\G$ of Definition 6 with $|\partial^jg|\le K^{j+1}j!$ in the charts, for all $j\ge1$. (The bounds on the time function $t$ may be any fixed ones.) Put $\eps=(\Lambda/\rho)^{1/2}$, $n=\log\frac1\eps$.
+\begin{theorem}\label{T}
+(a) Let $\kappa>0$, $m\ge0$. There are $C_*,\eps_*>0$ depending only on $\G_K,\kappa,m$ such that if $X_1,X_2\in\G_K$ share $C$ through $(\rho,\Lambda)$-faithful embeddings $f_i$ and $\eps\le\eps_*$, there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\,\eps\,n^{m+d/2},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\eps\quad(f_1c\in X_1^\kappa).\]
+(b) Suppose $\G_K$ contains neighbourhoods, in the sense of its norms, of a flat diamond of unit duration. For $\kappa$ small and all large $\rho$, with $\Lambda=C\log\rho$, there are $X_1,X_2\in\G_K$ that share a $(\rho,\Lambda)$-faithful set, while $\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\ge c\,\eps\,n^{m+d/2}$, for $m=0$ and for each fixed $m\ge2$, for every smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$.
+\end{theorem}
+The constants depend on $K$. So the optimal $C^0$ error in $\G_K$ is $\eps(\log\frac1\eps)^{d/2}$ up to constants, in the sense that no better function of $\eps$ holds for all $(\rho,\Lambda)$: the lower bound is along $\Lambda=C\log\rho$. The same is true of $\eps\,n^{m+d/2}$ in $C^m$, $m\ge2$. For $m=1$ we have no written proof of the lower bound.
+
+The proof of (a) is that of [S], Theorem B, with two changes in its Step 3. First, small diamonds are used with their own, smaller Poisson error. Secondly, a point $x$ is looked at from both sides: diamonds from $x$ to $x+Rw$ and from $x-Rw$ to $x$ are values of one analytic function of $R$, at $R$ and at $-R$. So $R=0$ is an interior point, and nothing is lost in passing to it from $|R|\ge1/n$. One-sided extrapolation would only allow $R\ge n^{-2}$ and give $n^d$.
+
+\section{Two lemmas}
+\begin{lemma}[Analytic volume function]\label{A} In [S], Lemma 6, let the metric satisfy the bounds of $\G_K$. Then $v(x,w,R)$ extends to a holomorphic function, bounded by $C$, for $x,w$ in complex neighbourhoods of uniform size of the real sets considered there and $R$ in a complex disc $|R|<R_0$ about $0$. For real $R\in(-R_0,0)$
+\begin{equation}\label{neg}|R|^d\,v(x,w,R)=V(x+Rw,\,x)=V(x-|R|w,\,x).\end{equation}
+\end{lemma}
+\begin{proof} $g$ extends holomorphically to a uniform complex neighbourhood of the chart. Solutions of ordinary differential equations with holomorphic data, inverse functions and implicit functions are holomorphic, on neighbourhoods controlled by the bounds. The proof of [S], Lemma 6, consists of such steps: $\tilde w=\exp_x^{-1}(x+Rw)/R$, with value $w$ at $R=0$; a Gram--Schmidt frame; the metric $g^R(\xi)$, the pull-back of $g$ under $\xi\mapsto\exp_x(R|\tilde w|\xi)$ divided by $(R|\tilde w|)^2$, equal to $\eta$ at $R=0$; its world function and $Q$; the functions $k$ and $l$. In the final integral use affine substitutions, first in $\theta$ and then in $x$, that make all limits of integration constant. The integrand is then holomorphic in the parameters ($\sqrt{|g^R|}$ is close to $1$), and so is the integral.
+
+All these steps make sense for real $R$ of either sign. For $R<0$ the map $\xi\mapsto\exp_x(R|\tilde w|\xi)$ reverses time. So it maps $D_R=J^+_{g^R}(0)\cap J^-_{g^R}(e_0)$ onto $J^-(x)\cap J^+(\exp_x(R\tilde w))=J(x+Rw,x)$, which gives \eqref{neg}.
+\end{proof}
+
+\begin{lemma}[Values at a gap]\label{H} Let $a\ge0$, $A\ge1$. There is $C=C(a,A)$ such that for $0<\mu\le e^{-4}$ and $r=1/\log\frac1\mu$: if $f$ is holomorphic near the closed unit disc, $|f|\le A$ there, and $|f(R)|\le\mu|R|^{-a}$ for real $R$ with $r\le|R|\le1$, then $|f(0)|\le C\mu\,(\log\frac1\mu)^{a}$.
+\end{lemma}
+\begin{proof} Let $E=[-1,-r]\cup[r,1]$, $\Omega=\{|z|<1\}\setminus E$, and let $u$ be the harmonic measure of the unit circle in $\Omega$: harmonic, $0$ on $E$, $1$ on the open arcs.
+
+\emph{Claim: $u(0)\le Cr$.} Let $S=\sqrt{r^2-z^2}$ on $\mathbb C$ minus the real points with $|z|\ge r$, with $S(0)=r$. This set is simply connected, and $P=\mathrm{Re}\,S$ is positive on it, since $r^2-z^2$ is not in $(-\infty,0]$ there. $P$ is harmonic and tends to $0$ at the slits. Moreover $P\ge|\mathrm{Im}\,z|$: let $S=P+iq$, $z=x+iy$, so $P^2-q^2=r^2-x^2+y^2$ and $Pq=-xy$. If $P<|y|$ then $y\neq0$ and $|q|\ge|x|$, so $P^2-q^2<y^2-x^2$, a contradiction. On $|z|=\frac12$ we have $u\le C|\mathrm{Im}\,z|$. This is trivial away from the real axis, and near $\pm\frac12$ (where $r\le\frac14$ is used) it follows by reflecting $u$ oddly in the real axis, which gives a harmonic function bounded by $1$ in a disc of radius $\frac14$. So $u\le CP$ on $|z|=\frac12$, and on $E$ both vanish. By the maximum principle $u(0)\le CP(0)=Cr$.
+
+$\log|f|$ is subharmonic. With $\omega$ the harmonic measure of $\Omega$ at $0$, so $\omega(E)=1-u(0)$,
+\[\log|f(0)|\le\int_E\bigl(\log\mu+a\log\tfrac1{|R|}\bigr)d\omega(R)+u(0)\log A\le\log\mu+Cr\log\tfrac1\mu+a\log\tfrac1r+\log A .\]
+As $r\log\frac1\mu=1$, this is the claim.
+\end{proof}
+
+\section{Proof of Theorem \ref{T}(a)}
+We follow [S], proof of Theorem B. Steps 0, 1, 2 are unchanged. By Lemma \ref{A} at a fixed scale, the charts $F,G$ and their inverses are holomorphic with bounds on complex neighbourhoods of uniform size. So the metrics $\hat g_i$ on $\B$ extend holomorphically, with uniform bounds. Take $\B,W$ as there, and slightly larger real sets $\B^+,W^+$ on which the same holds. Let $v_i$ belong to $\hat g_i$, $e=v_1-v_2$. After a fixed rescaling of $R$, Lemma \ref{A} applies on $|R|\le1$.
+
+\emph{Step 3a. Small diamonds.} Let $r=1/n$, $r\le R\le1$, and let $c,c'\in C$ have $F(f_1c)=x$, $F(f_1c')=x+Rw$, $(x,w)\in\B^+\times W^+$. Both volumes $V_i$ of this pair are at most $CR^d$: for $i=1$ clearly, and for $i=2$ since the counts agree and $R^d\ge\eps^2=\Lambda/\rho$. So faithfulness gives
+\begin{equation}\label{faithf}|V_1(f_1c,f_1c')-V_2(f_2c,f_2c')|\le2\sqrt{\Lambda CR^d/\rho}+2\Lambda/\rho\le C\eps R^{d/2}+2\eps^2\le C\eps R^{d/2}.\end{equation}
+The points $G(f_2c),G(f_2c')$ are within $C\eps$ of $x,x+Rw$, by [S], (match). The function $\hat V_2(x,y)=R^dv_2(x,(y-x)/R,R)$ has derivatives at most $CR^{d-1}$ in $x$ and $y$ near this pair ($\eps\ll R$). So
+\[|e(x,w,R)|\le CR^{-d}\bigl(\eps R^{d/2}+\eps R^{d-1}\bigr)\le C\eps R^{-d/2}\qquad(d\ge2).\]
+For fixed $R$ such $(x,w)$ are $C\sigma/R$-dense in $\B^+\times W^+$, $\sigma=\eps^{2/d}$. By [S], Lemma 8, with a fixed $k>d/2$, the same bound holds on all of $\B\times W$, since $(\sigma n)^k\le\eps$ for $\eps\le\eps_*$.
+
+For $-1\le R\le-r$ use pairs $c'\prec c$ with $F(f_1c)=x$, $F(f_1c')=x-|R|w$ and \eqref{neg}. In the same way $|e(x,w,R)|\le C\eps|R|^{-d/2}$ on $\B\times W$.
+
+\emph{Step 3b. Passage to $R=0$.} For fixed $(x,w)\in\B\times W$ apply Lemma \ref{H} to $f=e(x,w,\cdot)$ with $a=d/2$ and $\mu=C\eps$. (The $r$ of the lemma is $1/\log\frac1{C\eps}$, slightly larger than $1/n$.) So $|e(x,w,0)|\le C\eps n^{d/2}$. As $e(x,w,0)=c_d[(-\hat g_1(w,w))^{d/2}-(-\hat g_2(w,w))^{d/2}]$ and $W$ is open, $|\hat g_1-\hat g_2|\le C\eps n^{d/2}$ on $\B$.
+
+\emph{Step 3c. Derivatives.} Let $f$ be holomorphic and bounded by $A$ in a complex neighbourhood of uniform size of a real segment, $|f|\le\mu$ on the segment. By the two-constants theorem $|f(z)|\le C\mu^{1-C|{\rm Im}z|}$ over a smaller segment. For $|\mathrm{Im}\,z|\le1/\log\frac1\mu$ this is $\le C\mu$, and Cauchy's estimate gives $|f^{(j)}|\le C_j\mu(\log\frac1\mu)^j$. Apply this on all real lines; mixed derivatives follow by polarization. So $\|\hat g_1-\hat g_2\|_{C^m}\le C\eps n^{m+d/2}$ on a smaller $\B$.
+
+\emph{Step 4. Gluing.} The local maps $\Phi_\alpha$ are holomorphic with uniform bounds. On overlaps they differ by at most $C\eps$ in $C^0$, hence by $C\eps n^{j}$ in $C^j$, by the last argument. The centre of mass $\Phi$ is within $C\eps$ of each $\Phi_\alpha$ in $C^0$, and within $C\eps n^{m+1}$ in $C^{m+1}$. So replacing $\Phi_\alpha$ by $\Phi$ changes the pulled-back metric by at most $C\eps n^{m+1}\le C\eps n^{m+d/2}$ in $C^m$, as $d\ge2$. The rest of Step 4 is unchanged. \hfill$\blacksquare$
+
+\section{Proof of Theorem \ref{T}(b)}
+Let $g_1=\eta$, $g_2=(1+a\cos kx^1)^{2/d}\eta$ on a flat diamond of unit duration, $k=c_1n$ and $a=c_2\eps k^{d/2}$. On $|\mathrm{Im}\,x|\le b$ we have $|a\cos kx^1|\le ae^{kb}\le c_2c_1^{d/2}\eps^{1-c_1b}n^{d/2}$. For fixed $b=b(K)\ge1/K$ and $c_1$ with $c_1b<1$ this tends to $0$ with $\eps$. So $g_2-\eta$ is small in every norm of $\G_K$ by Cauchy's estimates, and $g_2\in\G_K$. By the transfer of faithfulness in the paper's Section 11, for $c_2\le1/(2A_d)$ every $(\rho,\Lambda)$-faithful set for $\eta$ is $(\rho,\frac94\Lambda)$-faithful for $g_2$, and by Theorem 4 there are such sets. By the note \texttt{statistics}, Lemma 3, $\|\Phi^*g_2-g_1\|_{C^0}\ge c\,a$ for every $\Phi$, with $c$ independent of $k\ge k_0$. This is $c\,\eps n^{d/2}$.
+
+\emph{Derivatives.} Let $m\ge2$ and $\nu=\|\Phi^*g_2-\eta\|_{C^m(X_1^\kappa)}$. We may assume $\nu\le1$ small, and by the proof of the quoted lemma the image of $\Phi$ contains a fixed ball. Let $j=\lfloor m/2\rfloor-1$ and $S=\Box^j\mathrm{Scal}(g_2)$. This is $\pm c'a\,k^{2+2j}\cos kx^1$ up to a relative error $O(a)$, $c'\ne0$, also after one more derivative. If $m=2+2j$ is even, $S\circ\Phi=\Box^j\mathrm{Scal}(\Phi^*g_2)=O(\nu)$, because the corresponding quantity of $\eta$ is zero. If $m=3+2j$ is odd, $g_2(dS,dS)\circ\Phi$ is the square of $d(S\circ\Phi)=O(\nu)$ in the metric $\Phi^*g_2$, so it is $O(\nu^2)$, while $g_2(dS,dS)$ is $\ge c\,(ak^{3+2j})^2$ somewhere in every fixed ball. In both cases $\nu\ge c\,ak^m\ge c\,\eps n^{m+d/2}$. \hfill$\blacksquare$
+
+\begin{remark} Where the logarithms come from: a wave of frequency $k$ changes volumes only by a factor $k^{-d/2}$ of its amplitude, and in an analytic class amplitude $\eps$ allows frequencies up to $\log\frac1\eps$. The upper bound says that this is the only effect. If only $J$ derivatives are bounded, the same example gives $\eps^{2J/(2J+d)}$ as a lower bound.\end{remark}
+\begin{remark} For a sprinkling $\Lambda\sim\log\rho$, so the $C^0$ error is at most $C\rho^{-1/2}(\log\rho)^{(d+1)/2}$.\end{remark}
+\begin{remark} All of this rests on [S] (Lemmas 1--8 and Steps 0--2, 4), which has been read by an AI referee but by no person. The script \texttt{check\_analytic.py} tests Lemma \ref{H} for polynomials by linear programming.\end{remark}
+\end{document}

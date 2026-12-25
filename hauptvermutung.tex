@@ -658,6 +658,14 @@ Precise statements and proofs are in \texttt{notes/fixed-density.tex} (Theorems 
 
 The hypotheses can be met. For large $\rho$ every $M\in\mathcal B$ contains locally $(\rho,A\log\rho)$-faithful sets, by the Lov\'asz local lemma. For (a) there are cut-and-project sets in every dimension. The theorem contains the relative form of uniqueness: along curves of bounded boost, proper time changes by a factor $1+O((\Lambda/\rho)^{1/2-\delta})$, however long they are. It also explains Theorem~\ref{thm:drift}, where $\Phi$ is a translation that moves off to infinity. With local faithfulness, exact uniqueness fails in every dimension $d\ge2$. Sprinklings of Minkowski space do not satisfy (a), and we do not know whether matching is automatic in general.
 
+\section{The exact loss for analytic bounds}\label{sec:analytic}
+\begin{theorem}[Exact rate for analytic bounds]\label{thm:analytic}
+Let $\G_K$ be the class $\G$ with $|\partial^jg|\le K^{j+1}j!$ in the charts, and $\varepsilon=(\Lambda/\rho)^{1/2}$. For $X_1,X_2\in\G_K$ the bound of Theorem~\ref{thm:rate} can be replaced by
+\[\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\,\varepsilon\,\bigl(\log\tfrac1\varepsilon\bigr)^{m+d/2},\]
+$C_*$ depending on $\G_K,\kappa,m$. For $m=0$ and for $m\ge2$ no better function of $\varepsilon$ is possible.
+\end{theorem}
+So with uniform analytic bounds the loss is exactly a power of the logarithm. The proof is in \texttt{notes/analytic.tex}. The ratio $\Vol(x,x+Rw)/R^d$ is an analytic function of $R$, and its values at negative $R$ belong to the diamonds on the other side of $x$. So the metric at $x$ is the value of this function at an interior point $R=0$, and it can be read off from $|R|\ge1/\log\frac1\varepsilon$ at the cost of a constant. At this scale the relative Poisson error is $\varepsilon(\log\frac1\varepsilon)^{d/2}$. The waves of Theorem~\ref{thm:delta} show that this cannot be avoided.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -677,14 +685,14 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 
 \paragraph{What remains open.}
 \begin{enumerate}
-\item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$. By Theorem~\ref{thm:delta} some loss is unavoidable, but for analytic bounds a power of the logarithm may be enough.
+\item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$. By Theorem~\ref{thm:delta} some loss is unavoidable. For analytic bounds Theorem~\ref{thm:analytic} gives the exact loss.
 \item Up to the boundary, closeness of the metrics needs the conditions (R1) and (R2) of Theorem~\ref{thm:bdry}. For thick regions without them we have Theorem~\ref{thm:GH} only.
 \item For complete spacetimes at fixed density we need the frames to be matched (Theorem~\ref{thm:global}), which is proved only in the cases of Theorem~\ref{thm:matched}. Exact uniqueness is false there (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:matched} and Sections~\ref{sec:errors}--\ref{sec:infinite} were added later.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:analytic} and Sections~\ref{sec:errors}--\ref{sec:analytic} were added later.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.

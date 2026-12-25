@@ -19,6 +19,8 @@ Imperfect order: the metrics still agree if a small share of the relations is wr
 
 Statistics: if the random orders sprinkled from two regions are not almost perfectly distinguishable, the metrics agree up to rho^(-1/2+delta) (Theorem 28). The delta in Theorem 9 cannot be dropped (Theorem 29, if the class allows short waves). Proofs in `notes/statistics.tex`.
 
+For uniformly analytic metrics the exact loss is a power of a logarithm: the C^0 error is (Lambda/rho)^(1/2) times (log)^(d/2), and no better function works (Theorem 32, `notes/analytic.tex`).
+
 Infinite spacetimes at fixed density: one global map with the same error at every point, if the local rest frames are comparable (Theorem 30). They are comparable in three cases, for example for spatially compact spacetimes of infinite duration (Theorem 31). Proofs in `notes/fixed-density.tex`.
 
 Not proved: that the frames are always comparable; the same rate up to irregular boundaries, or explicit constants beyond Theorem 3. At fixed density, uniqueness (up to isometry or bounded error in proper time) fails for complete spacetimes in d = 2, 3, 4, by special lattices (`notes/lattice.tex`). See the last section.
