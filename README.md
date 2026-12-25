@@ -1,15 +1,16 @@
 # A finite-density version of the causal set Hauptvermutung
 
-`hauptvermutung.pdf` (source: `hauptvermutung.tex`) proves one precise version of the conjecture. **Working draft, version 2, not peer reviewed.**
+`hauptvermutung.pdf` (source: `hauptvermutung.tex`) proves one precise version of the conjecture. **Working draft, version 3, not peer reviewed.**
 
-If one finite causal set embeds faithfully (order exact, interval counts = density x volume up to Poisson-size errors) in two compact regions of bounded geometry at the same density rho, then, with s the discreteness length up to a logarithm:
+If one finite causal set embeds faithfully (order exact, interval counts = density x volume up to Poisson-size errors, Lambda ~ log rho) in two compact regions of bounded geometry at the same density rho, then, with s ~ (Lambda/rho)^(1/d) the discreteness length up to a logarithm:
 
-1. the dimensions agree once both regions are long compared with s (Proposition 9);
-2. Lorentzian distances agree up to O(s^(1/2)) with explicit constants (Theorem 3), and up to O(s) in d >= 4 for pairs a fixed proper time apart (Theorem 7; weaker exponents in d = 2, 3);
-3. away from the boundary a diffeomorphism onto its image makes the metric tensors agree up to O(s^(1-delta)) in every C^m, for d >= 4 (Theorem 8);
+1. the dimensions agree once one region is long compared with s (Proposition 10);
+2. Lorentzian distances agree up to O(s^(1/2)) with explicit constants (Theorem 3), and up to C tau (s/tau)^(2d/(d+4)) for every pair, nearly null or not (Theorem 7);
+3. away from the boundary a diffeomorphism onto its image makes the metric tensors agree up to O((Lambda/rho)^(1/2-delta)) in every C^m and every dimension, and matches the two embeddings up to O((Lambda/rho)^(1/2)) (Theorem 9). The exponent 1/2 is optimal (Proposition 21);
 4. Poisson sprinklings are faithful with probability tending to 1 (Theorem 4);
-5. for regions without thin parts, equal sprinkling probabilities for all finite orders imply isometry (Corollary 12, Bombelli's conjecture for this class; for d >= 3 this seems to follow already from Braun's theorem).
+5. for regions without thin parts, equal sprinkling probabilities for all finite orders imply isometry (Corollary 13, Bombelli's conjecture for this class; for d >= 3 this seems to follow already from Braun's theorem);
+6. for complete non-compact spacetimes, uniqueness holds as rho -> infinity if the embeddings do not drift apart (Theorem 22) and fails otherwise (Theorem 23).
 
-Not proved: anything about whole non-compact spacetimes at fixed density, metric closeness up to the boundary, or optimal exponents. See the last section.
+Not proved: closeness of the metric tensors up to the boundary, or explicit constants beyond Theorem 3. At fixed density, uniqueness fails for complete spacetimes in d = 2. See the last section.
 
-`numerics/` holds sanity checks of two inputs.
+`numerics/` holds sanity checks of inputs and examples, not of the theorems as a whole.

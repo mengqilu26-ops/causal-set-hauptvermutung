@@ -13,16 +13,16 @@
 \newcommand{\Vol}{V}\newcommand{\R}{\mathbb R}
 \newcommand{\pl}{p\le q}
 \title{A finite-density Hauptvermutung for compact regions,\\ from order and number alone}
-\author{Working draft, version 2, not peer reviewed}
+\author{Working draft, version 3, not peer reviewed}
 \date{25 December 2026}
 \newcommand{\G}{\mathcal G}
 \begin{document}\maketitle
 \begin{abstract}
 Let one finite causal set $C$ embed into two compact, causally convex spacetime regions $X_1,X_2$, preserving order exactly and with the number of
 elements in every causal interval equal to $\rho\times$volume up to Poisson-size errors. We prove, with constants uniform over regions of bounded geometry:
-(i) the dimensions agree once both regions are long compared with the discreteness length; (ii) the Lorentzian distances agree on $C$ up to $O(s^{1/2})$, where $s\sim(\Lambda/\rho)^{1/d}$ is the discreteness length up to
-a logarithm, and up to $O(s^\beta)$ for macroscopically timelike pairs, with $\beta=1$ for $d\ge4$; (iii) away from the boundary there is a diffeomorphism $\Phi$ onto its image, matching the two embeddings
-up to $O(s^\beta)$, with $\|\Phi^*g_2-g_1\|_{C^m}=O(s^{\beta-\delta})$ for every $m$ and $\delta>0$. Poisson sprinklings satisfy the
+(i) the dimensions agree once one region is long compared with the discreteness length; (ii) the Lorentzian distances agree on $C$ up to $O(s^{1/2})$ with explicit constants, where $s\sim(\Lambda/\rho)^{1/d}$ is the discreteness length up to
+a logarithm, and up to $O(s^\beta)$ for all pairs, nearly null or not, with $\beta=\min(1,2d/(d+4))$; (iii) away from the boundary there is a diffeomorphism $\Phi$ onto its image, matching the two embeddings
+up to $O((\Lambda/\rho)^{1/2})$, with $\|\Phi^*g_2-g_1\|_{C^m}=O((\Lambda/\rho)^{1/2-\delta})$ for every $m$ and $\delta>0$, in every dimension. The exponent $\frac12$ is optimal. For complete non-compact spacetimes we prove uniqueness in the limit if the embeddings do not drift apart, and show that it fails otherwise. Poisson sprinklings satisfy the
 hypothesis with probability tending to one. Only order and interval counts are used. The constants must depend on geometry and size, because known
 counterexamples show that the statement fails without such control.
 \end{abstract}
@@ -68,6 +68,8 @@ s:=\Bigl(\frac{6\Lambda}{c_d\,\rho}\Bigr)^{1/d}.
 Up to $\Lambda^{1/d}$, $s$ is the discreteness length $\rho^{-1/d}$. The relative error is thus of order $\sqrt{s/\lambda}$ when
 $D\sim H$: \emph{two spacetimes that vary only on scales far above the discreteness scale and share a faithful causal set are nearly the same.}
 
+The theorem is local. The set $J(f_ic,f_ic')$ is itself compact and causally convex, and $f_i$ maps the interval $[c,c']$ onto the elements in it. So \eqref{eq:main} holds in any globally hyperbolic $M_1,M_2$ with $H,D,r_0,K,\Lambda$ taken from the two diamonds of the pair alone.
+
 \begin{theorem}[Sprinklings are faithful]\label{thm:poisson}
 Let $X$ be compact and causally convex in a globally hyperbolic $M$, and $m>0$. There are $\rho_0$, $C$ depending on $X$, $m$ such that for $\rho\ge\rho_0$ a Poisson
 sprinkling of $X$ at density $\rho$ is, with probability at least $1-\rho^{-m}$, $(\rho,\Lambda)$-faithful with $\Lambda=C\log\rho$.
@@ -91,14 +93,16 @@ $|\nabla t|\in[B_0^{-1},B_0]$.
 These bounds are relative to the chosen $t$, so they limit more than curvature invariants. By compactness every compact causally convex region lies in some such class. All constants below depend only on the class and on the parameters named. In particular, regions in $\G$ are controlled with common $H,r_0,K,D$.
 Write $s=(6\Lambda/c_d\rho)^{1/d}$ as in \eqref{eq:main}, $X^\kappa=\{x\in X:\ B_h(x,\kappa)\subset X\}$ for the deep interior, and
 \[
-\beta=1\ (d\ge4),\qquad \beta=\tfrac67\ (d=3),\qquad\beta=\tfrac23\ (d=2).
+\beta=\min\Bigl(1,\frac{2d}{d+4}\Bigr),\qquad\text{that is }\tfrac23,\tfrac67,1\text{ for }d=2,3,\ge4.
 \]
 
 \begin{theorem}[Sharper distances]\label{thm:sharp}
-Let $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, and let $\kappa>0$. There are $C_\kappa,s_\kappa>0$ such that if $s\le s_\kappa$ and $\tau_1(f_1c,f_1c')\ge\kappa$, then
-\[|\tau_1(f_1c,f_1c')-\tau_2(f_2c,f_2c')|\le C_\kappa s^\beta .\]
+There is $C_*$ such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings, then for all $c,c'\in C$, with $\tau_i=\tau_i(f_ic,f_ic')$ and $\tau=\max(\tau_1,\tau_2)\ge s$,
+\[|\tau_1-\tau_2|\le C_*\,\tau\Bigl(\frac s\tau\Bigr)^{2d/(d+4)} .\]
+$C_*$ depends only on $d,H,u_1,r_1$ and the bounds $B_0,B_1,B_2$ on at most two derivatives.
 \end{theorem}
-For $d\ge4$ the error is of the order of the discreteness length itself, up to the factor $\Lambda^{1/d}$.
+This covers nearly null pairs and pairs at the boundary. (If $\tau<s$, trivially $|\tau_1-\tau_2|<s$.) So the error is at most $Cs^\beta$ for all pairs. For pairs with $\tau\ge\kappa$ it is at most $C_\kappa s^{2d/(d+4)}\sim(\Lambda/\rho)^{2/(d+4)}$, for $d\ge5$ less than the discreteness length.
+By Proposition~\ref{prop:lower}(b) that exponent is optimal in every dimension if only two derivatives of the metric are controlled.
 
 \begin{theorem}[Closeness of the metrics]\label{thm:metric}
 Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,\beta)$. There are $C_*,s_*>0$ such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings and $s\le s_*$, then there is a smooth open embedding $\Phi$ of a neighbourhood
@@ -107,13 +111,21 @@ of $X_1^\kappa$ into $X_2$ with
 \|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*s^{\beta-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*s^\beta\quad\text{whenever }f_1c\in X_1^\kappa .
 \]
 \end{theorem}
-The constant uses the bounds $B_j$ up to an order of about $\beta(m+1)/\delta$. The roles of $X_1$ and $X_2$ can be exchanged. For $\Lambda=O(\log\rho)$ and $d\ge4$ the metrics agree up to $O(\rho^{-1/d+\delta})$ for every $\delta>0$.
+The constant uses the bounds $B_j$ up to an order of about $\beta(m+1)/\delta$. The roles of $X_1$ and $X_2$ can be exchanged. This theorem is the starting point for the following one, which is stronger in every dimension.
+
+\begin{theorem}[Optimal rate]\label{thm:rate}
+Let $\kappa>0$, $m\in\mathbb N$, $\delta\in(0,\frac12)$. There are $C_*,\varepsilon_*>0$ such that if $X_1,X_2\in\G$ share $C$ through $(\rho,\Lambda)$-faithful embeddings and $\Lambda/\rho\le\varepsilon_*$, then there is a smooth open embedding $\Phi$ of a neighbourhood of $X_1^\kappa$ into $X_2$ with
+\[
+\|\Phi^*g_2-g_1\|_{C^m(X_1^\kappa)}\le C_*\Bigl(\frac\Lambda\rho\Bigr)^{\frac12-\delta},\qquad d_{h_2}(\Phi(f_1c),f_2c)\le C_*\Bigl(\frac\Lambda\rho\Bigr)^{\frac12}\quad\text{whenever }f_1c\in X_1^\kappa .
+\]
+\end{theorem}
+As $(\Lambda/\rho)^{1/2}\sim s^{d/2}$, for $d\ge3$ the two embeddings match much better than the discreteness length. An element is located by the large volumes to its past and future, not by its nearest neighbours. By Proposition~\ref{prop:lower}(a) the exponent $\frac12$ cannot be improved.
 
 \begin{proposition}[Dimension]\label{prop:dim}
 Let $X_1,X_2$ be controlled with common $H,r_0,K$ and dimensions $d_1,d_2\ge2$, sharing a $(\rho,\Lambda)$-faithful $C$. Let $s_i=(6\Lambda/c_{d_i}\rho)^{1/d_i}$. There is $A$ depending only on $d_1,d_2$ such that
-if some pair in $C$ has $\tau_1\ge A\frac{H}{r_0}s_1$ and some pair has $\tau_2\ge A\frac H{r_0}s_2$, then $d_1=d_2$.
+if $\tau_i(f_ic,f_ic')\ge A\frac H{r_0}s_i$ for some $i$ and some $c,c'\in C$, then $d_1=d_2$.
 \end{proposition}
-So for regions long compared with the discreteness length, equal dimension need not be assumed. If the densities differ, rescale $g_2$ by a constant to equalize them. The conclusion is then that $g_1$ is close to that constant multiple of $g_2$: order and counts do not fix the overall scale unless $\rho$ is given.
+So as soon as one region is long compared with the discreteness length, equal dimension need not be assumed. If the densities differ, rescale $g_2$ by a constant to equalize them. The conclusion is then that $g_1$ is close to that constant multiple of $g_2$: order and counts do not fix the overall scale unless $\rho$ is given.
 
 Call $X$ \emph{thick} with constants $\kappa_0,u_0$ if for $x\in X$, $0<u\le u_0$ there are $p,q\in X$ with $J(p,q)\subset B_h(x,u)$ and $\tau(p,q)\ge\kappa_0u$. A uniform interior cone
 condition suffices. A \emph{correspondence} is $R\subset X_1\times X_2$ projecting onto both factors, and its
@@ -277,9 +289,61 @@ and likewise from below with the inner diamond. This is \eqref{eq:faith} with $\
 Corollary~\ref{cor:prob} follows, since Theorem~\ref{thm:main} is deterministic once $f_1$ is faithful.
 
 \section{Proof of Theorem~\ref{thm:sharp}}
-$C$ now denotes constants depending on $\G$ and $\kappa$, and $s$ is small. The gain over Theorem~\ref{thm:main} has two sources. Displacements along the curve telescope, and Theorem~\ref{thm:main} itself bounds the boosts in $X_2$.
+At each step along the geodesic we use a cluster of $d+1$ elements instead of one. Mutual proper times fix the cluster up to an almost-isometry, so points of the geodesic itself, and not only nearby elements, can be carried to $X_2$. Consecutive clusters also show that the direction of motion in $X_2$ hardly turns, which bounds the boosts.
 
-\begin{lemma}[No large boosts]\label{lem:boost}
+$C$ denotes constants of the kind allowed in the theorem, and ``height'' means difference of $t_i$. By symmetry it suffices to bound $\tau_1-\tau_2$ from above, with $\tau=\tau_1$. If $\tau\le C_1s$ there is nothing to prove. Let
+\[n=\bigl\lfloor(\tau/s)^{d/(d+4)}\bigr\rfloor,\qquad\ell=\tau/n .\]
+For $C_1$ large, $n$ is as large and $s/\ell$ as small as we like, and $(s/\ell)^{d/2}\le Cn^{-2}\le C'(s/\tau)^{2d/(d+4)}$. So we must show $\tau_2\ge\tau(1-C/n^2)$.
+
+\emph{Step 1. Coordinates in $X_1$.} Let $\gamma$ be a maximizer from $f_1c$ to $f_1c'$, by proper time $\sigma$. As $|\frac{d}{d\sigma}dt(\gamma')|=|\nabla dt(\gamma',\gamma')|\le C\,dt(\gamma')^2$, $dt(\gamma')$ is constant along $\gamma$ up to a bounded factor. So each piece of length $\ell$ has height $\le C/n$, and $\gamma'$ has boost $\Gamma\le C/(n\ell)$.
+Let $(\vartheta,y)$ be Fermi coordinates along $\gamma$ in a parallel frame. In that frame curvature components are $\le C\Gamma^2$, as in the proof of Proposition~\ref{prop:G2}, so the Jacobi equation gives $|g_1-\eta|\le C\Gamma^2|y|^2\le Cn^{-2}$ for $|y|\le10\ell$. Put $x_i=\gamma(i\ell)=(i\ell,0)$.
+
+\emph{Step 2. Metrics close to $\eta$.} Let $|g-\eta|\le\varepsilon$ on a ball of radius $C\ell$ containing $J(a,b)$, with $|b-a|\le C\ell$. If $-\eta(b-a,b-a)\ge C^{-1}\ell^2$ with $b-a$ future, or if $\tau_g(a,b)\ge C^{-1}\ell$, then for small $\varepsilon$
+\begin{equation}\label{eq:tauflat}
+\tau_g(a,b)^2=-\eta(b-a,b-a)+O(\varepsilon\ell^2).
+\end{equation}
+For ``$\ge$'' use the straight segment. For ``$\le$'', a causal curve with velocity $(1,v)$ has length at most $(1+C\varepsilon)\int\sqrt{1+C\varepsilon-|v|^2}$, and Jensen's inequality applies.
+
+\emph{Step 3. Clusters.} In the coordinates $(\vartheta,y)$ put $w_j=(\frac{j\ell}{4d},\frac\ell{100d}e_j)$ for $1\le j<d$, $w_d=(\frac\ell4,0)$ and $w_0=(-\frac\ell8,0)$, except that $w_0=0$ for $i=0$. These $d+1$ points are affinely independent. For $0\le i<n$ choose $p^i_j\in C$ with image $P^i_j=x_i+w_j+O(s)$, by (G2) and \eqref{eq:faith} in a diamond of proper time $s$ along
+$\partial_\vartheta$ inside $J(f_1c,f_1c')$. Take $p^0_0=c$ itself. Let $S_i=\{p^i_j\}_j$, and $S_n=\{p^n_0\}$ with $p^n_0=c'$. All these elements form a chain, ordered by $(i,j)$. Two of them in $S_{i-1}\cup S_i\cup S_{i+1}$ have $\tau_1\in[C^{-1}\ell,3\ell]$, and $x_{i\pm1}$ has timelike distance $\ge C^{-1}\ell$ from the images of $S_i$.
+
+\emph{Step 4. Transfer.} Let $R_i$ be the $X_2$-height from the first element of $S_{i-1}$ to the last of $S_{i+1}$ (omit absent clusters), and assume $R_i\le r_1'$, a small constant. For $a\prec b$ in these clusters the counts agree, so the volumes agree up to a factor $1+O((s/\ell)^{d/2})$, and by (G2) in both spaces
+\[\tau_2(a,b)=\tau_1(a,b)(1+O(\zeta_i)),\qquad\zeta_i:=n^{-2}+R_i^2 .\]
+In $X_2$ use normal coordinates at the first of these elements, with time axis $e'_0$ towards the last (\emph{chart $i$}). By the proof of Proposition~\ref{prop:G2} the clusters lie in a ball of radius $C\ell$ where $|g_2-\eta|\le CR_i^2$. Let $Q_a$, $P_a$ be the coordinates of $a$ in chart $i$ and in $X_1$. By \eqref{eq:tauflat} on both sides,
+$\eta(Q_a-Q_b,Q_a-Q_b)=\eta(P_a-P_b,P_a-P_b)+O(\zeta_i\ell^2)$, and by polarization the inner products of differences agree in the same sense. For $i<n$ let $A_i$ be the affine map taking $P_a$ to $Q_a$ for $a\in S_i$. Its linear part $\bar A_i$ is bounded, as the $w_j/\ell$ are a fixed nondegenerate configuration, and
+$\bar A_i^{\mathsf T}\eta\bar A_i=\eta+O(\zeta_i)$. So its inverse is bounded, and it maps future vectors of slope $\le\frac12$ to future timelike vectors. A vector is determined by its inner products with a basis, so
+\begin{equation}\label{eq:same}
+Q_a=A_iP_a+O(\zeta_i\ell),\qquad a\in S_{i-1}\cup S_i\cup S_{i+1}.
+\end{equation}
+
+\emph{Step 5. Carrying the geodesic over.} For $i<n$ let $y_i\in M_2$ have coordinates $A_ix_i$ in chart $i$, so $y_0=f_2c$, and let $y_n=f_2c'$. \emph{Claim: in chart $i$, $y_{i\pm1}$ has coordinates $A_ix_{i\pm1}+O((\zeta_i+\zeta_{i\pm1})\ell)$.} For $i+1=n$ this is \eqref{eq:same}. Otherwise \eqref{eq:tauflat} and \eqref{eq:same} in chart $i\pm1$ give, for $a\in S_i$, the squared proper time
+between $a$ and $y_{i\pm1}$ as $-\eta(x_{i\pm1}-P_a,x_{i\pm1}-P_a)+O(\zeta_{i\pm1}\ell^2)$. Proper times do not depend on charts. As $y_{i\pm1}$ lies between the first and last elements of chart $i$, \eqref{eq:tauflat} applies there too. So the coordinates $Y$ of $y_{i\pm1}$ in chart $i$ have prescribed values of $\eta(Y-Q_a,Y-Q_a)$ up to $O((\zeta_i+\zeta_{i\pm1})\ell^2)$, for $d+1$
+affinely independent points $Q_a$. Differences of these equations are linear and determine $Y$ up to $O((\zeta_i+\zeta_{i\pm1})\ell)$. The point $A_ix_{i\pm1}$ satisfies the same equations, which proves the claim. As $\bar A_i(\ell\partial_\vartheta)$ is future with squared length $-\ell^2(1+O(\zeta_i))$, \eqref{eq:tauflat} gives
+\begin{equation}\label{eq:stepup}
+\tau_2(y_i,y_{i+1})\ge\ell\bigl(1-C(\zeta_i+\zeta_{i+1})\bigr)\qquad(\zeta_n:=0).
+\end{equation}
+
+\emph{Step 6. Heights change slowly.} Let $h_i=t_2(y_{i+1})-t_2(y_i)$. By the claim, $y_{i+1}-y_i$ and $y_i-y_{i-1}$ both equal $\bar A_i(\ell\partial_\vartheta)$ in chart $i$, up to $O((\zeta_{i-1}+\zeta_i+\zeta_{i+1})\ell)$. In chart $i$, $|dt(v)|\le C\,dt(e_0')|v|$, since $e'_0\pm e$ is causal for unit $e\perp e'_0$, and $dt(v)\ge C^{-1}dt(e'_0)|v|$ for future $v$ of slope bounded away from $1$.
+Over the chart $dt$ varies by a relative $O(R_i)$. Hence $C^{-1}R_i\le h_i\le CR_i$ and
+\begin{equation}\label{eq:slow}
+|\log(h_i/h_{i-1})|\le C(n^{-1}+R_{i-1}+R_i+R_{i+1}).
+\end{equation}
+
+\emph{Step 7. No jumps.} Let $k_i$ be the $X_2$-height from $p^i_0$ to $p^{i+1}_0$, so $\sum k_i\le H$ and $R_i\le k_{i-1}+k_i+k_{i+1}$. \emph{Claim: if $k_i\le C^{-1}$, then $k_{i\pm1}\le Ck_i$.} Let $p,m,q$ be the images of $p^i_0,p^{i+1}_0,p^{i+2}_0$ in $X_2$. By counting and (G2), $\tau_2(p,m)\ge\ell/2$, and $V_2(p,q)\le C\ell^d$. Let $w$ be the point at height
+$\min(k_{i+1},r_1'/2)$ above $m$ on a causal curve from $m$ to $q$. As $J(p,w)\subset J(p,q)$ has small height, (G2) gives $\tau_2(p,w)\le C\ell$. In normal coordinates at $p$ with $e'_0$ towards $w$, $m$ is a vector $v$ with $\sqrt{-\eta(v,v)}\ge\ell/2$ and $0\le v^0\le C\ell$. So $v$ has bounded rapidity relative to $e'_0$, and $dt(v)\ge C^{-1}\ell\,dt(e_0')$. That is,
+$k_i\ge C^{-1}(t_2(w)-t_2(p))\ge C^{-1}\min(k_{i+1},r_1'/2)$. For $k_i$ small the minimum is $k_{i+1}$. The case $i-1$ is the time-reverse.
+
+\emph{Step 8. All heights are $O(1/n)$.} Some $k_{i_*}\le H/n$, so $R_{i_*}\le C/n$ by Step 7. We show $R_i\le C_2/n$ for all $i$, going outward from $i_*$. If this holds up to $i$, then $R_{i+1},R_{i+2}\le CC_2/n\le r_1'$ for $n$ large by Step 7, so Steps 4--6 apply up to $i+1$. Summing \eqref{eq:slow} from $i_*$,
+$|\log(h_{i+1}/h_{i_*})|\le C(1+\sum_jR_j)\le C(1+3H)$, which does not involve $C_2$. So $R_{i+1}\le Ch_{i+1}\le C'h_{i_*}\le C''/n$, and $C_2:=C''$ works.
+
+\emph{Step 9. Sum.} Now $\zeta_i\le C/n^2$ for all $i$. By \eqref{eq:stepup} and the reverse triangle inequality along $y_0\le\dots\le y_n$, $\tau_2(f_2c,f_2c')\ge n\ell(1-C/n^2)=\tau(1-C/n^2)$. \hfill$\blacksquare$
+
+\section{Proof of Theorem~\ref{thm:metric}}
+Put $\varepsilon=C s^\beta$, the bound of Theorem~\ref{thm:sharp} for a suitable $\kappa'\ll\kappa$. Note $s\le C\varepsilon$. The idea is to use proper times from a few elements as coordinates, as in satellite positioning. The coordinates then nearly agree in both spacetimes, and
+the eikonal equation $g^{-1}(d\tau_a,d\tau_a)=-1$, for enough elements $a$, determines the metric by linear algebra.
+
+We also need that proper time grows at least linearly along causal curves. $C$ now denotes constants depending on $\G$ and $\kappa$, and $s$ is small.
+\begin{lemma}[Growth of proper time]\label{lem:boost}
 Let $x,p,q\in X\in\G$, $p\le q$. If $\tau(x,p)\ge\kappa/8$, then $\tau(x,q)-\tau(x,p)\ge C^{-1}\max\{d_h(p,q),t(q)-t(p)\}$. If $\tau(q,x)\ge\kappa/8$, the same bound holds for $\tau(p,x)-\tau(q,x)$.
 \end{lemma}
 \begin{proof}
@@ -287,31 +351,6 @@ Join $p$ to $q$ by a piecewise smooth causal curve $\sigma$ with $|\sigma'|_h=1$
 $|\gamma'|_h\le C$, as in Lemma~\ref{lem:shift}(b), so $|U|_h\le C$ and $-g(U,v)\ge C^{-1}$ for all future causal $v$ with $|v|_h=1$. Vary $\gamma$ with the start fixed and the end moving along $\sigma$. By the first variation formula the lengths grow at rate
 $-g(U,\sigma'(u))\ge C^{-1}$. So the lower right derivative of $F$ is at least $C^{-1}$ everywhere, and $F$ grows by at least $C^{-1}$ times the $h$-length of $\sigma$. That length is at least $d_h(p,q)$ and at least $C^{-1}(t(q)-t(p))$. The second statement is the time-reverse.
 \end{proof}
-
-By Theorem~\ref{thm:main} the hypothesis holds in $X_2$ with $\kappa/2$ in place of $\kappa$ if $s$ is small. So, exchanging roles, it suffices to assume $\tau_1(f_1c,f_1c')\ge\kappa/2$ and to prove $\tau_2(f_2c,f_2c')\ge\tau-Cs^\beta$ with $\tau:=\tau_1(f_1c,f_1c')$.
-Write $\varepsilon_0=Cs^{1/2}$ for the bound of Theorem~\ref{thm:main}. Let $\gamma$ be a maximizing geodesic from $f_1c$ to $f_1c'$, and $\ell=\tau/n$ small, to be chosen, with $\ell\ge\sqrt s$.
-
-\emph{Chain.} Set $z_0=c$, $z_n=c'$, and for $0<i<n$ choose $z_i\in C$ with $f_1z_i\in J(\gamma(i\ell-s),\gamma(i\ell+s))$, which exists as in Section~2. As $s\ll\ell$, $z_i\prec z_{i+1}$.
-
-\emph{Telescoping in $X_1$.} Since $\tau\ge\kappa/2$, $\gamma$ has uniformly bounded boost. In Fermi coordinates $(\vartheta,y)$ along pieces of $\gamma$, $g=-d\vartheta^2+dy^2+O(|y|^2)$ uniformly, and $f_1z_i=(\vartheta_i,y_i)$ with $|\vartheta_i-i\ell|,|y_i|\le Cs$.
-The coordinate segment from $f_1z_i$ to $f_1z_{i+1}$ has squared length at least $(\Delta_i\vartheta)^2(1-Cs^2)-Cs^2$, where $\Delta_i\vartheta=\vartheta_{i+1}-\vartheta_i\in[\ell/2,2\ell]$. So
-\[
-t_i:=\tau_1(f_1z_i,f_1z_{i+1})\ge\Delta_i\vartheta-C\frac{s^2}\ell,\qquad\sum_it_i\ge\vartheta_n-\vartheta_0-Cn\frac{s^2}\ell\ge\tau-C\frac{s^2}{\ell^2}.
-\]
-
-\emph{Boosts in $X_2$.} We have $d_{h_1}(f_1z_i,f_1z_{i+1})\le C\ell$. If $i\ell\ge\tau/2$, then $\tau_1(f_1c,f_1z_i)\ge i\ell-s\ge\kappa/5$, and Lemma~\ref{lem:shift}(c) gives $\tau_1(f_1c,f_1z_{i+1})-\tau_1(f_1c,f_1z_i)\le C\ell$. By Theorem~\ref{thm:main}
-the same difference in $X_2$ is at most $C\ell+2\varepsilon_0$, and $\tau_2(f_2c,f_2z_i)\ge\kappa/8$. By Lemma~\ref{lem:boost} with $x=f_2c$ the height of $f_2z_i\le f_2z_{i+1}$ is at most $C(\ell+\varepsilon_0)\le C\ell$. If $i\ell<\tau/2$, then $\tau_1(f_1z_{i+1},f_1c')\ge\kappa/5$ for small $\ell$, and the second
-half of Lemma~\ref{lem:boost} with $x=f_2c'$ gives the same bound.
-
-\emph{Transfer.} Now (G2) holds for these pairs in both spaces with relative error $C\ell^2$, and as in Section~2 equality of counts costs a relative volume error $C(s/\ell)^{d/2}$. So $\tau_2(f_2z_i,f_2z_{i+1})\ge t_i\bigl(1-C\ell^2-C(s/\ell)^{d/2}\bigr)$ and
-\[
-\tau_2(f_2c,f_2c')\ge\tau-C\Bigl(\frac{s^2}{\ell^2}+\ell^2+\Bigl(\frac s\ell\Bigr)^{d/2}\Bigr).
-\]
-For $d\ge4$ take $\ell\sim s^{1/2}$: all terms are $O(s)$. For $d=3$ take $\ell\sim s^{3/7}$, for $d=2$ take $\ell\sim s^{1/3}$: the last two terms are $O(s^{6/7})$, resp.\ $O(s^{2/3})$, and the first is smaller. \hfill$\blacksquare$
-
-\section{Proof of Theorem~\ref{thm:metric}}
-Put $\varepsilon=C s^\beta$, the bound of Theorem~\ref{thm:sharp} for a suitable $\kappa'\ll\kappa$. Note $s\le C\varepsilon$. The idea is to use proper times from a few elements as coordinates, as in satellite positioning. The coordinates then nearly agree in both spacetimes, and
-the eikonal equation $g^{-1}(d\tau_a,d\tau_a)=-1$, for enough elements $a$, determines the metric by linear algebra.
 
 \emph{Step 0. Density and depth.} Every point of $X_1^{\kappa/4}$ is within $Cs$ of $f_1(C)$, by (G2) and \eqref{eq:faith} applied to a small diamond around it. If $f_1c\in X_1^{\kappa/4}$, choose $p\prec c\prec q$ in $C$ with $\tau_1(f_1p,f_1c),\tau_1(f_1c,f_1q)\ge C^{-1}$. By Theorem~\ref{thm:main} the same holds in $X_2$ with a
 smaller constant, and by Lemma~\ref{lem:shift}(c), applied in $X'_2$, a ball $B_{h_2}(f_2c,\kappa')$ lies in $J(f_2p,f_2q)\subset X_2$. So depth transfers, and Theorem~\ref{thm:sharp} is available near $f_1c$ and $f_2c$ for pairs at a small fixed scale.
@@ -353,12 +392,70 @@ $\|\Phi^*g_2-g_1\|_{C^m}\le C\varepsilon^{1-\delta}\le Cs^{\beta-\delta}$ and $d
 \emph{Injectivity.} $\Phi$ is $C^1$-close to $\Phi_\alpha$, hence a diffeomorphism onto its image on balls of a uniform radius $r_5$. If $\Phi(x)=\Phi(\tilde x)$ with $d_{h_1}(x,\tilde x)\ge r_5$, take elements within $Cs$ of $x,\tilde x$. Their $f_2$-images are within $C\varepsilon$ of each other, so by the converse of \eqref{eq:lip} $d_{h_1}(x,\tilde x)\le C\varepsilon$, a contradiction
 for small $s$. \hfill$\blacksquare$
 
+\section{Proof of Theorem~\ref{thm:rate}}
+Put $\varepsilon:=(\Lambda/\rho)^{1/2}$, so $s=C\varepsilon^{2/d}$. Write $\Vol_g$ for interval volumes in a metric $g$. The proof compares \emph{volumes} directly, not proper times. For $c\preceq c'$ both intervals contain the same number of elements, so \eqref{eq:faith} used twice gives
+\begin{equation}\label{eq:vol}
+|\Vol_1(f_1c,f_1c')-\Vol_2(f_2c,f_2c')|\le C\varepsilon .
+\end{equation}
+There is no subdivision, no curvature error and no error from placing elements. The passage from volume to proper time is where Theorem~\ref{thm:metric} loses its rate.
+
+\begin{lemma}\label{lem:volsmooth}
+Let $\mathcal Q$ be a compact set of pairs $(P,Q)\in\R^d\times\R^d$ with $w=Q-P$ future timelike for $\eta$. For each $j$ there is $k_0(j)$ such that for metrics $g$ in a $C^{k_0}$-neighbourhood of $\eta$ on a large ball, $g\mapsto\Vol_g\in C^j(\mathcal Q)$ is differentiable with bounded, Lipschitz derivative. For constant symmetric $h$,
+\begin{equation}\label{eq:lin}
+D\Vol_\eta(h)(P,Q)=-\tfrac d2c_d\,\tau^{d-2}h(w,w),\qquad\tau^2=-\eta(w,w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\gamma:[0,1]\to M$ be the geodesic from $P$ to $Q$, $T$ its length, and $E_a$ a parallel orthonormal frame with $E_0=\gamma'/T$. A point $z\in J(P,Q)\setminus\gamma$ lies on the future cone of exactly one $\gamma(u)$ and the past cone of exactly one $\gamma(v)$, $0\le u<v\le1$, and conversely. So $z=\exp_{\gamma(u)}(\lambda(E_0+\omega^iE_i))$, $\omega\in S^{d-2}$. Put $k=v-u$, $\lambda=k\mu$.
+Half the squared interval between $z$ and $\gamma(u+k)$ vanishes to second order at $k=0$, so it is $k^2S(u,k,\mu,\omega)$ with $S$ smooth. For $\eta$, $S=\frac12(2T\mu-T^2)$ has the simple root $\mu=T/2$, so for $g$ near $\eta$ the root $\mu$ depends smoothly on $(u,k,\omega)$ and on the parameters. Each of the $d-2$ derivatives in $\omega$ carries a factor $k$. Hence
+\[
+\Vol_g(P,Q)=\int_{0\le u\le v\le1}\int_{S^{d-2}}(v-u)^{d-2}G_g(u,v,\omega;P,Q)\,d\omega\,du\,dv
+\]
+with $G_g$ smooth and with $C^j$ norm depending differentiably on finitely many derivatives of $g$. For constant $g$, $\Vol_g=c_d(-g(w,w))^{d/2}$, which gives \eqref{eq:lin}.
+\end{proof}
+\begin{lemma}\label{lem:sample}
+If $F$ is $C^k$ on a unit ball $B\subset\R^n$ and $|F|\le a$ on a $\sigma$-dense subset, $\sigma\le c_{k,n}$, then $\sup_B|F|\le C_{k,n}(a+\sigma^k\|F\|_{C^k})$.
+\end{lemma}
+\begin{proof}
+Compare $F$ with its Taylor polynomial of degree $<k$ on balls of radius $A\sigma$. By Markov's inequality the supremum of the polynomial there is, for $A$ large, at most twice its maximum over the dense set.
+\end{proof}
+
+\emph{Step 1. A better map.} Let $\Phi_0$ be the map of Theorem~\ref{thm:metric} for $\kappa/4$, a large order $m_0$ and $\delta=\beta/2$. Near $f_1c_*\in X_1^{\kappa/2}$ take $r_2$ small and fixed, independent unit timelike $\omega_1,\dots,\omega_d$, and $a_j\in C$ with $f_1a_j$ within $Cs$ of $\exp_{f_1c_*}(-r_2\omega_j)$. Put $W_i=(\Vol_i(f_ia_j,\cdot))_{j\le d}$.
+By Lemma~\ref{lem:volsmooth}, rescaled by $r_2$, the function $\Vol_1(f_1a_j,\cdot)$ is smooth and close to $c_d\tau^d$, whose gradient at $f_1c_*$ is a nonzero multiple of $\omega_j^\flat$. So $W_1$ is a chart with uniform bounds. Since $\Vol_2(\Phi_0p,\Phi_0q)=\Vol_{\Phi_0^*g_2}(p,q)$ for these small diamonds and $\Phi_0f_1a_j$ is close to $f_2a_j$, $W_2\circ\Phi_0$ is close to $W_1$ in any fixed $C^j$ for small $\varepsilon$, so $W_2$
+is a chart too. By \eqref{eq:vol} the local map $W_2^{-1}\circ W_1$ satisfies $d_{h_2}(W_2^{-1}W_1(f_1c),f_2c)\le C\varepsilon$. Two such maps differ by $C\varepsilon$ at elements, which are $Cs$-dense, hence everywhere by Lemma~\ref{lem:sample} with $k>d/2$. Glue them as in Step~4 of the proof of Theorem~\ref{thm:metric}. The result $\Phi$, on a neighbourhood $U_0$ of $X_1^\kappa$, has uniform $C^k$ bounds for all $k$,
+is $C^j$-close to $\Phi_0$ and injective, and
+\begin{equation}\label{eq:pos}
+d_{h_2}(\Phi(f_1c),f_2c)\le C\varepsilon .
+\end{equation}
+Let $h:=\Phi^*g_2-g_1$. All $C^k$ norms of $h$ are bounded, and any fixed one is as small as we like for small $\varepsilon$.
+
+\emph{Step 2. Volumes agree at scale $r$.} Let $s^{1/2}\le r\le r_2$, and let $x\in U_0$ be at distance $\ge Cr$ from $\partial U_0$. In a chart at $x$ with $g_1(x)=\eta$ write $g^{(r)}(z)=g(rz)$. Let $\mathcal Q$ be a finite union of balls of pairs $(P,Q)$ whose differences $w$ cover an open set of timelike vectors, and
+\[
+G_r(P,Q):=r^{-d}\bigl[\Vol_2(\Phi(rP),\Phi(rQ))-\Vol_1(rP,rQ)\bigr]=\Vol_{(g_1+h)^{(r)}}(P,Q)-\Vol_{g_1^{(r)}}(P,Q).
+\]
+Its $C^k(\mathcal Q)$ norms are bounded. By \eqref{eq:vol} and \eqref{eq:pos}, $|G_r|\le Cr^{-d}\varepsilon$ if $rP=f_1c$, $rQ=f_1c'$. Such pairs are $Cs^{1/2}$-dense in $\mathcal Q$, so by Lemma~\ref{lem:sample} with $k\ge d$, $|G_r|\le Cr^{-d}\varepsilon$ on $\mathcal Q$.
+
+\emph{Step 3. From volumes to the metric.} In $C^{k_0}$, $k_0=k_0(0)$, we have $g_1^{(r)}=\eta+O(r)$ and $h^{(r)}=h(x)+O(r\|h\|_{C^{k_0+1}(U)})$, with $U$ the $Cr$-neighbourhood of $x$. By Lemma~\ref{lem:volsmooth}
+\[
+G_r=\int_0^1D\Vol_{(g_1+\vartheta h)^{(r)}}(h^{(r)})\,d\vartheta=D\Vol_\eta(h(x))+O\bigl((r+\|h^{(r)}\|_{C^{k_0}})\|h^{(r)}\|_{C^{k_0}}\bigr)+O\bigl(r\|h\|_{C^{k_0+1}(U)}\bigr).
+\]
+A quadratic form is bounded by its supremum over an open set of vectors, so \eqref{eq:lin} gives $|h(x)|\le C\sup_{\mathcal Q}|D\Vol_\eta(h(x))|$. For small $r$ and $\|h\|_{C^{k_0}}$ the terms containing $|h(x)|$ on the right are absorbed, and
+\begin{equation}\label{eq:key}
+|h(x)|\le C\bigl(r^{-d}\varepsilon+r\|h\|_{C^{k_0+1}(U)}\bigr).
+\end{equation}
+Curvature causes no loss, because both volumes are exact volumes in curved metrics. Only the \emph{difference} of the curvature corrections enters, and it is proportional to $h$.
+
+\emph{Step 4. Iteration.} Let $\eta_0\in(0,1)$, $r=\varepsilon^{\eta_0/d}$, and take nested neighbourhoods $U_0\supset\dots\supset U_n\supset X_1^\kappa$ with fixed gaps. If $|h|\le C\varepsilon^{\alpha_i}$ on $U_i$, interpolation with the $C^k$ bound gives $\|h\|_{C^{k_0+1}}\le C\varepsilon^{(1-\theta)\alpha_i}$ on a smaller set, $\theta=(k_0+1)/k$. By \eqref{eq:key} $|h|\le C\varepsilon^{\alpha_{i+1}}$ on $U_{i+1}$ with
+$\alpha_{i+1}=\min\{1-\eta_0,\ \eta_0/d+(1-\theta)\alpha_i\}$. Start with $\alpha_0=0$ and take $\theta\le\eta_0/2d$. Each step gains at least $\eta_0/2d$ until $\alpha_n=1-\eta_0$. One more interpolation gives $\|h\|_{C^m}\le C\varepsilon^{(1-\eta_0)(1-m/k)}$. As $\eta_0$ and $1/k$ are arbitrary, the theorem follows. \hfill$\blacksquare$
+
 \section{Proof of Proposition~\ref{prop:dim}}
 This is a two-embedding version of the familiar midpoint-scaling estimate of dimension.
 
 Let $\tau:=\tau_1(f_1c,f_1c')\ge A\theta s_1$, $\theta=H/r_0\ge1$. Cut the maximizer $\gamma$ into $n=\lceil8\theta\rceil$ steps of length $\ell=\tau/n$, so $\ell/s_1\ge A/9$. Fewer than $4\theta$ steps have $t_1$-height above $r_0/4$. For the others choose $z_i^\pm$ as in Section~2. Fewer than $4\theta$ of them have $t_2$-height above $r_0/4$. So some step is good in both
 senses. On it (G2) has relative error at most $Kr_0^2/16\le\frac1{32}$. Let $z\in C$ have $f_1z\in J(\gamma((i+\frac12)\ell-s_1),\gamma((i+\frac12)\ell+s_1))$. For $A$ large, $\Vol_1(f_1z_i^-,f_1z)$ and $\Vol_1(f_1z,f_1z_i^+)$ are at least $0.92\cdot2^{-d_1}\Vol_1(f_1z_i^-,f_1z_i^+)$. All three volumes are large multiples of $\Lambda/\rho$, so equality of counts gives the same in $X_2$ with $0.92$ replaced by $0.9$.
-In $X_2$ the smaller of $\tau_2(f_2z_i^-,f_2z),\tau_2(f_2z,f_2z_i^+)$ is at most half of $\tau_2(f_2z_i^-,f_2z_i^+)$, so the smaller volume is at most $\frac{33}{31}2^{-d_2}\Vol_2(f_2z_i^-,f_2z_i^+)$. Hence $0.9\cdot2^{-d_1}\le1.07\cdot2^{-d_2}$, so $d_2\le d_1$. Exchange the roles. \hfill$\blacksquare$
+In $X_2$ the smaller of $\tau_2(f_2z_i^-,f_2z),\tau_2(f_2z,f_2z_i^+)$ is at most half of $\tau_2(f_2z_i^-,f_2z_i^+)$, so the smaller volume is at most $\frac{33}{31}2^{-d_2}\Vol_2(f_2z_i^-,f_2z_i^+)$. Hence $0.9\cdot2^{-d_1}\le1.07\cdot2^{-d_2}$, so $d_2\le d_1$.
+
+For the converse, the count of $[z_i^-,z_i^+]$ is at least $N_0\Lambda$ with $N_0\to\infty$ as $A\to\infty$. By \eqref{eq:faith} and (G2) in $X_2$, $\tau_2(f_2z_i^-,f_2z_i^+)/s_2$ is then also large. So the midpoint argument applies to this interval with the roles exchanged, and $d_1\le d_2$. \hfill$\blacksquare$
 
 \section{Proofs of Theorems~\ref{thm:GH} and~\ref{thm:rigid}}
 \begin{proof}[Proof of Theorem~\ref{thm:GH}]
@@ -398,13 +495,38 @@ $(\rho,5\Lambda)$-faithful for $g_\epsilon$, \emph{with the same points}. Take a
 \begin{proof}
 (a) Fix $k$ and take $\epsilon\sim s^{d/2}$, the largest value allowed. (b) Take $\epsilon\sim k^{-2}$, which keeps two derivatives bounded, with $k\sim s^{-d/(d+4)}\ll s^{-1}$.
 \end{proof}
-The proof of Theorem~\ref{thm:sharp} uses $g$ only through curvature bounds, first derivatives and the flow of $T$, that is through $B_0,B_1,B_2$. For $d=2,3,4$ its exponents $\frac23,\frac67,1$ equal $2d/(d+4)$. \emph{So for $d\le4$ Theorem~\ref{thm:sharp} is optimal, up to the constant, among results that use two derivatives of the metric.}
+As $s^{d/2}\sim(\Lambda/\rho)^{1/2}$, part (a) shows that the exponent in Theorem~\ref{thm:rate} is optimal. Theorem~\ref{thm:sharp} uses $B_0,B_1,B_2$ only, and for $\tau\ge\kappa$ its exponent is $2d/(d+4)$. \emph{So by part (b) it is optimal for such pairs in every dimension, up to the constant, among results that use two derivatives of the metric.} For $d\ge5$ and nearly null pairs with $\tau\sim s$ we do not know whether the bound $Cs$ is optimal.
 
 \paragraph{Scale separation is needed.} (i) Multiply $\eta$ by $\Omega^2$ with $\Omega=A$ on a tube of radius $w$ around a timelike segment. For $w$ small enough, volumes change by less than $\Lambda/\rho$ and faithfulness survives, for any $A$, while the distance along the tube grows by the factor $A$. This is a deterministic form of an example of M\"uller \cite{Muller}. Here $w\ll s$, so
 $r_0\ll s$. (ii) On flat cylinders whose closed directions are much shorter than $s$, faithful causal sets are essentially chains, and the duration is not determined. (iii) The bound \eqref{eq:faith} must hold for all $p\le q$ in $X$, not only for elements. Otherwise a causal set in a small region also passes in a larger one.
 
 \paragraph{Complete spacetimes at fixed density.} In the plane with null coordinates $u,v$, the lattice $\{(a+b\sqrt2,a-b\sqrt2):a,b\in\mathbb Z\}$ is $(\rho_0,\Lambda_0)$-faithful in all of Minkowski space for $\rho_0=1/\sqrt2$ and some $\Lambda_0$: the boost $(u,v)\mapsto((3+2\sqrt2)u,v/(3+2\sqrt2))$ preserves it, so every diamond can be brought to bounded
 aspect ratio, where counts differ from $\rho_0\Vol$ by at most $C(\sqrt{\Vol}+1)$. By the above it is also faithful for $g_\epsilon$ on the whole plane, for fixed $k$ and small $\epsilon>0$. The two spacetimes are not isometric, and the distance error grows in proportion to the duration. So at fixed density uniqueness fails for complete spacetimes in $d=2$, and at best relative or local bounds can hold.
+
+\section{Non-compact spacetimes}\label{sec:noncompact}
+\begin{theorem}[Rigidity without drift]\label{thm:nc}
+Let $M_1,M_2$ be globally hyperbolic of dimensions at least $2$, $\rho_n\to\infty$, and let locally finite $C_n$ have order embeddings $f_i^n:C_n\to M_i$ such that
+(a) on each compact causally convex $K\subset M_i$ \eqref{eq:faith} holds with density $\rho_n$ and some $\Lambda_n(K)$, $\Lambda_n(K)/\rho_n\to0$;
+(b) if $f_1^n(c_n)$ stays in a compact set then so does $f_2^n(c_n)$, and conversely. Then $M_1$ and $M_2$ are isometric.
+\end{theorem}
+\begin{proof}
+Let $R$ be a limit, along a subsequence, of the closed sets $\overline{\{(f_1^nc,f_2^nc)\}}\subset M_1\times M_2$ in the sense of Kuratowski. Every $x\in M_1$ is a limit of points $f_1^nc_n$ by (a), and by (b) $f_2^nc_n$ has a limit point. So $R$ projects onto $M_1$, and likewise onto $M_2$. Let $(x,y),(x',y')\in R$ be limits along $c_n$, $c_n'$, and say $\tau_1(x,x')>0$. Then $c_n\prec c_n'$ for large $n$, and the diamonds
+$J(f_i^nc_n,f_i^nc'_n)$ stay in fixed compact causally convex sets, which are controlled by Proposition~\ref{prop:G2}. By Proposition~\ref{prop:dim} the dimensions agree, and by the local form of Theorem~\ref{thm:main} $\tau_1(x,x')=\tau_2(y,y')$. The rest is as in the proof of Theorem~\ref{thm:rigid}.
+\end{proof}
+For sprinklings with $\rho_n\ge n$, (a) holds almost surely by Theorem~\ref{thm:poisson} and the Borel--Cantelli lemma. Condition (b) cannot be dropped, even with bounded geometry:
+
+\begin{theorem}[Drift]\label{thm:drift}
+Let $\alpha>0$ be irrational, $\epsilon>0$ small, and $g_b=\Omega_b^2\eta$ on $\R^d$, $d\ge2$, with $\Omega_b^d=1+\epsilon(\cos x^1+\cos(\alpha x^1+b))$. If $b\notin2\pi(\mathbb Z+\alpha\mathbb Z)$, then $g_0$ and $g_b$ are not isometric. But for every $\rho$ there is a translation $T$ such that for every $\Lambda\ge1$ and every $f$ that is $(\rho,\Lambda)$-faithful for $g_0$ on a diamond $J$, $T\circ f$ is
+$(\rho,8\Lambda)$-faithful for $g_b$ on $T(J)$. The same holds with $g_0,g_b$ exchanged.
+\end{theorem}
+\begin{proof}
+\emph{Sharing.} Both metrics have the causal order of $\eta$. As $\alpha$ is irrational, there is $m\in\mathbb Z$ with $2\pi m\alpha+b\equiv\delta'$ modulo $2\pi$ and $|\delta'|$ as small as we like. Let $T$ translate $x^1$ by $2\pi m$. The interval volumes of $T^*g_b$ and $g_0$ differ by
+$\epsilon\int_J[\cos(\alpha x^1+\delta')-\cos\alpha x^1]dx$, which by Lemma~\ref{lem:wave} is at most $C\epsilon|\delta'|\alpha^{-d/2}\Vol^{1/2}\le(\Vol/\rho)^{1/2}$ for $|\delta'|$ small, $\Vol$ being the volume for $g_0$. So $|N-\rho\Vol_{T^*g_b}|\le2\sqrt{\Lambda\rho\Vol}+\Lambda\le\sqrt{8\Lambda\rho\Vol_{T^*g_b}}+\Lambda$.
+
+\emph{Not isometric.} Let $F$ be an isometry from $g_0$ to $g_b$. Both $\Omega^d$ have supremum $1+2\epsilon$. If $d\ge3$, $F$ preserves the causal order of $\eta$ up to time reversal, so by Zeeman's theorem it is a Poincar\'e map times a dilation, and comparing suprema of $\Omega$ the dilation is trivial. So $\Omega_b\circ F=\Omega_0$. If $d=2$, the curvature is not constant (else $u=\log\Omega$ would solve $u''=ce^{2u}$ and be bounded, hence constant), so
+the Killing fields are the multiples of $\partial_0$. $F$ maps $\partial_0$ to $a\partial_0$, and comparing suprema of its length $|a|=1$. Again $\Omega_b\circ F=\Omega_0$ and $F$ preserves $\eta$. In both cases the $x^1$-component of $F$ must be $\pm x^1+a'$, and $\cos x+\cos\alpha x=\cos(\pm x+a')+\cos(\alpha(\pm x+a')+b)$ for all $x$. Hence $a'\in2\pi\mathbb Z$, $\alpha a'+b\in2\pi\mathbb Z$, which was excluded.
+\end{proof}
+The two spacetimes contain nearly the same regions, but in different places. So order and number do not determine a complete spacetime, even as $\rho\to\infty$.
 
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
@@ -414,20 +536,21 @@ The informal conjecture has the same clause: the geometry must not vary near the
 \paragraph{Relation to other work.} M\"uller \cite{Muller} and Braun \cite{Braun} treat the infinite-density or full-statistics limit. Mondino and S\"amann \cite{MS} prove uniqueness of
 limits, assuming that the chain-length spaces converge. M\"uller \cite{Muller} also proves a finite version for a distance built from volumes of pasts and futures, which does not control proper time uniformly. The closest result is Madsen's preprint \cite{Madsen}. It claims a
 diffeomorphism with $\|\Phi^*g_2-g_1\|=O(\rho^{-2/(5d)})$ up to logarithms, but assumes in addition that longest chains approximate proper time (its condition F3) and leaves open whether order and number suffice.
-Theorem~\ref{thm:metric} needs no such assumption. There also seems to be a gap in that proof. Remark~3.5 takes the images in $M_2$ of the anchors chosen in $M_1$ to be close to the same ideal configuration, whereas Lemma~4.1 only provides
+Theorem~\ref{thm:metric} needs no such assumption. In fact F3 does not follow from order and number: place next to each point of a sprinkling a second one, an extremely short timelike step to its future. Interval counts double, up to a bounded number, so the result is still faithful at density $2\rho$ with a larger multiple of $\Lambda$. But longest chains double, whereas at density $2\rho$ they should grow by $2^{1/d}$. There also seems to be a gap in that proof. Remark~3.5 takes the images in $M_2$ of the anchors chosen in $M_1$ to be close to the same ideal configuration, whereas Lemma~4.1 only provides
 some elements near it in each spacetime separately. If $M_2$ is a boosted copy of a flat $M_1$ the images are far from it. This does not refute the theorem there, and it looks repairable. Madsen's second paper \cite{MadsenR} reconstructs local coordinates and the Riemann tensor of one fixed spacetime from order and counts alone. Applied to two embeddings of
-one causal set it should give a local $C^0$ form of Theorem~\ref{thm:metric} with a weaker rate, so local sufficiency of order and number is not new here. What Theorem~\ref{thm:metric} adds is uniformity over a class, a single map, $C^m$ closeness and the rate. In flat space, Hu, Meyer and Meyer \cite{HMM} show that exact timelike distances determine the spacelike ones.
-The present proofs do not use these papers. Here the corresponding facts (no large boosts, independent coordinates in $X_2$) are Lemma~\ref{lem:boost} and Step~2 of the proof of Theorem~\ref{thm:metric}.
+one causal set it should give a local $C^0$ form of Theorem~\ref{thm:metric} with a weaker rate, so local sufficiency of order and number is not new here. What Theorems~\ref{thm:metric} and~\ref{thm:rate} add is uniformity over a class, a single map, $C^m$ closeness and the rate. In flat space, Hu, Meyer and Meyer \cite{HMM} show that exact timelike distances determine the spacelike ones.
+The present proofs do not use these papers. Here the corresponding facts (bounded boosts, independent coordinates in $X_2$) are Lemma~\ref{lem:boost}, Steps~6--8 of the proof of Theorem~\ref{thm:sharp} and Step~2 of the proof of Theorem~\ref{thm:metric}.
 
 \paragraph{What remains open.}
 \begin{enumerate}
-\item The regions are compact and the constants depend on the geometry bounds. They are explicit only in Theorem~\ref{thm:main}. For complete non-compact spacetimes at fixed $\rho$ the statement needs a different form, by the lattice example of Section~\ref{sec:lower}. A sprinkling of infinite volume moreover has arbitrarily large voids almost surely.
+\item The constants depend on bounds for the geometry and are explicit only in Theorem~\ref{thm:main}. Those of Theorem~\ref{thm:rate} use many derivatives of the metric, more as $\delta\to0$.
 \item Closeness of the metrics is proved away from the boundary only. Up to the boundary we have Theorem~\ref{thm:GH}.
-\item With all derivatives bounded there is a gap between Theorem~\ref{thm:sharp} and the lower bound $s^{d/2}$ of Proposition~\ref{prop:lower}(a).
+\item For complete spacetimes at fixed density only local or relative statements can hold (Section~\ref{sec:lower}). For $\rho\to\infty$ uniqueness needs the no-drift condition of Theorem~\ref{thm:nc}.
 \item The conjecture has no agreed formal statement. This proves one precise version of it. Whether that version is ``the'' Hauptvermutung is a matter of judgement.
 \end{enumerate}
 
-\paragraph{Changes from version 1.} New: Theorems~\ref{thm:sharp} and~\ref{thm:metric}, Proposition~\ref{prop:dim}, and numerical tests for $d=3,4$. Corrected: in version 1 the constant in Theorem~\ref{thm:GH} was allowed to depend on the two regions, which made that statement nearly empty. It is now uniform over a class. After an internal check, Theorem~\ref{thm:sharp} lost an unneeded hypothesis, Theorem~\ref{thm:rigid} got a proof covering $d=2$, and Corollary~\ref{cor:bombelli} was added.
+\paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower} and~\ref{sec:noncompact},
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} also for $d=2$.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
