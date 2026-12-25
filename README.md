@@ -9,7 +9,7 @@ If one finite causal set embeds faithfully (order exact, interval counts = densi
 3. away from the boundary a diffeomorphism onto its image makes the metric tensors agree up to O((Lambda/rho)^(1/2-delta)) in every C^m and every dimension, and matches the two embeddings up to O((Lambda/rho)^(1/2)) (Theorem 9). The exponent 1/2 is optimal (Proposition 21);
 4. Poisson sprinklings are faithful with probability tending to 1 (Theorem 4);
 5. in the limit of infinite density, order and counts fix the interior of any compact causally convex region, its dimension, and the ratio of the densities (Theorem 12). Equal sprinkling probabilities for all finite orders imply isometry (Corollary 13, Bombelli's conjecture for compact regions; for d >= 3 this seems to follow already from Braun's theorem);
-6. for complete non-compact spacetimes, uniqueness holds as rho -> infinity if the embeddings do not drift apart (Theorem 22) and fails otherwise (Theorem 23).
+6. for complete non-compact spacetimes, uniqueness holds as rho -> infinity if the embeddings do not drift apart (Theorem 22) and fails otherwise, also for closed space and infinite time (Theorem 23).
 
 The rate in item 3 also holds up to the boundary if the boundary is regular (Theorem 24, full proof in `notes/metric-rate.tex`).
 

@@ -501,8 +501,11 @@ There is $A_d$ such that $\bigl|\int_J\cos(K\cdot x+\varphi)\,dx\bigr|\le A_dk^{
 Both sides are Lorentz invariant, so let $J$ be at rest, centred at $0$ and, by scaling, of proper time $1$. Write $K=(\omega,\vec\kappa)$, so $\kappa^2=\omega^2+k^2\ge k^2$. The slice at time $t$ is a ball of radius $R=\frac12-|t|$ in dimension $n=d-1$, whose Fourier transform is $(2\pi R/\kappa)^{n/2}J_{n/2}(\kappa R)$ with
 $J_{n/2}$ the Bessel function. As $|J_{n/2}(z)|\le Cz^{-1/2}$, this is at most $CR^{(n-1)/2}\kappa^{-d/2}\le Ck^{-d/2}$. Integrate over $t$.
 \end{proof}
+\emph{Transfer of faithfulness.} Suppose two metrics have the same causal order and $\rho|\Vol_1-\Vol_2|\le\mu\sqrt{\rho\Vol_1}$ on all diamonds. Then every set that is $(\rho,\Lambda)$-faithful for the first is $(\rho,(\sqrt\Lambda+\mu)^2)$-faithful for the second. Indeed $\sqrt{\rho\Vol_1}\le\sqrt{\rho\Vol_2}+\mu$, so
+\begin{equation}\label{eq:transfer}|N-\rho\Vol_2|\le(\sqrt\Lambda+\mu)\sqrt{\rho\Vol_1}+\Lambda\le(\sqrt\Lambda+\mu)\sqrt{\rho\Vol_2}+(\sqrt\Lambda+\mu)^2 .\end{equation}
+
 Let $g_\epsilon=(1+\epsilon\cos kx^1)^{2/d}\eta$. It has the causal order of $\eta$ and volume density $1+\epsilon\cos kx^1$. If $\epsilon\le\min\{\frac12,\frac1{2A_d}(\Lambda/\rho)^{1/2}k^{d/2}\}$, Lemma~\ref{lem:wave} shows that all interval volumes change by at most $\frac12\sqrt{\Lambda\Vol/\rho}$, so every $(\rho,\Lambda)$-faithful set for $\eta$ is
-$(\rho,5\Lambda)$-faithful for $g_\epsilon$, \emph{with the same points}. Take a flat diamond of unit duration and two elements within $Cs$ of the points at heights $\frac14,\frac34$ on its axis. If $sk$ is small, then $\cos kx^1\ge\frac12$ between them, so their distances for $\eta$ and $g_\epsilon$ differ by at least $c\,\epsilon$.
+$(\rho,\frac94\Lambda)$-faithful for $g_\epsilon$ by \eqref{eq:transfer}, \emph{with the same points}. Take a flat diamond of unit duration and two elements within $Cs$ of the points at heights $\frac14,\frac34$ on its axis. If $sk$ is small, then $\cos kx^1\ge\frac12$ between them, so their distances for $\eta$ and $g_\epsilon$ differ by at least $c\,\epsilon$.
 
 \begin{proposition}[Lower bounds]\label{prop:lower}
 (a) In a class $\G$ whose bounds leave room for the metrics $g_\epsilon$, no bound better than $c\,s^{d/2}$ can hold for the distances of macroscopically timelike pairs, nor for $\|\Phi^*g_2-g_1\|_{C^0}+\sup d_{h_2}(\Phi f_1,f_2)$. (b) If Definition~\ref{def:class} is weakened to bounds $B_0,B_1,B_2$ only, no bound better than $c\,s^{2d/(d+4)}$ can hold.
@@ -510,7 +513,7 @@ $(\rho,5\Lambda)$-faithful for $g_\epsilon$, \emph{with the same points}. Take a
 \begin{proof}
 (a) Fix $k$ and take $\epsilon\sim s^{d/2}$, the largest value allowed. This gives the claim for distances. If $\Phi^*g_2$ is within $\nu$ of $g_1$ in $C^0$ and $\Phi$ matches the embeddings within $\nu$, then distances of such pairs deep inside agree within $C\nu$, as in \eqref{eq:tauflat} and by Lemma~\ref{lem:shift}(c). So $\nu\ge c\,s^{d/2}$. (b) Take $\epsilon\sim k^{-2}$, which keeps two derivatives bounded, with $k\sim s^{-d/(d+4)}\ll s^{-1}$.
 \end{proof}
-As $s^{d/2}\sim(\Lambda/\rho)^{1/2}$, part (a) shows that the exponent in Theorem~\ref{thm:rate} is optimal. Theorem~\ref{thm:sharp} uses $B_0,B_1,B_2$ only, and for $\tau\ge\kappa$ its exponent is $2d/(d+4)$. \emph{So by part (b) it is optimal for such pairs in every dimension, up to the constant, among results that use two derivatives of the metric.} For $d\ge5$ and nearly null pairs with $\tau\sim s$ we do not know whether the bound $Cs$ is optimal.
+As $s^{d/2}\sim(\Lambda/\rho)^{1/2}$, part (a) shows that the exponent in Theorem~\ref{thm:rate} is optimal. Theorem~\ref{thm:sharp} uses $B_0,B_1,B_2$ only, and for $\tau\ge\kappa$ its exponent is $2d/(d+4)$. \emph{So by part (b) it is optimal for such pairs in every dimension, up to the constant, among results that use two derivatives of the metric.} For $d\ge5$ and nearly null pairs with $\tau\sim s$ we do not know whether the bound $Cs$ is optimal. ``Optimal'' refers to bounds in terms of $s$ that hold for all $(\rho,\Lambda)$. The examples use sprinklings, where $\Lambda\sim\log\rho$.
 
 \paragraph{Scale separation is needed.} (i) Multiply $\eta$ by $\Omega^2$ with $\Omega=A$ on a tube of radius $w$ around a timelike segment. For $w$ small enough, volumes change by less than $\Lambda/\rho$ and faithfulness survives, for any $A$, while the distance along the tube grows by the factor $A$. This is a deterministic form of an example of M\"uller \cite{Muller}. Here $w\ll s$, so
 $r_0\ll s$. (ii) On flat cylinders whose closed directions are much shorter than $s$, faithful causal sets are essentially chains, and the duration is not determined. (iii) The bound \eqref{eq:faith} must hold for all $p\le q$ in $X$, not only for elements. Otherwise a causal set in a small region also passes in a larger one.
@@ -531,17 +534,25 @@ $J(f_i^nc_n,f_i^nc'_n)$ stay in fixed compact causally convex sets. Counting the
 For sprinklings with $\rho_n\ge n$, (a) holds almost surely by Theorem~\ref{thm:poisson} and the Borel--Cantelli lemma. Condition (b) cannot be dropped, even with bounded geometry:
 
 \begin{theorem}[Drift]\label{thm:drift}
-Let $\alpha>0$ be irrational, $\epsilon>0$ small, and $g_b=\Omega_b^2\eta$ on $\R^d$, $d\ge2$, with $\Omega_b^d=1+\epsilon(\cos x^1+\cos(\alpha x^1+b))$. If $b\notin2\pi(\mathbb Z+\alpha\mathbb Z)$, then $g_0$ and $g_b$ are not isometric. But for every $\rho$ there is a translation $T$ such that for every $\Lambda\ge1$ and every $f$ that is $(\rho,\Lambda)$-faithful for $g_0$ on a diamond $J$, $T\circ f$ is
-$(\rho,8\Lambda)$-faithful for $g_b$ on $T(J)$. The same holds with $g_0,g_b$ exchanged.
+Let $\alpha>0$ be irrational, $\epsilon>0$ small, and $g_b=\Omega_b^2\eta$ on $\R^d$, $d\ge2$, with $\Omega_b^d=1+\epsilon(\cos x^1+\cos(\alpha x^1+b))$. If $b\notin2\pi(\mathbb Z+\alpha\mathbb Z)$, then $g_0$ and $g_b$ are not isometric. But for every $\rho$ and $\theta>0$ there is a translation $T$ such that for every $\Lambda\ge1$ and every $f$ that is $(\rho,\Lambda)$-faithful for $g_0$ on a diamond $J$, $T\circ f$ is
+$(\rho,(1+\theta)\Lambda)$-faithful for $g_b$ on $T(J)$. The same holds with $g_0,g_b$ exchanged.
 \end{theorem}
 \begin{proof}
 \emph{Sharing.} Both metrics have the causal order of $\eta$. As $\alpha$ is irrational, there is $m\in\mathbb Z$ with $2\pi m\alpha+b\equiv\delta'$ modulo $2\pi$ and $|\delta'|$ as small as we like. Let $T$ translate $x^1$ by $2\pi m$. The interval volumes of $T^*g_b$ and $g_0$ differ by
-$\epsilon\int_J[\cos(\alpha x^1+\delta')-\cos\alpha x^1]dx$, which by Lemma~\ref{lem:wave} is at most $C\epsilon|\delta'|\alpha^{-d/2}\Vol^{1/2}\le(\Vol/\rho)^{1/2}$ for $|\delta'|$ small, $\Vol$ being the volume for $g_0$. So $|N-\rho\Vol_{T^*g_b}|\le2\sqrt{\Lambda\rho\Vol}+\Lambda\le\sqrt{8\Lambda\rho\Vol_{T^*g_b}}+\Lambda$.
+$\epsilon\int_J[\cos(\alpha x^1+\delta')-\cos\alpha x^1]dx$, which by Lemma~\ref{lem:wave} is at most $C\epsilon|\delta'|\alpha^{-d/2}\Vol^{1/2}\le\mu(\Vol/\rho)^{1/2}$, with $\mu$ as small as we like for $|\delta'|$ small, $\Vol$ being the volume for $g_0$. As $\Lambda\ge1$, \eqref{eq:transfer} gives the claim.
 
 \emph{Not isometric.} Let $F$ be an isometry from $g_0$ to $g_b$. Both $\Omega^d$ have supremum $1+2\epsilon$. If $d\ge3$, $F$ preserves the causal order of $\eta$ up to time reversal, so by Zeeman's theorem it is a Poincar\'e map times a dilation, and comparing suprema of $\Omega$ the dilation is trivial. So $\Omega_b\circ F=\Omega_0$. If $d=2$, the curvature is not constant (else $u=\log\Omega$ would solve $u''=ce^{2u}$ and be bounded, hence constant), so
 the Killing fields are the multiples of $\partial_0$. $F$ maps $\partial_0$ to $a\partial_0$, and comparing suprema of its length $|a|=1$. Again $\Omega_b\circ F=\Omega_0$ and $F$ preserves $\eta$. In both cases the $x^1$-component of $F$ must be $\pm x^1+a'$, and $\cos x+\cos\alpha x=\cos(\pm x+a')+\cos(\alpha(\pm x+a')+b)$ for all $x$. Hence $a'\in2\pi\mathbb Z$, $\alpha a'+b\in2\pi\mathbb Z$, which was excluded.
 \end{proof}
 The two spacetimes contain nearly the same regions, but in different places. So order and number do not determine a complete spacetime, even as $\rho\to\infty$.
+
+\paragraph{Closed space.} Drift also occurs if space is compact and time infinite. Let $S$ be a flat torus of dimension $d-1$, and on $\R\times S$ let $g_b=\Omega_b^2(-dt^2+dx^2)$ with $\Omega_b^d=1+\epsilon(\cos t+\cos(\alpha t+b))$, $\alpha,\epsilon,b$ as in Theorem~\ref{thm:drift}. \emph{Then $g_0$ and $g_b$ are not isometric, but the sharing statement of the theorem holds with time translations $T$.}
+
+\emph{Sharing.} The slice of a diamond $J(p,q)$ at time $t$ is $B(p,t-t_p)\cap B(q,t_q-t)$. Its volume is $|B(p,t-t_p)|-|B(p,t-t_p)\setminus B(q,t_q-t)|$, a difference of two increasing functions with values in $[0,|S|]$. So its variation, end jumps included, is at most $2|S|$, and integration by parts gives $|\int_J\cos(\omega t+\varphi)|\le\min(\Vol,2|S|/\omega)\le(2|S|\Vol/\omega)^{1/2}$.
+Use this in place of Lemma~\ref{lem:wave}.
+
+\emph{Not isometric.} Let $d\ge3$ and $S=\R^{d-1}/\Gamma$. An isometry lifts to a causal automorphism $F$ of Minkowski space that normalizes $\Gamma$, by Zeeman a Poincar\'e map times a dilation. Its linear part maps $\Gamma$ onto itself, so it preserves the hyperplane $t=0$ and the covolume of $\Gamma$ there. Hence there is no dilation, and $F$ maps $t$ to $\pm t+a'$. If $d=2$, the curvature is not constant, as before, so the Killing fields are the multiples of $\partial_x$, and
+$F$ maps $\partial_x$ to $\pm\partial_x$ since the periods of the flows agree. Again $t\mapsto\pm t+a'$. In both cases $\Omega_b(\pm t+a')=\Omega_0(t)$, which is excluded as before.
 
 \section{Metrics up to the boundary}\label{sec:boundary}
 Theorem~\ref{thm:rate} extends to the whole region if its boundary is regular in the following sense, with constants $N,c_0,\kappa_0$.
