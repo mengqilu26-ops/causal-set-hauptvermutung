@@ -1,0 +1,12 @@
+(1) Gamma, share of mismatched pairs in the flat-frame cell, times Gamma/log(Gamma)
+        10 1.758e-02 0.076   related pairs 0.133
+       100 1.760e-03 0.038   related pairs 0.133
+      1000 1.765e-04 0.026   related pairs 0.133
+     10000 1.550e-05 0.017   related pairs 0.133
+    100000 3.000e-06 0.026   related pairs 0.133
+  wave-frame cell (size 3,3,1,1): mismatch 0.052814
+(2) max |V reached - formula| over 200 null geodesics: 1.2e-08
+(3) d, dimension found, (d+1)(d+2)/2
+   2 10 6
+   3 10 10
+   4 15 15

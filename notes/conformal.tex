@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{Q\arabic{theorem}}\renewcommand{\theequation}{Q\arabic{equation}}
+\newcommand{\R}{\mathbb R}\newcommand{\B}{\mathcal B}\newcommand{\E}{\mathbb E}\newcommand{\ve}{\varepsilon}\newcommand{\dd}{\partial}
+\newcommand{\Ric}{\mathrm{Ric}}
+\title{Does sharing the order force two spacetimes to be nearly conformal?}
+\author{Companion to \texttt{fixed-density} (F), \texttt{frames-proof} (P), \texttt{frames-counterexample} (K).\\ Working draft, not peer reviewed}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the known example of two very different spacetimes of bounded geometry that share a faithful causal set (Theorems K2, P1), the two metrics are conformal and their rest frames differ by a huge boost. We ask whether conformality is forced. The answer depends on how much of the two spacetimes is compared.
+(1) \emph{Not on finite pieces.} For $d\ge4$ there is a region of unit size in Minkowski space which shares an ordinary sprinkling, with exactly the same order and good local counts, with a region of a wave spacetime whose Weyl tensor is of order one in its own frame. The wave region has duration $\ge\rho^{3}$.
+(2) \emph{Yes for whole spacetimes when one partner is Minkowski space}, or any spacetime with the causal structure of a region of the Einstein cylinder (de Sitter, anti-de Sitter, all Friedmann models). For $d\ge3$ the other partner is then nearly conformally flat at every point, at any relative boost, provided the causal set fills one small diamond roughly evenly in both. In particular a vacuum spacetime sharing a causal set in this way is nearly flat.
+(3) For \emph{all} pairs, a common diamond holding many elements forces near isometry there, and we derive that the tidal curvature in the boost direction is then small.
+The case of two general spacetimes with boosts above the threshold $(\rho/\Lambda)^{2/d}$ is open. We give a formal argument that the answer is again yes.
+\end{abstract}
+
+\section{Setting}
+$\B$, \emph{good pair}, \emph{locally $(\rho,\Lambda)$-faithful} are as in Definitions F1, F2; $\ve=(\Lambda/\rho)^{1/2}$, $s=\ve^{2/d}$. $C$ is a causal set with embeddings $f_i:C\to M_i$, so $c\preceq c'\Leftrightarrow f_ic\le f_ic'$. The word \emph{conformal} needs a frame when the boost $\Gamma$ is large: a tensor that is small in the frame of $T_1$ can have size $\Gamma^2$ or more in that of $T_2$. We say in each case which frame is used.
+
+\section{Finite pieces: near conformality fails}
+\begin{theorem}\label{ce}
+Let $d\ge4$. There are a complete, globally hyperbolic $M_2=(\R^d,g_2,T_2)\in\B$, not depending on $\rho$, with $|\mathrm{Weyl}(g_2)|$ of order one in the frame of $T_2$, and a flat metric $g_1$ on $\R^d$, such that for $\rho\ge\rho_1$ and $\Gamma\ge\rho^{3}$ the following holds. Let
+\[D_\Gamma=\{0<U<\Gamma,\ 0<V<1/\Gamma,\ 0<X^i<1\},\]
+which is a unit cube in null coordinates $u=U/\Gamma$, $v=\Gamma V$, $X$ of $g_1$. A Poisson process of density $\rho$ on $D_\Gamma$ has, with probability at least $1-\rho^{-1/2}$, exactly the same order from $g_1$ and from $g_2$, and satisfies (F1) with $\Lambda=A\log\rho$ for all good diamonds contained in $D_\Gamma$, both of $(D_\Gamma,g_1)$, with $T_1\propto\dd_u+\dd_v$, and of $(D_\Gamma,g_2,T_2)$.
+\end{theorem}
+\begin{proof}
+Let $b(U)=\frac12\sin U$ and
+\[ g_2=-dU\,dV+e^{2b(U)}(dX^1)^2+e^{-2b(U)}(dX^2)^2+\textstyle\sum_{i>2}(dX^i)^2,\qquad T_2=\dd_U+\dd_V ,\]
+and write $g_2=-dU\,dV+G_{ij}(U)dX^idX^j$.
+$G$ is periodic and positive, so $M_2\in\B$ (after a fixed scaling), complete. $\det G=1$, so the volume element is that of $-dUdV+dX^2$. One finds $R_{UiUj}=-\frac12G''+\frac14G'G^{-1}G'$; in the unit frame $e^{-b}\dd_1,e^b\dd_2$ this is $\mathrm{diag}(-b''-b'^2,\,b''-b'^2,0,\dots)$, whose trace-free part is not zero. So the Weyl tensor is not zero, and its size does not depend on $\rho$ or $\Gamma$.
+
+\emph{Order.} On a causal curve with $dU>0$, $dV\ge G(dX,dX)/dU$. Minimizing $\int G(X',X')dU$ with fixed ends gives, for $\Delta U>0$,
+\begin{equation}\label{ord} p\le_2q\iff\Delta V\ge\Delta X^{T}\Bigl(\int_{U_p}^{U_q}G^{-1}dU\Bigr)^{-1}\Delta X .\end{equation}
+Let $\bar G^{-1}$ be the mean of $G^{-1}$ over a period. The integral is $\bar G^{-1}\Delta U+P$ with $|P|\le C$. Let $g_1=\varpi^2(-dUdV+\bar G_{ij}dX^idX^j)$, with the constant $\varpi$ chosen so that $g_1$ and $g_2$ have the same volume element. $g_1$ is flat, and $p\le_1q\iff\Delta V\ge\Delta X^T\bar G\Delta X/\Delta U$. For $\Delta U\ge C'$ the two right-hand sides differ by at most $C|\Delta X|^2/\Delta U^2$. A pair in $D_\Gamma$ whose order differs has one of the two thresholds below $1/\Gamma$, so $|\Delta X|^2\le C\Delta u$.
+In terms of $u,v$ the thresholds for $\Delta v$ then differ by at most $C/(\Gamma\Delta u)$. So two independent uniform points of $D_\Gamma$ have different order with probability at most
+\[ C/\Gamma+C\int_{C'/\Gamma}^1\frac{d(\Delta u)}{\Gamma\,\Delta u}\le C\,\frac{\log\Gamma}\Gamma .\]
+$D_\Gamma$ holds about $C\rho$ points. The expected number of pairs with different order is at most $C\rho^2\log\Gamma/\Gamma\le C\rho^{-1}\log\rho$ for $\Gamma=\rho^3$, and less for larger $\Gamma$.
+
+\emph{Counts.} The process has density $\rho$ for both volume elements. For $g_1$, $D_\Gamma$ meets boundedly many unit cells. For $g_2$ it meets $C\Gamma$ unit cells, each in volume at most $C/\Gamma$. The expected number of pairs of points that lie in one cell is at most $C\Gamma(\rho/\Gamma)^2\le C\rho^{-1}$. So with the stated probability every cell holds at most one point. Good diamonds of $M_2$ inside $D_\Gamma$ then have $\#\le1$ and $\rho V\le C\rho/\Gamma\le1$, and (F1) holds. (F1) for $M_1$ is Theorem~4.
+\end{proof}
+So the counts in $M_2$ are correct for a trivial reason: a region that is thin in the frame of $T_2$ is hardly tested by $T_2$'s own cells. Over a long distance in $U$ the light cones of $g_2$ are those of an \emph{averaged} metric, which here is flat. This is the same loophole as in Theorem~K2, but now the \emph{conformal} structure is hidden and not only the volume.
+\begin{remark}\label{frame}
+(a) $g_2$ violates the null energy condition: $\Ric(\dd_U,\dd_U)=-2b'^2$. With $\Ric(\dd_U,\dd_U)\ge0$ a wave of fixed amplitude focuses light within a bounded length, and the averaged metric is not regular on $D_\Gamma$. The parallel note \texttt{energy} (Theorem N6; found at the same time, and communicated to us) has a pair in which both satisfy the null energy condition and one is vacuum. There the wave has amplitude $O(1/\Gamma)$ in its own frame, so it is nearly conformally flat in its own frame. It is not so in the frame of the \emph{other} spacetime, where its curvature is large. So ``nearly conformal'' cannot be asked for in $C^2$ in the frame of the other spacetime. Theorem~\ref{main} below uses the spacetime's own frame.
+(b) The pair of Theorem~\ref{ce} is not a counterexample for the whole spacetimes. In a unit cell of $M_2$, which is long and thin in $M_1$, the orders of $g_1$ and $g_2$ differ for a fixed fraction of the pairs, about $5\%$ in the numerical check.
+\end{remark}
+
+\section{One partner with the causal structure of Minkowski space}
+Let $\E=\R\times S^{d-1}$, $d\ge3$, be the Einstein cylinder with its order, and $\mathcal G$ the group of its conformal maps that preserve the order. $\R^d\subset\E$ is the standard Minkowski patch. It is causally convex, so its own order is the induced one.
+\begin{definition}\label{cf}
+$M_2$ is \emph{of cylinder type} if there is a conformal embedding $\iota:M_2\to\E$ with $p\le q\Leftrightarrow\iota p\le\iota q$.
+\end{definition}
+Examples: every $(\R^d,\Omega^2\eta)$; de Sitter space; the universal cover of anti-de Sitter space; the Friedmann models with flat, spherical or hyperbolic space. Nothing about $\Omega$, rest frames or counts in $M_2$ is assumed.
+
+For $x\in M_1$ and $r\le r_1$ let $w=\psi_x^{-1}/r$ be the chart at $x$ in units of $r$, and $B_a$ the ball $|w|<a$. $r_1$ is a small constant depending only on $d,(B_j)$, decreased finitely often. In the coordinate $w$ the conformally rescaled metric $r^{-2}g_1$ satisfies $|g-\eta|_{C^2(B_4)}\le C r$. By (F1) in $M_1$, the images $w(f_1c)$ are $Cs/r$-dense in $B_4$. Put $F=\iota\circ f_2:C\to\E$.
+\begin{definition}\label{good}
+$x$ is \emph{$\eta$-good at scale $r$} if there is $G\in\mathcal G$ with $|G F(c)-w(f_1c)|\le\eta$ for all $c\in C$ with $|w(f_1c)|<1$.
+\end{definition}
+\begin{definition}\label{seed}
+Let $A\ge1,\beta>0$. A pair $a\prec b$ in $C$ is an \emph{$(A,\beta)$-seed} at $(x,r)$ if $w(f_1a),w(f_1b)$ are within $\frac1{100}$ of $\mp e_0$ and there is $G\in\mathcal G$ taking $F(a),F(b)$ to $\mp e_0\in\R^d$, such that every diamond $J'\subset J(-e_0,e_0)$ that contains a Euclidean ball of radius $\beta$ satisfies $A^{-1}|J'|\le\#\{c:GF(c)\in J'\}/\#[a,b]\le A|J'|$.
+\end{definition}
+In words: one interval of $C$, unboosted in $M_1$, fills its image in $M_2$ roughly evenly, down to a \emph{fixed} relative size $\beta$. $A$ can be large. This is so in Theorems~K2 and P1, where the same points are counted with a density between $\frac12$ and $2$. It is also so if $M_2\in\B$, the embedding $f_2$ is locally faithful, and $(f_2a,f_2b)$ is good, of small size, with $\rho V\ge K(\beta)\Lambda$ (then $A=3$ will do).
+\begin{theorem}\label{main}
+Let $d\ge3$, $A\ge1$, $m\in\mathbb N$, $\eta>0$. There are $\beta,r_1,K,\ve_*>0$, depending only on $d,(B_j),A,m,\eta$ ($\beta$ and $r_1$ not on $m,\eta$), with the following property. Let $M_1\in\B$ carry a locally $(\rho,\Lambda)$-faithful embedding of $C$ with $\ve\le\ve_*$, let $C$ also have an order embedding in some $M_2$ of cylinder type, and let there be one $(A,\beta)$-seed, at some $(x_0,r_0')$ with $Ks\le r_0'\le r_1$. Then for \emph{every} $x\in M_1$ there are a conformally flat metric $\hat g$ on $U_x=\psi_x(|z|<r_1/2)$ with
+\[\|g_1-\hat g\|_{C^m(U_x)}\le\eta,\]
+and a conformal embedding $\Phi_x:(U_x,\hat g)\to\E$ such that $\Phi_x(f_1c)$ is within $\eta$ of $\iota f_2c$, after one element of $\mathcal G$ is applied to both, for all $c$ with $f_1c\in U_x$. In particular the Weyl tensor of $g_1$ ($d\ge4$), or its Cotton tensor ($d=3$), is at most $C\eta$ everywhere, in the frame of $T_1$.
+\end{theorem}
+So, with a seed, sharing the order with such an $M_2$ forces near conformality, \emph{whatever the relative boosts are and however they vary}. Proposition~P4 (a matched half space, and a counterexample beyond it) shows that the counts cannot do this for the volume: there a seed is present and the metrics are not nearly isometric. Theorem~\ref{main} says that they must be nearly conformal.
+\begin{corollary}\label{vac}
+If in addition $\Ric(g_1)=\lambda g_1$, then $M_1$ has nearly constant curvature: $|\mathrm{Riem}(g_1)-\frac{\lambda}{d-1}\,g_1\odot g_1|\le C\eta$ everywhere, where $(g\odot g)_{abcd}=g_{ac}g_{bd}-g_{ad}g_{bc}$. So a vacuum spacetime in $\B$ whose curvature is at least $C\eta$ \emph{at one point} shares no such causal set with Minkowski space.
+\end{corollary}
+\begin{proof} The difference is the Weyl tensor. (For $d=3$ it vanishes.) \end{proof}
+
+\subsection*{Weak maps}
+Let $(B,g)$ be a ball with a metric close to $\eta$. A \emph{weak map} is a set-valued map $F$ from $B$ to $\E$ (or $\R^d$) with nonempty values and closed graph such that for all $y\in F(x)$, $y'\in F(x')$
+\begin{equation}\label{weak} x\ll x'\Rightarrow y\le y',\qquad x'\notin J^+(x)\Rightarrow y'\notin I^+(y).\end{equation}
+If $C_n$ becomes dense in $B$, $g_n\to g$ in $C^0$, and $F_n$ are order embeddings of $C_n$ whose values stay in a compact set, the set of limits of $(x_n,F_n(x_n))$ is a weak map: $\ll$ is an open relation, stable under small changes of $g$, and $\le$ is closed.
+\begin{lemma}[Linearization]\label{lin}
+Let $F_\nu$ be weak maps from $(B_1,g_\nu)$ to $\R^d$ with $|F_\nu(x)-x|\le\eta_\nu\to0$ and $|g_\nu-\eta|\le\varsigma_\nu$, $\varsigma_\nu/\eta_\nu\to0$. After passing to a subsequence, $H_\nu=(F_\nu-\mathrm{id})/\eta_\nu$ converges uniformly on $B_{1/2}$ (all values) to a conformal Killing field $H$ of $\eta$, and $|H|\le1$.
+\end{lemma}
+\begin{proof}
+Choose $\delta_\nu$ with $\delta_\nu/\eta_\nu\to0$ and $\varsigma_\nu/\delta_\nu\to0$. Let $k$ be a future null vector of unit Euclidean size, $\lambda\in[\lambda_0,1]$. If $x'-x=\lambda k+\delta_\nu e_0$ then $x\ll x'$ for $g_\nu$, $\nu$ large. So the vector $\lambda k+\delta_\nu e_0+\eta_\nu(h'-h)$, $h\in H_\nu(x)$, $h'\in H_\nu(x')$, is causal. Expanding its square, $\eta(k,h'-h)\le C(\delta_\nu/\eta_\nu+\eta_\nu)=o(1)$. If $x'-x=\lambda k-\delta_\nu e_0$ then $x'\notin J^+(x)$, and in the same way $\eta(k,h'-h)\ge-o(1)$. So for \emph{every} $x'$, every value $h'$ there, and all values $h_\pm\in H_\nu(x'-\lambda k\pm\delta_\nu e_0)$,
+\begin{equation}\label{two} \eta(k,h_+)-o(1)\le\eta(k,h')\le\eta(k,h_-)+o(1),\end{equation}
+uniformly. Applying $\eta(k,\cdot)$ with a coefficient of either sign, one of the two sides gives an upper bound and the other a lower bound.
+
+Let $x\in B_{1/2}$ and fix a vector $e$. Write $e=\sum_ia_ik_i$ with null $k_i$ varying in small open sets, $a_i$ depending smoothly on them. Fix a null basis $m_j$ with no $m_j$ parallel to a $k_i$, and write $k_i=\sum_jb_{ij}m_j$. Use \eqref{two} first from $x$ to $y_i=x-\lambda k_i\pm\delta_\nu e_0$, then for the terms $b_{ij}\eta(m_j,\cdot)$ from $y_i$ to $z_{ij}=y_i-\mu m_j\pm\delta_\nu e_0$. This bounds $\eta(e,h)$, $h\in H_\nu(x)$, from above by $\sum a_ib_{ij}\eta(m_j,H_\nu(z_{ij}))+o(1)$, and from below by the same expression with other signs of the shifts $\delta_\nu$.
+The map $(\lambda,k_i,\mu)\mapsto x-\lambda k_i-\mu m_j$ has $1+(d-2)+1=d$ parameters. Its derivative has full rank, because $k_i$ and its variations span the hyperplane $k_i^\perp$, and $m_j\notin k_i^\perp$. Average over the parameters with a smooth weight, for a fixed measurable selection $\bar H_\nu$ of $H_\nu$. This gives $\eta(e,h)=\int\mathcal K_e(x,z)\cdot\bar H_\nu(z)\,dz+o(1)$ with a smooth kernel $\mathcal K_e$; the shifts by $\delta_\nu$ change the integral by $o(1)$. It holds uniformly in $x$ and for all values $h$.
+Let $\bar H_\nu\to H$ weakly-$*$. Then the integrals converge uniformly, so $H_\nu\to H$ uniformly, and $H$ is continuous. By \eqref{two}, $\eta(k,H(x+\lambda k))=\eta(k,H(x))$ for all null $k$. So $k^ak^b\dd_aH_b=0$ in the sense of distributions, $\dd_{(a}H_{b)}=\phi\,\eta_{ab}$, and for $d\ge3$ $H$ is a conformal Killing field, a polynomial of degree at most 2.
+\end{proof}
+\begin{lemma}[Regularity]\label{reg}
+There are $\eta_0,\varsigma_0>0$ depending on $d$ such that if $F$ is a weak map from $(B_1,g)$ to $\R^d$ with $|F-\mathrm{id}|\le\eta_0$, $|g-\eta|_{C^1}\le\varsigma_0$, $g$ smooth, then on $B_{1/2}$ $F$ is single-valued and a smooth conformal diffeomorphism onto its image. So $g$ is conformally flat on $B_{1/2}$.
+\end{lemma}
+\begin{proof}
+\emph{One step.} There are $\theta\in(0,\frac14)$, $\tau_0$, $\eta_0$ such that if $|F-\mathrm{id}|\le\eta'\le\eta_0$ on $B_1$ and $|g-\eta|\le\tau_0\eta'$, there is an affine conformal map $L$ with $|L-\mathrm{id}|\le C\eta'$ and $|F-L|\le\frac14\theta\eta'$ on $B_\theta$. Otherwise there are $F_\nu$ as in Lemma~\ref{lin}. As $H$ is a quadratic polynomial with bounded coefficients, it differs from its first-order part at $0$ by at most $C\theta^2$ on $B_\theta$. The first-order part is a translation plus an element of $\mathfrak{so}(1,d-1)\oplus\R$, so $\mathrm{id}+\eta_\nu(\cdot)$ is within $C\eta_\nu^2$ of an affine conformal map. This is a contradiction if $C\theta\le\frac18$.
+
+\emph{Iteration.} Let $y\in B_{1/2}$. After a linear change within $C\varsigma_0$ of the identity, $g(y)=\eta$. Then on the ball of radius $\theta^j$ about $y$, in units of $\theta^j$, $|g-\eta|\le C\varsigma_0\theta^j\le\tau_02^{-j}\eta_0$ if $\varsigma_0$ is small. $F_1=\theta^{-1}L^{-1}F(y+\theta\,\cdot)$, up to translation, is a weak map with $|F_1-\mathrm{id}|\le\frac12\eta_0$. By induction there are affine conformal $L_j$ with $|F-L_j|\le C(\theta/2)^j\eta_0$ on $B(y,\theta^j)$, and the linear parts of $L_j$ converge at the rate $2^{-j}$. So $F$ is single-valued and differentiable at $y$, $DF(y)$ is a multiple of an isometry $(\,\cdot\,,g(y))\to\eta$ and within $C\eta_0$ of $1$. The estimates are uniform in $y$, so $DF$ is H\"older continuous.
+Hence $F$ is a $C^1$ diffeomorphism on $B_{1/2}$ that preserves null cones. It and its inverse preserve the local causal order. By the theorems of Hawking--King--McCarthy and Malament it is smooth and conformal.
+\end{proof}
+\begin{lemma}[Extension]\label{ext}
+For each $\eta'>0$ there is $\varsigma_1>0$ such that if $F$ is a weak map from $(B_3,g)$ to $\E$, $|F-\mathrm{id}|\le\eta_0$ on $B_1$, and $|g-\eta|_{C^3}\le\varsigma_1$, then $|GF-\mathrm{id}|\le\eta'$ on $B_2$ for some $G\in\mathcal G$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{reg} $F$ is conformal on $B_{1/2}$. A conformal map from a metric near $\eta$ to $\eta$ is determined by its 2-jet at $0$, through a linear system of ordinary differential equations along rays with coefficients $O(\varsigma_1)$-close to the flat ones. Choose $G$ so that $GF$ has the 2-jet of the identity (up to the linear map taking $g(0)$ to $\eta$). Then $|GF-\mathrm{id}|\le C\varsigma_1$ on $B_{1/4}$. Write $F$ for $GF$.
+
+\emph{Claim.} If $|F-\mathrm{id}|\le\omega$ on a ball $B(p,a)\subset B_3$, then $|F-\mathrm{id}|\le\omega'$ on $B(p+k,a/4)\cap B_3$ for each null vector $k$ with $a\le|k|\le\frac12$. Here $\omega'\to0$ if $\omega,\varsigma_1\to0$ with $a$ fixed. Suppose not. In a limit we have a weak map on flat space with $F=\mathrm{id}$ on $B(p,a)$, a point $x\in B(p+k,a/4)$, say to the future, and $Y\in F(x)$ with $Y\ne x$. (Values stay bounded: there are $q,q'\in B(p,a)$ with $q\ll x$ and $q'\notin J^-(x)$, so $Y\in J^+(q)\setminus I^+(q')$, which is relatively compact in $\E$.)
+For $q\in B(p,a)$: $q\ll x$ implies $q\le Y$, and $q\notin J^-(x)$ implies $q\notin I^-(Y)$. So $\dd J^-(Y)$ and $\dd J^-(x)$ agree in $B(p,a)$, where the latter contains an open piece of a null cone. So the null geodesics of $\E$ through $x$ that cross this piece all pass through $Y$. Two such geodesics meet only at $x$ and at its successive antipodal points, at cylinder times $\pm\pi,\pm2\pi,\dots$ from $x$. As $Y$ is to the future of the piece, and on $\dd J^-(Y)$ no point is more than $\pi$ before $Y$, only $Y=x$ is possible, a contradiction. To the past the argument is the same.
+
+Every point of $B_2$ is reached from $B_{1/4}$ by a bounded number of such steps, so the lemma follows by using the claim that many times.
+\end{proof}
+\begin{lemma}[Seeds]\label{seedl}
+For each $A$ there are $\beta$, $r_1$, $K$ and $c>0$ such that an $(A,\beta)$-seed at $(x,r)$, $Ks\le r\le r_1$, makes $x$ $\eta_0$-good at scale $cr$.
+\end{lemma}
+\begin{proof}
+If not, there are seeds with $\beta_n\to0$, $s_n/r_n\to0$ and $r_n\to0$. In the limit $g=\eta$, and $w(f_1a),w(f_1b)$ tend to $a_\infty,b_\infty$ near $\mp e_0$. Let $J_1=J(a_\infty,b_\infty)$, $J_2=J(-e_0,e_0)$. Both $f_1$ and $f_2$ map $[a,b]$ onto the elements in the respective diamonds. Let $\pi$ be a weak limit of the normalized counting measures of $\{(w(f_1c),GF(c)):c\in[a,b]\}$, and $R\subset J_1\times J_2$ the set of limits of such pairs. $R$ is closed and carries $\pi$. The first marginal of $\pi$ is normalized volume by (F1). The second lies between $A^{-1}$ and $A$ times volume. So $R$ projects onto $J_1$ and onto $J_2$. For $(x,y),(x',y')\in R$
+\[x\ll x'\Rightarrow y\le y',\qquad y\ll y'\Rightarrow x\le x'.\]
+\emph{Interior points have interior partners.} Let $(x,y)\in R$ with $x$ interior to $J_1$, and suppose that $y$ is on the past boundary of $J_2$. All partners $z$ of points of $I^-(x)\cap J_1$ satisfy $z\le y$, so they lie on one null segment, which has volume zero. But $\pi((I^-(x)\cap J_1)\times J_2)>0$, against the bound $A$ for the second marginal. The future boundary is excluded in the same way, and so is $x$ on the boundary when $y$ is interior.
+
+\emph{$R$ is the graph of a bijection of the interiors.} Let $x$ be interior, $(x,y),(x,y')\in R$, $y\ne y'$, say $y'\not\le y$. The points $z\in I^+(y)\cap J_2$ near $y$ form a nonempty open set $O$ with $y'\not\le z$, because $y$ is interior. Let $(w,z)\in R$, $z\in O$. Then $x\le w$, and not $x\ll w$, as this would give $y'\le z$. So $w\in J^+(x)\setminus I^+(x)$, which has volume zero. But $0<\pi(J_1\times O)\le\pi\bigl((J^+(x)\setminus I^+(x))\times J_2\bigr)=0$. So $y$ is unique, and likewise $x$, given $y$.
+
+So $R$ restricts to the graph of a homeomorphism $h:\operatorname{int}J_1\to\operatorname{int}J_2$. It maps $I^+(x)$ to an open part of $J^+(h(x))$, hence into $I^+(h(x))$, and so does its inverse. By the theorems quoted $h$ is conformal, and by Liouville's theorem it is the restriction of an element of $\mathcal G$. Undoing it shows that the seeds are eventually $\eta_0$-good at scale $cr_n$, a contradiction. This argument gives $r_1$ too, since only $r_n\to0$ was used.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Propagation.} We claim: for suitable $r_1$ and $K$, if $x$ is $\eta_0$-good at scale $r\in[Ks,r_1]$, then all $x'$ with $d_{h_1}(x,x')\le r/2$ are $\eta_0$-good at the scale $\min(\frac54r,r_1)$ and at the scale $r$. Fix $r_1$ so small that $|g-\eta|_{C^3(B_4)}\le\varsigma_1(\eta_0/4)$ in the coordinate $w$ for all $r\le r_1$. If no $K$ works there are counterexamples with $s_n/r_n\to0$. After applying the elements $G$ of Definition~\ref{good} their maps $F_n$ converge to a weak map on $B_1$ with $|F-\mathrm{id}|\le\eta_0$. On $B_3$ the values stay in a compact set, by the argument in the claim of Lemma~\ref{ext} used step by step, so there is a limit on $B_3$ too. By Lemma~\ref{ext}
+$|GF-\mathrm{id}|\le\eta_0/4$ on $B_2$. The charts at $x$ and $x'$, in units of $r$, differ by an affine isometry of $\eta$ up to $Cr_1$. So $GF_n$ is eventually within $\eta_0$ of the identity in the chart at $x'$, after an affine element of $\mathcal G$, a contradiction.
+
+\emph{Everywhere.} By Lemma~\ref{seedl} $x_0$ is $\eta_0$-good at scale $cr_0'$. (Replace $K$ by $K/c$.) By propagation with $x'=x_0$ it is $\eta_0$-good at scale $r_1$. As $M_1$ is connected, every $x$ is. The number of steps does not matter, since the constant $\eta_0$ is recovered at each step.
+
+\emph{Conclusion.} Suppose the statement fails for some $\eta,m$ with $\ve_n\to0$. In the charts at $x_n$, at the fixed scale $r_1$, the metrics converge in $C^m$ to a smooth $g$ and the maps to a weak map with $|F-\mathrm{id}|\le\eta_0$ on $B_1$. By Lemma~\ref{reg} $g$ is conformally flat there and $F$ is conformal, and $F_n\to F$ uniformly. So $\hat g=g$ and $\Phi=F$ satisfy the claims for large $n$, a contradiction. The Weyl and Cotton tensors depend continuously on the metric in $C^3$.
+\end{proof}
+\begin{remark}
+(a) $M_2$ enters only through its order. (b) The proof by contradiction gives no rate. (c) $d\ge3$ is used in Lemma~\ref{lin}. For $d=2$ all metrics are locally conformally flat, and the correspondence can be any pair of monotone functions of the null coordinates. (d) The boosts are absorbed by $\mathcal G$, which contains all Lorentz transformations. This is what fails for a general $M_2$.
+\end{remark}
+\paragraph{Can the seed be removed?} We tried and did not succeed. Without it the maps $GF$ could degenerate at every scale $\ge Ks$: in the limit whole regions could go to points or null segments for each choice of $G$. We have no example of this, and jumps across timelike separated values can be excluded at a single point. A proof would amount to: \emph{an order embedding into $\R^d$ of a dense subset of a ball in $\R^d$, $d\ge3$, is close to a conformal map on some smaller ball of comparable scale.}
+
+\section{General pairs below the threshold}
+\begin{proposition}\label{tidal}
+Let $M_1,M_2\in\B$, $d\ge3$, carry locally $(\rho,\Lambda)$-faithful embeddings of $C$. Let $(a,b)$ be a pair in $C$ that is good in both, $V=V_1(f_1a,f_1b)$, $N=\rho V/\Lambda$, and $\delta>0$. Then for $N\ge N_*$ the two spacetimes are $C N^{-1/2+\delta}$-close to isometric on the deep part of the diamond, in every $C^m$, in its rest frame and in units of its size, by a map $\Phi$ (Proposition~F9). Let $T_2'=d\Phi^{-1}T_2$ (normalized) and $\gamma=-g_1(T_1,T_2')$ at a deep point, and let the axis of the diamond have bounded boost relative to $T_1+T_2'$ and proper length at least $c\,\gamma^{-1/2}$. Let $k$ be the null vector in the plane of
+$T_1,T_2'$ with $-g_1(k,T_1)=1$ and $-g_1(k,T_2')\le1$, and let $e_i$ be unit vectors orthogonal to $T_1,T_2'$. Then
+\[ |R_1(k,e_i,k,e_j)|\le C\bigl(\gamma^{-2}+N^{-1/2+\delta}\bigr),\qquad N\ge c\,(\rho/\Lambda)\,\gamma^{-d/2},\]
+and the same holds for $g_2$ and the opposite null direction, with $T_2$ in place of $T_1$.
+\end{proposition}
+\begin{proof}
+Only the last part is new. Let $K=\gamma^{1/2}k$. Then $-g_1(K,T_2')\le C\gamma^{-1/2}$, and $K$ has bounded components in the rest frame of the diamond. By bounded geometry of $M_2$, $|R_2(K,e_i,K,e_j)|\le C\,g_2(K,T_2)^2\le C/\gamma$, where the arguments are identified by $\Phi$. The curvatures of $g_1$ and $\Phi^*g_2$ differ in the rest frame by at most $CV^{-2/d}N^{-1/2+\delta}\le C\gamma N^{-1/2+\delta}$, and the change needed to make $k,e_i$ null and orthonormal for $g_2$ costs no more, since all rest-frame components are at most $C\gamma$. So $\gamma|R_1(k,e_i,k,e_j)|\le C(\gamma^{-1}+\gamma N^{-1/2+\delta})$.
+\end{proof}
+\begin{corollary}
+Under the strict null condition $\Ric(k,k)\ge\theta g(k,T)^2$ on $M_1$, a relative boost $\gamma\ge C(\theta)$ cannot occur at a diamond as in Proposition~\ref{tidal} with $N\ge N_*(\theta)$. This includes all $\gamma\le c(\theta)(\rho/\Lambda)^{2/d}$ for which a common good pair of size $c\gamma^{-1/2}$ exists.
+\end{corollary}
+So below the threshold the order and the counts together force near \emph{isometry} in the intermediate frame, for all pairs in $\B$, and the curvature that a large boost would reveal has to be small. We do not claim a small error in the frames of $T_1$ and $T_2$ up to the threshold, since passing to these frames costs a factor up to $\gamma$.
+
+\section{General pairs above the threshold: a formal argument}
+This section is not a proof. Let $u,v,X$ be null coordinates in the frame of $T_1$ and $U=\Gamma u$, $V=v/\Gamma$. A unit cell of $M_1$ is, in $M_2$, a tube of length $\Gamma$ and thickness $1/\Gamma$ around a null hypersurface. In coordinates adapted to it
+\begin{align*} g_2&=-dUdV+V^2\alpha\,dU^2+V\beta_i\,dUdX^i+G_{ij}\,dX^idX^j+\dots\\&=-du\,dv+v^2\alpha\,du^2+v\beta_i\,du\,dX^i+G_{ij}\,dX^idX^j+O(1/\Gamma),\end{align*}
+with $\alpha,\beta,G$ functions of $U=\Gamma u$ and $X$. As in \eqref{ord}, the order on the $M_1$-cell sees only averages over $U$, and these do not depend on $v$. So the shared order says that $[g_1]$ is, on each of its cells, conformal to a metric of this form, with averaged $\bar\alpha,\bar\beta,\bar G$. In particular its tidal tensor along $\dd_v$ is pure trace. By symmetry $[g_2]$ has on each of \emph{its} cells the form with $U$ and $V$ exchanged, so the null geodesics along $\dd_U$ are shear-free, $G_{ij}$ does not oscillate in $U$ up to a conformal factor, and there is nothing to
+average. This would give $[g_1]\approx[g_2]$. Theorem~\ref{ce} shows that both kinds of cells are needed: it satisfies the first condition and violates the second.
+
+To make this a proof one has to control the order of $M_2$ along null geodesics of length $\Gamma$, a power of $\rho$, where small errors can grow exponentially, and to exclude degenerate limits as in the discussion of the seed. If the picture is right, a large boost also forces the Weyl tensors to have only components of boost weight close to zero (type D or O) for the plane of the two rest frames. So for spacetimes whose Weyl tensor is uniformly far from this at every point, matching would be automatic.
+
+\section{Numerical check}
+\texttt{check\_conformal.py}, output in \texttt{check-output.txt}. (1) $d=4$, $4\cdot10^6$ random pairs in $D_\Gamma$: the share with different order is $1.8\cdot10^{-2}$, $1.8\cdot10^{-3}$, $1.8\cdot10^{-4}$, $1.6\cdot10^{-5}$ for $\Gamma=10,\dots,10^4$, within the bound $C\log\Gamma/\Gamma$. In a cell of size $3$ in the frame of the wave it is $5\%$. (2) Formula \eqref{ord} agrees with 200 integrated null geodesics to $10^{-8}$. (3) The polynomial solutions of $k^ak^b\dd_aH_b=0$ of degree at most 4 form a space of dimension 10 for $d=3$ and 15 for $d=4$, the dimension of the conformal group, as used in Lemma~\ref{lin}. (For $d=2$ there are more, as expected.) The numerics do not test Theorem~\ref{main} itself.
+
+\section{Status}
+Proved here, written and refereed by AI only (report 14, repairs included): Theorem~\ref{ce}, Theorem~\ref{main} with Corollary~\ref{vac}, Proposition~\ref{tidal}. Theorem~\ref{main} does not use Theorem~9 of the paper. Proposition~\ref{tidal} does, through F9. Open: removing the seed; two general spacetimes above the threshold; a rate in Theorem~\ref{main}. To check first: the two-step averaging in Lemma~\ref{lin}, then the claim in Lemma~\ref{ext}, then the coupling argument in Lemma~\ref{seedl}.
+\end{document}

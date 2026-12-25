@@ -21,3 +21,5 @@ Sanity checks of inputs and examples of the paper (numpy, scipy). They do not te
 `approximation/`: the rank test and the full test of `notes/approximation.tex` on flat sprinklings and on product orders. They do not test the theorems.
 
 `energy/check_energy.py` (needs sympy): curvature formulas and signs in `notes/energy.tex`.
+
+`conformal/check_conformal.py`: order mismatch in Theorem Q1 and one algebraic step of Theorem 38. It does not test Theorem 38 itself.

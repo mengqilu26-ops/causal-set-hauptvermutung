@@ -701,6 +701,11 @@ Let $d\ge4$. For all large $\rho$ there are two geodesically complete spacetimes
 \end{theorem}
 The proof is in \texttt{notes/energy.tex}. Volumes and proper times nearly agree, so only the curvature is hidden: null radiation that is steady in one spacetime and pulsates in the other, with the same average. The note also shows that on balls of any fixed radius a vacuum plane wave and a conformally flat spacetime with radiation share ordinary sprinklings, that a conformal pair is homothetic if one member is null complete with the null energy condition and the other is vacuum, and that matching is automatic if $M_2$ satisfies these two conditions and every light ray meets a tidal force of fixed size within a bounded length.
 
+\begin{theorem}[Shared order with a standard spacetime]\label{thm:conf}
+Let $d\ge3$ and $\eta,A>0$. Let $M_1\in\mathcal B$ carry a locally $(\rho,\Lambda)$-faithful embedding of $C$, and let $C$ also have an order embedding in Minkowski, de Sitter or anti-de Sitter space or in a Friedmann model. Suppose there is one seed: an interval of $C$, unboosted and small in $M_1$, whose elements are spread over its image in the other spacetime with density between $1/A$ and $A$, down to a fixed relative size. If $\Lambda/\rho$ is small, then $g_1$ is $\eta$-close in $C^3$, in the frame of $T_1$, to a conformally flat metric on a ball of fixed radius around every point, at any relative boost. If $M_1$ is a vacuum spacetime, it is nearly flat.
+\end{theorem}
+The proof (\texttt{notes/conformal.tex}, Theorem Q6) is by compactness and gives no rate. Theorem Q1 there shows that the statement is false for $d\ge4$ if only finite pieces are compared. For two general spacetimes the note has a formal argument only, which is not a proof.
+
 \section{What this does and does not settle}
 \paragraph{Why curvature and size must enter.} M\"uller \cite{Muller} shows that with no such control the finite conjecture is false for Lorentzian distance: a conformal factor concentrated near one curve makes a
 region much longer while changing sprinkling probabilities arbitrarily little (there $r_0\to0$), and long thin flat cylinders all give nearly the same causal sets ($H/r_0\to\infty$). Both escape Theorem~\ref{thm:main} exactly because $H/r_0$ is unbounded.
@@ -727,7 +732,7 @@ The present proofs do not use these papers. Here the corresponding facts (bounde
 \end{enumerate}
 
 \paragraph{Changes.} Version 2 added Theorems~\ref{thm:sharp} and~\ref{thm:metric} and Proposition~\ref{prop:dim}, and made the constant of Theorem~\ref{thm:GH} uniform over a class. In version 1 it was allowed to depend on the two regions, which made that statement nearly empty. Version 3 adds Theorem~\ref{thm:rate}, Corollary~\ref{cor:bombelli} and Sections~\ref{sec:lower}, \ref{sec:noncompact} and~\ref{sec:boundary},
-extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:radiation} and Sections~\ref{sec:errors}--\ref{sec:energy} were added later.
+extends Theorem~\ref{thm:sharp} to all pairs with a new proof and a better exponent for $d\ge5$, and proves Theorem~\ref{thm:rigid} by comparing volumes, without assuming thickness, equal dimension or equal density, also for $d=2$. Theorems~\ref{thm:bdry}--\ref{thm:conf} and Sections~\ref{sec:errors}--\ref{sec:energy} were added later.
 
 \begin{thebibliography}{9}
 \bibitem{BLMS} L. Bombelli, J. Lee, D. Meyer, R. Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} 59 (1987) 521.
